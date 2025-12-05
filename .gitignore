@@ -1,106 +1,49 @@
-# ---------------------------------------
-# UNITY STANDARD IGNORES
-# ---------------------------------------
-/[Ll]ibrary/
-/[Tt]emp/
-/[Oo]bj/
-/[Bb]uild/
-/[Bb]uilds/
-/[Ll]ogs/
-/[Uu]ser[Ss]ettings/
+# Unity project in subfolder: CricketManagerMobile
 
-# Avoid checking in artifacts created during build
-/[Mm]emoryCaptures/
-/[Rr]ecordings/
+CricketManagerMobile/[Ll]ibrary/
+CricketManagerMobile/[Tt]emp/
+CricketManagerMobile/[Oo]bj/
+CricketManagerMobile/[Bb]uild/
+CricketManagerMobile/[Bb]uilds/
+CricketManagerMobile/[Ll]ogs/
+CricketManagerMobile/[Uu]ser[Ss]ettings/
 
-# Crash reports
-sysinfo.txt
+CricketManagerMobile/[Mm]emoryCaptures/
+CricketManagerMobile/[Rr]ecordings/
 
-# ---------------------------------------
-# IDE & EDITOR FILES
-# ---------------------------------------
-.vs/
-.gradle/
-ExportedObj/
-.consulo/
+# Optional: ignore IDE-specific stuff inside the Unity project
+CricketManagerMobile/.vs/
+CricketManagerMobile/.gradle/
+CricketManagerMobile/ExportedObj/
+CricketManagerMobile/.consulo/
 
-# Visual Studio / JetBrains Rider garbage
-*.csproj
-*.unityproj
-*.sln
-*.suo
-*.tmp
-*.user
-*.userprefs
-*.pidb
-*.pdb
-*.mdb
-*.opendb
-*.VC.db
-*.svd
-*.booproj
+CricketManagerMobile/*.csproj
+CricketManagerMobile/*.unityproj
+CricketManagerMobile/*.sln
+CricketManagerMobile/*.suo
+CricketManagerMobile/*.tmp
+CricketManagerMobile/*.user
+CricketManagerMobile/*.userprefs
+CricketManagerMobile/*.pidb
+CricketManagerMobile/*.pdb
+CricketManagerMobile/*.mdb
+CricketManagerMobile/*.opendb
+CricketManagerMobile/*.VC.db
+CricketManagerMobile/*.booproj
+CricketManagerMobile/*.svd
 
-# Unity meta variations
-*.pidb.meta
-*.pdb.meta
-*.mdb.meta
+CricketManagerMobile/*.pidb.meta
+CricketManagerMobile/*.pdb.meta
+CricketManagerMobile/*.mdb.meta
 
-# JetBrains Rider auto plugin
-/[Aa]ssets/Plugins/Editor/JetBrains*
+# Builds
+CricketManagerMobile/*.apk
+CricketManagerMobile/*.aab
+CricketManagerMobile/*.unitypackage
+CricketManagerMobile/*.unitypackage.meta
+CricketManagerMobile/*.app
 
-# ---------------------------------------
-# PLATFORM BUILDS
-# ---------------------------------------
-*.apk
-*.aab
-*.app
-*.unitypackage
-*.unitypackage.meta
-
-# ---------------------------------------
-# ADDRESSABLES
-# ---------------------------------------
-/[Aa]ssets/AddressableAssetsData/*/*.bin*
-/[Aa]ssets/StreamingAssets/aa.meta
-/Aa]ssets/StreamingAssets/aa/*
-
-# ---------------------------------------
-# WEBVIEW NATIVE PLUGIN BUILDS
-# (Android .aar, iOS .mm/.bundle, Windows .dll)
-# These should be intentionally included ONLY through proper plugin directories.
-# Ignore loose exports or mistakenly generated ones.
-# ---------------------------------------
-*.aar
-*.bundle
-*.dll
-*.mm
-
-# ---------------------------------------
-# CRICKET GAME SPECIFIC (SAFE)
-# ---------------------------------------
-
-# Auto-generated JSON config backups
-/Json_Backups/
-
-# Auto-generated simulation logs
-/SimulationLogs/
-
-# Caching for match replay data
-/ReplayCache/
-
-# Training & match stats temp files
-/TempStats/
-
-# Auto-generated screenshots, debug captures
-/Screenshots/
-
-# ---------------------------------------
-# OPTIONAL TO IGNORE
-# (Uncomment if required)
-# ---------------------------------------
-
-# Asset Store Tools
-# /[Aa]ssets/AssetStoreTools*
-
-# Local builds of the LiveOps Dashboard SDK
-# /Assets/WebView/Generated/
+# Addressables / StreamingAssets generated files (if you use them)
+CricketManagerMobile/[Aa]ssets/[Aa]ddressable[Aa]ssets[Dd]ata/*/*.bin*
+CricketManagerMobile/[Aa]ssets/[Ss]treamingAssets/aa.meta
+CricketManagerMobile/[Aa]ssets/[Ss]treamingAssets/aa/*
