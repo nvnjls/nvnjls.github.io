@@ -1,6 +1,7 @@
-using Core.DI;
+using Utils.DI;
+using Utils.Randomness;
 
-namespace Core
+namespace Utils
 {
     public class Bootstrapper
     {
@@ -13,24 +14,26 @@ namespace Core
 
         private void ConfigureBindings()
         {
-            var config = new CricketSim.GameConfig();
-            var randomizer = new CricketSim.Randomizer(config.RandomSeed);
-            var rulesRegistry = new CricketSim.RulesRegistry(config);
-            var leagueScheduler = new CricketSim.LeagueScheduler(rulesRegistry);
-            var championsLeagueScheduler = new CricketSim.ChampionsLeagueScheduler(config, randomizer);
-            var leagueSeasonRunner = new CricketSim.LeagueSeasonRunner(config, rulesRegistry, leagueScheduler, randomizer);
-            var championsLeagueRunner = new CricketSim.ChampionsLeagueRunner(championsLeagueScheduler, randomizer);
-            var seasonSimulator = new CricketSim.SeasonSimulator(config, rulesRegistry, leagueScheduler, leagueSeasonRunner, championsLeagueRunner);
-            var simulationRunner = new CricketSim.SimulationRunner(seasonSimulator);
+            var config = new CricketSim.Config.GameConfig();
+            var randomizer = new RandomEngine(config.RandomSeed);
+            var logger = new Utils.Logging.UnityLogger();
+            var rulesRegistry = new CricketSim.Config.RulesRegistry(config);
+            var leagueScheduler = new CricketSim.Scheduling.LeagueScheduler(config, rulesRegistry);
+            var championsLeagueScheduler = new CricketSim.Scheduling.ChampionsLeagueScheduler(config, randomizer);
+            var leagueSeasonRunner = new CricketSim.Simulation.LeagueSeasonRunner(config, rulesRegistry, leagueScheduler, randomizer, logger);
+            var championsLeagueRunner = new CricketSim.Simulation.ChampionsLeagueRunner(championsLeagueScheduler, randomizer, config, logger);
+            var seasonSimulator = new CricketSim.Simulation.SeasonSimulator(config, rulesRegistry, leagueScheduler, leagueSeasonRunner, championsLeagueRunner, logger);
+            var simulationRunner = new CricketSim.Simulation.SimulationRunner(seasonSimulator);
 
-            _injectionBinder.BindSingleton<CricketSim.IGameConfig>(config);
-            _injectionBinder.BindSingleton<CricketSim.IRandomizer>(randomizer);
-            _injectionBinder.BindSingleton<CricketSim.IRulesRegistry>(rulesRegistry);
-            _injectionBinder.BindSingleton<CricketSim.ILeagueScheduler>(leagueScheduler);
-            _injectionBinder.BindSingleton<CricketSim.IChampionsLeagueScheduler>(championsLeagueScheduler);
-            _injectionBinder.BindSingleton<CricketSim.ILeagueSeasonRunner>(leagueSeasonRunner);
-            _injectionBinder.BindSingleton<CricketSim.IChampionsLeagueRunner>(championsLeagueRunner);
-            _injectionBinder.BindSingleton<CricketSim.ISeasonSimulator>(seasonSimulator);
+            _injectionBinder.BindSingleton<CricketSim.Config.IGameConfig>(config);
+            _injectionBinder.BindSingleton<Utils.Randomness.IRandomizer>(randomizer);
+            _injectionBinder.BindSingleton<CricketSim.Config.IRulesRegistry>(rulesRegistry);
+            _injectionBinder.BindSingleton<CricketSim.Scheduling.ILeagueScheduler>(leagueScheduler);
+            _injectionBinder.BindSingleton<CricketSim.Scheduling.IChampionsLeagueScheduler>(championsLeagueScheduler);
+            _injectionBinder.BindSingleton<CricketSim.Simulation.ILeagueSeasonRunner>(leagueSeasonRunner);
+            _injectionBinder.BindSingleton<CricketSim.Simulation.IChampionsLeagueRunner>(championsLeagueRunner);
+            _injectionBinder.BindSingleton<Utils.Logging.ILogger>(logger);
+            _injectionBinder.BindSingleton<CricketSim.Simulation.ISeasonSimulator>(seasonSimulator);
             _injectionBinder.BindSingleton(simulationRunner);
         }
 
@@ -41,7 +44,7 @@ namespace Core
 
         public void RunSimulation(int startYear = 2010, int endYear = 2015)
         {
-            Resolve<CricketSim.SimulationRunner>().Run(startYear, endYear);
+            Resolve<CricketSim.Simulation.SimulationRunner>().Run(startYear, endYear);
         }
     }
 }

@@ -3,7 +3,7 @@ using System.Collections.Concurrent;
 using System.Linq.Expressions;
 using System.Reflection;
 
-namespace Core.DI
+namespace Utils.DI
 {
     internal static class ReflectionHelper
     {
