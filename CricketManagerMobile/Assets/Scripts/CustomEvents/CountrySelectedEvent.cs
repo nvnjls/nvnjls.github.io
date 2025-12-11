@@ -1,5 +1,5 @@
-using DI.Events;
-using Utils.FileIO;
+using CORE.DI.Events;
+using CORE.FileIO;
 
 namespace CustomEvents
 {
@@ -12,7 +12,7 @@ namespace CustomEvents
     {
         public void Fire(string payload)
         {
-            var data = LocalDataIO.DecryptAndLoad<UserData>(UserDataFolder, UserDataFile) ?? new UserData();
+            var data = LocalDataIO.DecryptAndLoad<UserDataModel>(UserDataFolder, UserDataFile) ?? new UserDataModel();
             data.SelectedCountryId = payload;
             LocalDataIO.EncryptAndSave(data, UserDataFolder, UserDataFile);
         }

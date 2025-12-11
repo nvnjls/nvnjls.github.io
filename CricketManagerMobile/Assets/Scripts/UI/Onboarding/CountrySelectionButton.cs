@@ -1,14 +1,12 @@
-using System;
-using System.Runtime.CompilerServices;
 using CustomEvents;
+using CORE.DI;
 using UnityEngine;
 using UnityEngine.UI;
-using Utils.DI;
 
 namespace UI.Onboarding
 
 {
-    public class CountrySelectionButton : MonoBehaviour
+    public class CountrySelectionButton : View
     {
         [SerializeField]
         private Image _flagImage;
@@ -17,7 +15,7 @@ namespace UI.Onboarding
         private TMPro.TextMeshProUGUI _countryNameText;
 
         [Inject]
-        private CountrySelectedEvent _countrySelectedEvent;
+        private ICountrySelectedEvent _countrySelectedEvent;
 
 
         public void Initialize(Sprite flagIcon, string countryID)
@@ -26,9 +24,8 @@ namespace UI.Onboarding
                 _flagImage.sprite = flagIcon;
             _countryNameText.text = countryID;
             var button = GetComponent<Button>();
-            //button.onClick.AddListener(() => onClickAction?.Invoke(countryID));
+            button.onClick.AddListener(() => _countrySelectedEvent.Fire(countryID));
         }
 
     }
 }
-

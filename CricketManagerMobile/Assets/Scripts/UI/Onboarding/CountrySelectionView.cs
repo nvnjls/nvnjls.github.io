@@ -1,7 +1,7 @@
 using System.Collections.Generic;
-using DI;
+using CORE.DI;
 using UnityEngine;
-using Utils.FileIO;
+using CORE.FileIO;
 
 namespace UI.Onboarding
 {
@@ -13,7 +13,7 @@ namespace UI.Onboarding
         [SerializeField] private Transform _countryListContainer;
         [SerializeField] private GameObject _countryItemRef;
 
-        private const string CountriesPath = "Json/Countries.json";
+        private const string CountriesPath = "Json/Countries";
         private List<string> _countries;
         private readonly Queue<CountrySelectionButton> _pool = new Queue<CountrySelectionButton>();
         private readonly List<CountrySelectionButton> _active = new List<CountrySelectionButton>();
@@ -63,12 +63,8 @@ namespace UI.Onboarding
                 return pooled;
             }
 
-            var go = Instantiate(_countryItemRef, _countryListContainer);
+            var go = CoreCreator.Instantiate<CountrySelectionButton>(_countryItemRef, _countryListContainer);
             var button = go.GetComponent<CountrySelectionButton>();
-            if (button == null)
-            {
-                button = go.AddComponent<CountrySelectionButton>();
-            }
             return button;
         }
 
