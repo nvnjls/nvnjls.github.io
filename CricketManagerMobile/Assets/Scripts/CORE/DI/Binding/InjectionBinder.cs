@@ -27,6 +27,13 @@ namespace CORE.DI
             _bindings[typeof(TBase)] = Binding.Singleton(() => instance);
         }
 
+        public void BindSingleton(Type baseType, object instance)
+        {
+            if (baseType == null) throw new ArgumentNullException(nameof(baseType));
+            if (instance == null) throw new ArgumentNullException(nameof(instance));
+            _bindings[baseType] = Binding.Singleton(() => instance);
+        }
+
         public void BindTransient<TBase, TImplementation>()
             where TImplementation : TBase
         {
@@ -34,9 +41,56 @@ namespace CORE.DI
             _bindings[typeof(TBase)] = Binding.Transient(() => ReflectionHelper.CreateInstance(typeof(TImplementation)));
         }
 
+        public void BindSingleton(Type baseType, Type implementationType)
+        {
+            if (baseType == null) throw new ArgumentNullException(nameof(baseType));
+            if (implementationType == null) throw new ArgumentNullException(nameof(implementationType));
+            ValidateImplementation(implementationType);
+            _bindings[baseType] = Binding.Singleton(() => ReflectionHelper.CreateInstance(implementationType));
+        }
+
+        public void BindTransient(Type baseType, Type implementationType)
+        {
+            if (baseType == null) throw new ArgumentNullException(nameof(baseType));
+            if (implementationType == null) throw new ArgumentNullException(nameof(implementationType));
+            ValidateImplementation(implementationType);
+            _bindings[baseType] = Binding.Transient(() => ReflectionHelper.CreateInstance(implementationType));
+        }
+
+        public bool IsBound<T>()
+        {
+            return _bindings.ContainsKey(typeof(T));
+        }
+
+        public bool IsBound(Type type)
+        {
+            return _bindings.ContainsKey(type);
+        }
+
         public T Resolve<T>()
         {
             return (T)Resolve(typeof(T));
+        }
+
+        public object Resolve(Type interfaceType)
+        {
+            if (interfaceType == null)
+            {
+                throw new ArgumentNullException(nameof(interfaceType));
+            }
+
+            if (!_bindings.TryGetValue(interfaceType, out Binding binding))
+            {
+                throw new InvalidOperationException($"Service of type {interfaceType.Name} is not registered.");
+            }
+
+            if (binding.BindingType == BindingType.Singleton)
+            {
+                binding.SingletonInstance ??= binding.Factory();
+                return binding.SingletonInstance;
+            }
+
+            return binding.Factory();
         }
 
         public void InjectPropertiesInto(object instance)
@@ -103,27 +157,24 @@ namespace CORE.DI
             }
         }
 
-        private object Resolve(Type interfaceType)
-        {
-            if (!_bindings.TryGetValue(interfaceType, out Binding binding))
-            {
-                throw new InvalidOperationException($"Service of type {interfaceType.Name} is not registered.");
-            }
-
-            if (binding.BindingType == BindingType.Singleton)
-            {
-                binding.SingletonInstance ??= binding.Factory();
-                return binding.SingletonInstance;
-            }
-
-            return binding.Factory();
-        }
-
         private static void ValidateImplementation<TImplementation>()
         {
             if (typeof(TImplementation).IsAbstract)
             {
                 throw new InvalidOperationException($"TImplementation {typeof(TImplementation).Name} must be a concrete class.");
+            }
+        }
+
+        private static void ValidateImplementation(Type implementationType)
+        {
+            if (implementationType == null)
+            {
+                throw new ArgumentNullException(nameof(implementationType));
+            }
+
+            if (implementationType.IsAbstract)
+            {
+                throw new InvalidOperationException($"Implementation type {implementationType.Name} must be a concrete class.");
             }
         }
 

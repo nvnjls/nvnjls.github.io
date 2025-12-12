@@ -15,7 +15,7 @@ namespace UI.Onboarding
         private TMPro.TextMeshProUGUI _countryNameText;
 
         [Inject]
-        private ICountrySelectedEvent _countrySelectedEvent;
+        private CountrySelectedEvent _countrySelectedEvent;
 
 
         public void Initialize(Sprite flagIcon, string countryID)
@@ -24,7 +24,10 @@ namespace UI.Onboarding
                 _flagImage.sprite = flagIcon;
             _countryNameText.text = countryID;
             var button = GetComponent<Button>();
-            button.onClick.AddListener(() => _countrySelectedEvent.Fire(countryID));
+            button.onClick.AddListener(() =>
+            {
+                _countrySelectedEvent.Dispatch(countryID);
+            });
         }
 
     }

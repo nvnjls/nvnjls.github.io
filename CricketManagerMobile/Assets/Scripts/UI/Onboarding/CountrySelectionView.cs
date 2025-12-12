@@ -1,7 +1,7 @@
 using System.Collections.Generic;
-using CORE.DI;
 using UnityEngine;
 using CORE.FileIO;
+using CORE.DI;
 
 namespace UI.Onboarding
 {

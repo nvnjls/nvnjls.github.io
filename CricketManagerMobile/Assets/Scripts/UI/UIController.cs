@@ -7,7 +7,11 @@ namespace UI
     {
         public override void MapBindings()
         {
-            InjectionBinder.BindSingleton<ICountrySelectedEvent, CountrySelectedEvent>();
+            CommandBinder.Bind<CountrySelectedEvent, string>()
+                .To<CountrySelectedCommand>();
+            CommandBinder.Bind<MascotSelectedEvent, string>().To<MascotSelectedCommand>();
+            CommandBinder.Bind<CitySelectedEvent, CitySelectionPayload>().To<CitySelectedCommand>();
+            CommandBinder.Bind<TeamSuffixSelectedEvent, string>().To<TeamSuffixSelectedCommand>();
         }
 
         public override void OnInitialize()
@@ -16,4 +20,3 @@ namespace UI
         }
     }
 }
-

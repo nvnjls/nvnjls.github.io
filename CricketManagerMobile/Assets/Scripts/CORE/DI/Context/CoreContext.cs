@@ -6,11 +6,17 @@ namespace CORE.DI.Context
     public abstract class CoreContext : ViewContext
     {
         protected InjectionBinder InjectionBinder { get; set; }
+        protected CommandBinder CommandBinder { get; set; }
 
         public void SubscribeView(View view)
         {
             SubscribeForLifeCycleUpdates(view);
             InjectionBinder.InjectPropertiesInto(view);
+            // Make scene view instances available for injection into commands and other consumers.
+            if (!InjectionBinder.IsBound(view.GetType()))
+            {
+                InjectionBinder.BindSingleton(view.GetType(), view);
+            }
         }
 
         public void UnSubscribeViews()
@@ -36,6 +42,8 @@ namespace CORE.DI.Context
         private void Initialize()
         {
             InjectionBinder = new();
+            CommandBinder = new CommandBinder(InjectionBinder);
+            InjectionBinder.BindSingleton(CommandBinder);
             CoreCreator.SetBinder(SubscribeView);
             MapBindings();
             ScanAndRegisterSceneViews(SubscribeView);
