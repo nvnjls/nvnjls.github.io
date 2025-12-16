@@ -1,47 +1,46 @@
 using System.Collections.Generic;
+using CORE.DI;
+using CORE.ExtendedUI;
 using CORE.Serialization.Json;
 using TMPro;
 using UnityEngine;
-using UnityEngine.UI;
 
 namespace UI.Onboarding
 {
     /// <summary>
     /// Cycles through team name suffixes loaded from Resources/Json/TeamNameSuffixes.json.
     /// </summary>
-    public class TeamSuffixCarousel : MonoBehaviour
+    public class TeamSuffixCarousel : View
     {
         [SerializeField] private TMP_Text _suffixText;
-        [SerializeField] private Button _nextButton;
-        [SerializeField] private Button _previousButton;
+        [SerializeField] private Carousel _carousel;
 
-        private readonly List<string> _suffixes = new List<string>();
-        private int _currentIndex;
         private const string ResourcePath = "Json/TeamNameSuffixes";
+        private readonly List<string> _suffixes = new List<string>();
+        private bool _initialized;
 
-        internal void Initialize()
+        internal bool Initialize()
         {
+            if (_carousel == null)
+            {
+                Debug.LogError("[TeamSuffixCarousel] Carousel reference is missing.");
+                return false;
+            }
+
+            if (_initialized)
+            {
+                InitializeWithCurrentIndex();
+                return _suffixes.Count > 0;
+            }
+
             LoadSuffixes();
-            WireButtons();
-            ShowCurrentSuffix();
-        }
-
-        private void OnEnable()
-        {
-            WireButtons();
-            ShowCurrentSuffix();
-        }
-
-        private void OnDisable()
-        {
-            UnwireButtons();
+            InitializeWithCurrentIndex();
+            _initialized = true;
+            return _suffixes.Count > 0;
         }
 
         private void LoadSuffixes()
         {
-            _suffixes.Clear();
-            _currentIndex = 0;
-
             var textAsset = Resources.Load<TextAsset>(ResourcePath);
             if (textAsset == null)
             {
@@ -50,6 +49,7 @@ namespace UI.Onboarding
             }
 
             var parsed = NavJson.Deserialize<object>(textAsset.text) as Dictionary<string, object>;
+            _suffixes.Clear();
             if (parsed != null && parsed.TryGetValue("teamSuffixes", out var listObj) && listObj is System.Collections.IEnumerable enumerable)
             {
                 foreach (var item in enumerable)
@@ -68,68 +68,24 @@ namespace UI.Onboarding
             }
         }
 
-        private void WireButtons()
+        private void InitializeWithCurrentIndex()
         {
-            if (_nextButton != null)
+            if (_carousel != null)
             {
-                _nextButton.onClick.RemoveListener(OnNextClicked);
-                _nextButton.onClick.AddListener(OnNextClicked);
+                _carousel.Initialize(_suffixes, OnIndexChanged, Mathf.Clamp(_carousel.CurrentIndex, 0, Mathf.Max(_suffixes.Count - 1, 0)));
             }
 
-            if (_previousButton != null)
-            {
-                _previousButton.onClick.RemoveListener(OnPreviousClicked);
-                _previousButton.onClick.AddListener(OnPreviousClicked);
-            }
+            UpdateSuffix();
         }
 
-        private void UnwireButtons()
+        private void OnIndexChanged(string _)
         {
-            if (_nextButton != null)
-            {
-                _nextButton.onClick.RemoveListener(OnNextClicked);
-            }
-
-            if (_previousButton != null)
-            {
-                _previousButton.onClick.RemoveListener(OnPreviousClicked);
-            }
+            UpdateSuffix();
         }
 
-        private void OnNextClicked()
+        private void UpdateSuffix()
         {
-            if (_suffixes.Count == 0)
-            {
-                return;
-            }
-
-            _currentIndex = (_currentIndex + 1) % _suffixes.Count;
-            ShowCurrentSuffix();
-        }
-
-        private void OnPreviousClicked()
-        {
-            if (_suffixes.Count == 0)
-            {
-                return;
-            }
-
-            _currentIndex = (_currentIndex - 1 + _suffixes.Count) % _suffixes.Count;
-            ShowCurrentSuffix();
-        }
-
-        private void ShowCurrentSuffix()
-        {
-            if (_suffixes.Count == 0)
-            {
-                if (_suffixText != null)
-                {
-                    _suffixText.text = string.Empty;
-                }
-                return;
-            }
-
-            var suffix = _suffixes[_currentIndex];
+            var suffix = GetCurrentSuffix();
             if (_suffixText != null)
             {
                 _suffixText.text = suffix;
@@ -138,12 +94,12 @@ namespace UI.Onboarding
 
         public string GetCurrentSuffix()
         {
-            if (_suffixes.Count == 0)
+            if (_suffixes.Count == 0 || _carousel == null || _carousel.CurrentIndex < 0 || _carousel.CurrentIndex >= _suffixes.Count)
             {
                 return null;
             }
 
-            return _suffixes[_currentIndex];
+            return _suffixes[_carousel.CurrentIndex];
         }
     }
 }

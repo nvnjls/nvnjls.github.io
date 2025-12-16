@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using CORE.DI;
+using CORE.ExtendedUI;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -10,125 +11,79 @@ namespace UI.Onboarding
     /// </summary>
     public class MascotIconCarousel : View
     {
+        [SerializeField] private Carousel _carousel;
         [SerializeField] private Image _iconImage;
-        [SerializeField] private Button _nextButton;
-        [SerializeField] private Button _previousButton;
         [SerializeField] private string _resourcePath = "Textures/MascotIcons";
 
         private readonly List<Sprite> _icons = new List<Sprite>();
-        private int _currentIndex;
         private bool _initialized;
 
-        internal void Initialize()
+        internal bool Initialize()
         {
+            if (_carousel == null)
+            {
+                Debug.LogError("[MascotIconCarousel] Carousel reference is missing.");
+                return false;
+            }
+
             if (_initialized)
             {
-                SelectRandomIcon();
-                return;
+                Refresh();
+                return _icons.Count > 0;
             }
 
             LoadIcons();
-            WireButtons();
-            SelectRandomIcon();
+            InitializeWithRandomIcon();
             _initialized = true;
-        }
-
-        private void OnEnable()
-        {
-            if (_initialized)
-            {
-                WireButtons();
-                SelectRandomIcon();
-            }
-        }
-
-        private void OnDisable()
-        {
-            UnwireButtons();
+            return _icons.Count > 0;
         }
 
         private void LoadIcons()
         {
             _icons.Clear();
             var loaded = Resources.LoadAll<Sprite>(_resourcePath);
-            if (loaded != null && loaded.Length > 0)
+            if (loaded != null)
             {
                 _icons.AddRange(loaded);
-                return;
             }
 
-            Debug.LogError($"[MascotIconCarousel] No icons found at Resources/{_resourcePath}");
-        }
-
-        private void WireButtons()
-        {
-            if (_nextButton != null)
-            {
-                _nextButton.onClick.RemoveListener(OnNextClicked);
-                _nextButton.onClick.AddListener(OnNextClicked);
-            }
-
-            if (_previousButton != null)
-            {
-                _previousButton.onClick.RemoveListener(OnPreviousClicked);
-                _previousButton.onClick.AddListener(OnPreviousClicked);
-            }
-        }
-
-        private void UnwireButtons()
-        {
-            if (_nextButton != null)
-            {
-                _nextButton.onClick.RemoveListener(OnNextClicked);
-            }
-
-            if (_previousButton != null)
-            {
-                _previousButton.onClick.RemoveListener(OnPreviousClicked);
-            }
-        }
-
-        private void SelectRandomIcon()
-        {
             if (_icons.Count == 0)
             {
-                return;
+                Debug.LogError($"[MascotIconCarousel] No mascot icons found at Resources/{_resourcePath}.");
             }
 
-            _currentIndex = Random.Range(0, _icons.Count);
-            ShowCurrentIcon();
+            Refresh();
         }
 
-        private void OnNextClicked()
+        private void InitializeWithRandomIcon()
         {
-            if (_icons.Count == 0)
+            if (_icons.Count == 0 || _carousel == null)
             {
                 return;
             }
 
-            _currentIndex = (_currentIndex + 1) % _icons.Count;
-            ShowCurrentIcon();
+            var randomIndex = Random.Range(0, _icons.Count);
+            _carousel.Initialize(_icons, OnIndexChanged, randomIndex);
         }
 
-        private void OnPreviousClicked()
+        private void Refresh()
         {
-            if (_icons.Count == 0)
+            if (_carousel != null)
             {
-                return;
+                _carousel.Initialize(_icons, OnIndexChanged, Mathf.Clamp(_carousel.CurrentIndex, 0, Mathf.Max(_icons.Count - 1, 0)));
             }
 
-            _currentIndex = (_currentIndex - 1 + _icons.Count) % _icons.Count;
-            ShowCurrentIcon();
+            UpdateIcon();
         }
 
-        private void ShowCurrentIcon()
+        private void OnIndexChanged(Sprite _)
         {
-            if (_icons.Count == 0)
-            {
-                return;
-            }
+            UpdateIcon();
+        }
 
-            var sprite = _icons[_currentIndex];
+        private void UpdateIcon()
+        {
+            var sprite = GetCurrentMascotSprite();
             if (_iconImage != null)
             {
                 _iconImage.sprite = sprite;
@@ -137,23 +92,18 @@ namespace UI.Onboarding
 
         public string GetCurrentMascotId()
         {
-            if (_icons.Count == 0)
-            {
-                return null;
-            }
-
-            var sprite = _icons[_currentIndex];
+            var sprite = GetCurrentMascotSprite();
             return sprite != null ? sprite.name : null;
         }
 
         public Sprite GetCurrentMascotSprite()
         {
-            if (_icons.Count == 0)
+            if (_icons.Count == 0 || _carousel == null || _carousel.CurrentIndex < 0 || _carousel.CurrentIndex >= _icons.Count)
             {
                 return null;
             }
 
-            return _icons[_currentIndex];
+            return _icons[_carousel.CurrentIndex];
         }
     }
 }

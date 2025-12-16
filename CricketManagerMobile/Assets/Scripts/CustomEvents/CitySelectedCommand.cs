@@ -1,5 +1,4 @@
 using CORE.DI;
-using CORE.FileIO;
 
 namespace CustomEvents
 {
@@ -8,16 +7,18 @@ namespace CustomEvents
     /// </summary>
     public class CitySelectedCommand : ICommand<CitySelectionPayload>
     {
-        private const string UserDataFolder = "UserData";
-        private const string UserDataFile = "userdata.json";
+        [Inject] private UserDataModel _userData;
 
         public void Execute(CitySelectionPayload payload)
         {
-            var data = LocalDataIO.DecryptAndLoad<UserDataModel>(UserDataFolder, UserDataFile) ?? new UserDataModel();
-            data.SelectedCityId = payload.CityId;
-            data.SelectedCityName = payload.CityName;
-            data.SelectedCityFact = payload.CityFact;
-            LocalDataIO.EncryptAndSave(data, UserDataFolder, UserDataFile);
+            if (payload == null || _userData == null)
+            {
+                return;
+            }
+
+            _userData.SelectedCityId = payload.CityId;
+            _userData.SelectedCityName = payload.CityName;
+            _userData.SelectedCityFact = payload.CityFact;
         }
     }
 }

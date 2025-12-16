@@ -7,6 +7,7 @@ namespace CORE.DI.Context
     {
         protected InjectionBinder InjectionBinder { get; set; }
         protected CommandBinder CommandBinder { get; set; }
+        protected DataBinder DataBinder { get; set; }
 
         public void SubscribeView(View view)
         {
@@ -43,11 +44,31 @@ namespace CORE.DI.Context
         {
             InjectionBinder = new();
             CommandBinder = new CommandBinder(InjectionBinder);
+            DataBinder = new DataBinder(InjectionBinder);
             InjectionBinder.BindSingleton(CommandBinder);
+            InjectionBinder.BindSingleton(DataBinder);
             CoreCreator.SetBinder(SubscribeView);
             MapBindings();
             ScanAndRegisterSceneViews(SubscribeView);
             OnInitialize();
+        }
+
+        protected virtual void OnApplicationPause(bool pauseStatus)
+        {
+            if (pauseStatus)
+            {
+                DataBinder?.SaveAll();
+            }
+        }
+
+        protected virtual void OnApplicationQuit()
+        {
+            DataBinder?.SaveAll();
+        }
+
+        protected virtual void OnDisable()
+        {
+            DataBinder?.SaveAll();
         }
 
         private void OnDestroy()

@@ -1,11 +1,11 @@
 using System.Collections.Generic;
 using System.Globalization;
 using CORE.DI;
+using CORE.ExtendedUI;
 using CORE.Serialization.Json;
 using CricketSim.Model;
 using TMPro;
 using UnityEngine;
-using UnityEngine.UI;
 
 namespace UI.Onboarding
 {
@@ -16,65 +16,68 @@ namespace UI.Onboarding
     {
         [SerializeField] private TMP_Text _cityNameText;
         [SerializeField] private TMP_Text _cityInfoText;
-        [SerializeField] private Button _nextButton;
-        [SerializeField] private Button _previousButton;
+        [SerializeField] private Carousel _carousel;
 
-        private readonly List<City> _cities = new List<City>();
-        private int _currentIndex;
         private string _currentCountryId;
+        private readonly List<City> _cities = new List<City>();
 
-        internal void Initialize(string countryId)
+        internal bool Initialize(string countryId)
         {
+            if (_carousel == null)
+            {
+                Debug.LogError("[CitySelectionCarousel] Carousel reference is missing.");
+                return false;
+            }
+
             if (string.IsNullOrWhiteSpace(countryId))
             {
                 Debug.LogError("[CitySelectionCarousel] Country id is missing.");
-                return;
+                return false;
             }
 
             // If already loaded for this country, just refresh UI.
             if (_currentCountryId == countryId && _cities.Count > 0)
             {
-                ShowCurrentCity();
-                return;
+                Refresh();
+                return _cities.Count > 0;
+            }
+
+            var loaded = LoadCities(countryId);
+            if (!loaded)
+            {
+                return false;
             }
 
             _currentCountryId = countryId;
-            LoadCities(countryId);
-            WireButtons();
-            ShowCurrentCity();
+            InitializeWithCurrentIndex();
+            return _cities.Count > 0;
         }
 
-        private void OnEnable()
+        private void Refresh()
         {
-            WireButtons();
-            ShowCurrentCity();
+            InitializeWithCurrentIndex();
         }
 
-        private void OnDisable()
+        private bool LoadCities(string countryId)
         {
-            UnwireButtons();
-        }
-
-        private void LoadCities(string countryId)
-        {
-            _cities.Clear();
-            _currentIndex = 0;
-
             var path = $"Json/{countryId}/Cities";
             var textAsset = Resources.Load<TextAsset>(path);
             if (textAsset == null)
             {
                 Debug.LogError($"[CitySelectionCarousel] Cities json not found at Resources/{path}.json");
-                return;
+                _cities.Clear();
+                return false;
             }
 
             var parsed = NavJson.Deserialize<object>(textAsset.text) as Dictionary<string, object>;
             if (parsed == null || parsed.Count == 0)
             {
                 Debug.LogError($"[CitySelectionCarousel] Failed to parse cities for {countryId}.");
-                return;
+                _cities.Clear();
+                return false;
             }
 
+            _cities.Clear();
             foreach (var kvp in parsed)
             {
                 if (kvp.Value is Dictionary<string, object> cityData)
@@ -97,68 +100,35 @@ namespace UI.Onboarding
             if (_cities.Count == 0)
             {
                 Debug.LogError($"[CitySelectionCarousel] No cities loaded for {countryId}.");
+                return false;
             }
+            return true;
         }
 
-        private void WireButtons()
+        private void InitializeWithCurrentIndex()
         {
-            if (_nextButton != null)
+            if (_carousel != null)
             {
-                _nextButton.onClick.RemoveListener(OnNextClicked);
-                _nextButton.onClick.AddListener(OnNextClicked);
+                _carousel.Initialize(_cities, OnIndexChanged, Mathf.Clamp(_carousel.CurrentIndex, 0, Mathf.Max(_cities.Count - 1, 0)));
             }
 
-            if (_previousButton != null)
-            {
-                _previousButton.onClick.RemoveListener(OnPreviousClicked);
-                _previousButton.onClick.AddListener(OnPreviousClicked);
-            }
+            UpdateCity();
         }
 
-        private void UnwireButtons()
+        private void OnIndexChanged(City _)
         {
-            if (_nextButton != null)
-            {
-                _nextButton.onClick.RemoveListener(OnNextClicked);
-            }
-
-            if (_previousButton != null)
-            {
-                _previousButton.onClick.RemoveListener(OnPreviousClicked);
-            }
+            UpdateCity();
         }
 
-        private void OnNextClicked()
+        private void UpdateCity()
         {
-            if (_cities.Count == 0)
-            {
-                return;
-            }
-
-            _currentIndex = (_currentIndex + 1) % _cities.Count;
-            ShowCurrentCity();
-        }
-
-        private void OnPreviousClicked()
-        {
-            if (_cities.Count == 0)
-            {
-                return;
-            }
-
-            _currentIndex = (_currentIndex - 1 + _cities.Count) % _cities.Count;
-            ShowCurrentCity();
-        }
-
-        private void ShowCurrentCity()
-        {
-            if (_cities.Count == 0)
+            var city = GetCurrentCity();
+            if (city == null)
             {
                 SetTexts(string.Empty, string.Empty);
                 return;
             }
 
-            var city = _cities[_currentIndex];
             var populationText = city.Population > 0 ? $"Population: {city.Population:n0}" : string.Empty;
             var infoText = string.IsNullOrWhiteSpace(city.Info) ? populationText : $"{city.Info}\n{populationText}".Trim();
             SetTexts(city.Name, infoText);
@@ -179,12 +149,12 @@ namespace UI.Onboarding
 
         public City GetCurrentCity()
         {
-            if (_cities.Count == 0)
+            if (_cities.Count == 0 || _carousel == null || _carousel.CurrentIndex < 0 || _carousel.CurrentIndex >= _cities.Count)
             {
                 return null;
             }
 
-            return _cities[_currentIndex];
+            return _cities[_carousel.CurrentIndex];
         }
 
         private static string GetString(Dictionary<string, object> data, string key)

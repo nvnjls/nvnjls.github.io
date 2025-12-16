@@ -20,13 +20,15 @@ namespace UI.Onboarding
         [Inject] private CitySelectedEvent _citySelectedEvent;
         [Inject] private TeamSuffixSelectedEvent _teamSuffixSelectedEvent;
 
-        internal void Initialize(string countryId)
+        internal bool Initialize(string countryId)
         {
             if (string.IsNullOrWhiteSpace(countryId))
             {
                 Debug.LogError("[TeamSelectionView] Country id is missing for team selection.");
-                return;
+                return false;
             }
+
+            var allOk = true;
 
             if (_mascotCarousel == null)
             {
@@ -34,7 +36,7 @@ namespace UI.Onboarding
             }
             else
             {
-                _mascotCarousel.Initialize();
+                allOk &= _mascotCarousel.Initialize();
             }
 
             if (_cityCarousel == null)
@@ -43,7 +45,7 @@ namespace UI.Onboarding
             }
             else
             {
-                _cityCarousel.Initialize(countryId);
+                allOk &= _cityCarousel.Initialize(countryId);
             }
 
             if (_teamSuffixCarousel == null)
@@ -52,8 +54,10 @@ namespace UI.Onboarding
             }
             else
             {
-                _teamSuffixCarousel.Initialize();
+                allOk &= _teamSuffixCarousel.Initialize();
             }
+
+            return allOk;
         }
 
         public void OnContinueClicked()

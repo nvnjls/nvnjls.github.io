@@ -6,4 +6,10 @@ public class UserDataModel
     public string SelectedCityName { get; set; }
     public string SelectedCityFact { get; set; }
     public string SelectedTeamSuffix { get; set; }
+
+    public bool IsOnboardingComplete =>
+        !string.IsNullOrWhiteSpace(SelectedCountryId) &&
+        !string.IsNullOrWhiteSpace(SelectedMascotId) &&
+        !string.IsNullOrWhiteSpace(SelectedCityId) &&
+        !string.IsNullOrWhiteSpace(SelectedTeamSuffix);
 }

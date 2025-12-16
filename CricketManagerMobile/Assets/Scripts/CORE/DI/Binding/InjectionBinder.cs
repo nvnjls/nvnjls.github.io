@@ -9,6 +9,7 @@ namespace CORE.DI
     public class InjectionBinder
     {
         private readonly Dictionary<Type, Binding> _bindings = new();
+        public System.Collections.Generic.IEnumerable<Type> BoundTypes => _bindings.Keys;
 
         public void BindSingleton<TBase, TImplementation>()
             where TImplementation : TBase

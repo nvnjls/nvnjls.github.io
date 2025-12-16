@@ -10,11 +10,11 @@ namespace CricketSim.Model
         Premier
     }
 
-    public enum PlayerTemperament
+    public enum BattingPosition
     {
-        Aggressive,
-        Balanced,
-        Defensive
+        TopOrder,
+        MiddleOrder,
+        LowerOrder,
     }
 
     public enum BattingTraits
@@ -23,11 +23,7 @@ namespace CricketSim.Model
         SpinDestroyer,
         RunMachine, // chance to convert 1's into 2's
         TheWall, // chance of getting out decreased
-        PowerHitter, // chance of hitting boundaries increased
-        Opener, // performs better in power play
-        MiddleOvers, // performs better in middle overs
-        Finisher
-
+        PowerHitter, // chance of hitting boundaries increased       
     }
 
     public enum BowlingTraits
@@ -37,9 +33,16 @@ namespace CricketSim.Model
         UniqueBowlingStyle,
         PartnershipBreaker,
         EconomyMaster,
-        PowerplaySpecialist,
-        DeathOverSpecialist,
-        MiddleOversSpecialist
+
+    }
+
+    public enum FieldingTraits
+    {
+        SafeHands, // reduces chance of dropping catches
+        AgileMover, // decrease chance of 2s and 3s
+        GunFielder, // increase chance of run outs
+        SharpFielder, // decrease chance of 4s
+        Diver, // increase chance of taking difficult catches
     }
 
     public enum CaptaincyTraits
@@ -57,12 +60,32 @@ namespace CricketSim.Model
     public enum Specialization
     {
         BatsMan,
-        SpinBowler,
-        SeamBowler,
-        SpinAllrounder,
-        SeamAllRounder,
+        Bowler,
+        AllRounder,
         WicketKeeper
     }
+
+    public enum BowlingStyle
+    {
+        Spin,
+        Pace
+    }
+
+    public enum SpinType
+    {
+        OffSpin,
+        LegSpin,
+    }
+
+    public enum PaceType
+    {
+        Fast,
+        MediumFast,
+        Medium,
+        Slow
+    }
+
+
 
     public enum Weather
     {

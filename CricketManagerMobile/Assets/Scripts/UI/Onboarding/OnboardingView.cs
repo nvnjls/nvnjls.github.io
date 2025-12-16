@@ -71,14 +71,14 @@ namespace UI.Onboarding
                 return;
             }
 
-            if (!_teamSelectionInitialized)
+            var initialized = _teamSelectionView.Initialize(_selectedCountryId);
+            _teamSelectionInitialized = initialized;
+
+            if (!initialized)
             {
-                _teamSelectionView.Initialize(_selectedCountryId);
-                _teamSelectionInitialized = true;
-            }
-            else
-            {
-                _teamSelectionView.Initialize(_selectedCountryId);
+                Debug.LogError($"[OnboardingView] Failed to initialize team selection for country {_selectedCountryId}. Returning to country selection.");
+                ShowCountrySelection();
+                return;
             }
 
             _teamSelectionView.gameObject.SetActive(true);
@@ -98,6 +98,11 @@ namespace UI.Onboarding
             _selectedCountryId = countryId;
             _teamSelectionInitialized = false;
             AdvanceToTeamSelection();
+        }
+
+        public void CloseOnboarding()
+        {
+            gameObject.SetActive(false);
         }
     }
 }

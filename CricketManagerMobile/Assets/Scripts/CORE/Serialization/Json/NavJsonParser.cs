@@ -19,7 +19,7 @@ namespace CORE.Serialization.Json
             return (T)NavJsonTypeConverter.ConvertToType(value, typeof(T));
         }
 
-        public static object Deserialize(string json)
+        public static object Deserialize(string json, Type targetType = null)
         {
             if (string.IsNullOrWhiteSpace(json))
             {
@@ -27,7 +27,13 @@ namespace CORE.Serialization.Json
             }
 
             var parser = new NavJsonValueParser(json);
-            return parser.ParseValue();
+            var value = parser.ParseValue();
+            if (targetType == null)
+            {
+                return value;
+            }
+
+            return NavJsonTypeConverter.ConvertToType(value, targetType);
         }
     }
 }

@@ -26,6 +26,29 @@ namespace CORE.FileIO
             }
         }
 
+        public static object DecryptAndLoad(Type type, string folderName, string fileName)
+        {
+            if (type == null) throw new ArgumentNullException(nameof(type));
+            string filePath = GetFilePath(folderName, fileName);
+            string base64Key = GetSavedKey();
+
+            if (!File.Exists(filePath))
+            {
+                return null;
+            }
+
+            try
+            {
+                string json = Cipher.Decrypt(File.ReadAllBytes(filePath), base64Key);
+                return NavJson.FromJson(json, type);
+            }
+            catch (IOException e)
+            {
+                Debug.LogError($"Failed to load file from {filePath}. Error: {e.Message}");
+                return null;
+            }
+        }
+
         public static T DecryptAndLoad<T>(string folderName, string fileName)
         {
             string filePath = GetFilePath(folderName, fileName);
@@ -97,8 +120,28 @@ namespace CORE.FileIO
                 return null;
             }
         }
+
+        public static object LoadDefault(Type type, string resourcesPath)
+        {
+            if (type == null) throw new ArgumentNullException(nameof(type));
+            var textAsset = Resources.Load<TextAsset>(resourcesPath);
+            if (textAsset == null)
+            {
+                Debug.LogError($"[LocalDataIO] Default resource not found at Resources/{resourcesPath}.json");
+                return null;
+            }
+
+            try
+            {
+                return NavJson.FromJson(textAsset.text, type);
+            }
+            catch (Exception e)
+            {
+                Debug.LogError($"[LocalDataIO] Failed to parse default resource at {resourcesPath}: {e.Message}");
+                return null;
+            }
+        }
     }
 }
-
 
 

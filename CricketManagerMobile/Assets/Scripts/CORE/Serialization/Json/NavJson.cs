@@ -13,6 +13,7 @@ namespace CORE.Serialization.Json
         /// Deserialize JSON into a strongly-typed object.
         /// </summary>
         public static T FromJson<T>(string json) => Deserialize<T>(json);
+        public static object FromJson(string json, Type type) => NavJsonParser.Deserialize(json, type);
 
         /// <summary>
         /// Serialize an object into compact JSON.

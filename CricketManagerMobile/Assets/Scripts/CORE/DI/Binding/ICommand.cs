@@ -7,4 +7,12 @@ namespace CORE.DI
     {
         void Execute(T payload);
     }
+
+    /// <summary>
+    /// Command contract for events without a payload.
+    /// </summary>
+    public interface ICommand
+    {
+        void Execute();
+    }
 }
