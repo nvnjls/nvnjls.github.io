@@ -13,11 +13,12 @@ namespace CORE.DI.Context
         {
             SubscribeForLifeCycleUpdates(view);
             InjectionBinder.InjectPropertiesInto(view);
-            // Make scene view instances available for injection into commands and other consumers.
+            // Make scene view instances available for injection 
             if (!InjectionBinder.IsBound(view.GetType()))
             {
                 InjectionBinder.BindSingleton(view.GetType(), view);
             }
+            view.BindEvents();
         }
 
         public void UnSubscribeViews()
@@ -33,7 +34,10 @@ namespace CORE.DI.Context
         }
 
         public abstract void MapBindings();
-        public abstract void OnInitialize();
+        public virtual void OnInitializeComplete()
+        {
+
+        }
 
         private void Awake()
         {
@@ -47,10 +51,10 @@ namespace CORE.DI.Context
             DataBinder = new DataBinder(InjectionBinder);
             InjectionBinder.BindSingleton(CommandBinder);
             InjectionBinder.BindSingleton(DataBinder);
-            CoreCreator.SetBinder(SubscribeView);
             MapBindings();
+            CoreCreator.SetBinder(SubscribeView);
             ScanAndRegisterSceneViews(SubscribeView);
-            OnInitialize();
+            OnInitializeComplete();
         }
 
         protected virtual void OnApplicationPause(bool pauseStatus)

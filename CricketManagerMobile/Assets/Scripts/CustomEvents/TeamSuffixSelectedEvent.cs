@@ -2,7 +2,7 @@ using CORE.DI.CustomEvents;
 
 namespace CustomEvents
 {
-    public class TeamSuffixSelectedEvent : BaseCoreEvent<string>
+    public class TeamSuffixSelectedEvent : CoreEvent<string>
     {
     }
 }

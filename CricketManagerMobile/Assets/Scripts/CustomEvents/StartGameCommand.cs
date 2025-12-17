@@ -8,13 +8,13 @@ namespace CustomEvents
     /// <summary>
     /// Starts the game by showing onboarding when the player has not completed it.
     /// </summary>
-    public class StartGameCommand : ICommand<string>
+    public class StartGameCommand : ICommand<UserDataModel>
     {
-        [Inject] private UserDataModel _userData;
 
-        public void Execute(string context)
+        public void Execute(UserDataModel userData)
         {
-
+            Debug.Log("Game Started. user country is: " + userData.SelectedCountryId + ", team is: " + userData.SelectedTeamSuffix + ", mascot is: " + userData.SelectedMascotId);
         }
     }
 }
+

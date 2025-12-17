@@ -2,7 +2,7 @@ using CORE.DI.CustomEvents;
 
 namespace CustomEvents
 {
-    public class StartGameEvent : BaseCoreEvent<string>
+    public class StartGameEvent : CoreEvent<UserDataModel>
     {
     }
 }

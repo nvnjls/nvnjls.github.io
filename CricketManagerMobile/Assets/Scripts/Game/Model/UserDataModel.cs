@@ -13,3 +13,4 @@ public class UserDataModel
         !string.IsNullOrWhiteSpace(SelectedCityId) &&
         !string.IsNullOrWhiteSpace(SelectedTeamSuffix);
 }
+

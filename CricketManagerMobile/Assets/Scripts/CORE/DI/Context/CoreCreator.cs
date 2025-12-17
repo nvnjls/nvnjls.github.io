@@ -21,13 +21,21 @@ namespace CORE.DI
                 throw new System.InvalidOperationException("InjectionBinder is not set. set binder in CoreContext first.");
             }
 
-            var instance = UnityEngine.Object.Instantiate(prefab, parent).GetComponent<T>();
+            var instanceRoot = UnityEngine.Object.Instantiate(prefab, parent);
+
+            // Inject and subscribe every View in the instantiated hierarchy, not just the root.
+            var views = instanceRoot.GetComponentsInChildren<View>(true);
+            foreach (var view in views)
+            {
+                SubscribeViewDelegate(view);
+            }
+
+            var instance = instanceRoot.GetComponentInChildren<T>(true);
             if (instance == null)
             {
                 throw new System.InvalidOperationException($"Prefab does not contain a component of type {typeof(T).Name}.");
             }
 
-            SubscribeViewDelegate(instance);
             return instance;
         }
     }

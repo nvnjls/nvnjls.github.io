@@ -2,7 +2,7 @@ using CORE.DI.CustomEvents;
 
 namespace CustomEvents
 {
-    public class CitySelectedEvent : BaseCoreEvent<CitySelectionPayload>
+    public class CitySelectedEvent : CoreEvent<CitySelectionPayload>
     {
     }
 }

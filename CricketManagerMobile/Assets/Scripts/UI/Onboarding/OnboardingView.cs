@@ -1,5 +1,6 @@
 using CORE.DI;
 using CustomEvents;
+using Unity.VisualScripting;
 using UnityEngine;
 
 namespace UI.Onboarding
@@ -17,15 +18,10 @@ namespace UI.Onboarding
 
         private string _selectedCountryId;
         private bool _teamSelectionInitialized;
-        private bool _countryEventBound;
 
-        private void OnEnable()
+        public override void BindEvents()
         {
-            if (!_countryEventBound)
-            {
-                BindEvent(_countrySelectedEvent, OnCountrySelected);
-                _countryEventBound = true;
-            }
+            BindEvent(_countrySelectedEvent, OnCountrySelected);
         }
 
         private void Start()
@@ -42,7 +38,6 @@ namespace UI.Onboarding
         protected override void OnDisable()
         {
             base.OnDisable();
-            _countryEventBound = false;
         }
 
         private void ShowCountrySelection()

@@ -62,19 +62,7 @@ namespace UI.Onboarding
 
         public void OnContinueClicked()
         {
-            if (_mascotCarousel == null)
-            {
-                Debug.LogError("[TeamSelectionView] Mascot carousel reference is missing.");
-                return;
-            }
-
-            var sprite = _mascotCarousel.GetCurrentMascotSprite();
-            if (_selectedMascotImage != null && sprite != null)
-            {
-                _selectedMascotImage.sprite = sprite;
-            }
-
-            var mascotId = sprite != null ? sprite.name : _mascotCarousel.GetCurrentMascotId();
+            var mascotId = _mascotCarousel.GetCurrentMascotId();
             _mascotSelectedEvent?.Dispatch(mascotId);
 
             var city = _cityCarousel != null ? _cityCarousel.GetCurrentCity() : null;
@@ -82,16 +70,6 @@ namespace UI.Onboarding
             {
                 Debug.LogError("[TeamSelectionView] No city selected or city carousel missing.");
                 return;
-            }
-
-            if (_selectedCityNameText != null)
-            {
-                _selectedCityNameText.text = city.Name ?? string.Empty;
-            }
-
-            if (_selectedCityInfoText != null)
-            {
-                _selectedCityInfoText.text = city.Info ?? string.Empty;
             }
 
             _citySelectedEvent?.Dispatch(new CitySelectionPayload
@@ -107,13 +85,10 @@ namespace UI.Onboarding
                 Debug.LogError("[TeamSelectionView] No team suffix selected or suffix carousel missing.");
                 return;
             }
-
-            if (_selectedTeamSuffixText != null)
-            {
-                _selectedTeamSuffixText.text = suffix;
-            }
-
             _teamSuffixSelectedEvent?.Dispatch(suffix);
+            Debug.Log("[TeamSelectionView] Continue clicked, selections dispatched.");
         }
     }
 }
+
+

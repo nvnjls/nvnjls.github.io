@@ -1,4 +1,5 @@
 using CORE.DI;
+using UnityEngine;
 
 namespace CustomEvents
 {
@@ -19,6 +20,7 @@ namespace CustomEvents
             _userData.SelectedCityId = payload.CityId;
             _userData.SelectedCityName = payload.CityName;
             _userData.SelectedCityFact = payload.CityFact;
+            Debug.Log($"CitySelectedCommand: Selected CityId={_userData.SelectedCityId}, CityName={_userData.SelectedCityName}");
         }
     }
 }

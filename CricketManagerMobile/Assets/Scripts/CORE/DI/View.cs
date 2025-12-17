@@ -22,7 +22,24 @@ namespace CORE.DI
         {
         }
 
-        protected void BindEvent<T>(BaseCoreEvent<T> evt, Action<T> handler)
+        public virtual void BindEvents()
+        {
+
+        }
+
+        protected void BindEvent<T>(CoreEvent<T> evt, Action<T> handler)
+        {
+            if (evt == null || handler == null)
+                return;
+
+            if (evt.HasListener(handler))
+                return;
+
+            evt.AddListener(handler);
+            _unbinders.Add(() => evt.RemoveListener(handler));
+        }
+
+        protected void BindEvent(CoreEvent evt, Action handler)
         {
             if (evt == null || handler == null)
                 return;

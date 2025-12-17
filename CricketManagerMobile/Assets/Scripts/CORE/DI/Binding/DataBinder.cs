@@ -54,22 +54,23 @@ namespace CORE.DI
             return (folder.Replace("\\", "/"), file);
         }
 
-        private object LoadModel(Type modelType, string path)
+        private T LoadModel<T>(string path) where T : class, new()
         {
             var (folder, file) = SplitPath(path);
-            var local = LocalDataIO.DecryptAndLoad(modelType, folder, file);
+            var local = LocalDataIO.DecryptAndLoad<T>(folder, file);
             if (local != null)
             {
                 return local;
             }
 
-            var fromResources = LocalDataIO.LoadDefault(modelType, path);
+            var fromResources = LocalDataIO.LoadDefault<T>(path);
             if (fromResources != null)
             {
                 return fromResources;
             }
 
-            return Activator.CreateInstance(modelType);
+            UnityEngine.Debug.LogWarning($"[DataBinder] Falling back to new instance for {typeof(T).Name} at path '{path}' because local save and default resource were not found.");
+            return Activator.CreateInstance<T>();
         }
 
         private class BindingInfo
@@ -98,7 +99,7 @@ namespace CORE.DI
                     return;
                 }
 
-                var instance = (T)_binder.LoadModel(modelType, path);
+                var instance = _binder.LoadModel<T>(path);
                 _binder._bindings[modelType] = new BindingInfo { Path = path, Instance = instance };
                 _binder._injectionBinder.BindSingleton(modelType, instance);
             }

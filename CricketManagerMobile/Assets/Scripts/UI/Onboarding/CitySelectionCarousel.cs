@@ -49,7 +49,7 @@ namespace UI.Onboarding
             }
 
             _currentCountryId = countryId;
-            InitializeWithCurrentIndex();
+            InitializeWithCurrentIndex(randomize: true);
             return _cities.Count > 0;
         }
 
@@ -105,11 +105,21 @@ namespace UI.Onboarding
             return true;
         }
 
-        private void InitializeWithCurrentIndex()
+        private void InitializeWithCurrentIndex(bool randomize = false)
         {
+            var startIndex = 0;
+            if (_cities.Count > 0 && randomize)
+            {
+                startIndex = Random.Range(0, _cities.Count);
+            }
+            else if (_carousel != null)
+            {
+                startIndex = Mathf.Clamp(_carousel.CurrentIndex, 0, Mathf.Max(_cities.Count - 1, 0));
+            }
+
             if (_carousel != null)
             {
-                _carousel.Initialize(_cities, OnIndexChanged, Mathf.Clamp(_carousel.CurrentIndex, 0, Mathf.Max(_cities.Count - 1, 0)));
+                _carousel.Initialize(_cities, OnIndexChanged, startIndex);
             }
 
             UpdateCity();

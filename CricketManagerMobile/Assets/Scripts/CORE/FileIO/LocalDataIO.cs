@@ -34,6 +34,7 @@ namespace CORE.FileIO
 
             if (!File.Exists(filePath))
             {
+                Debug.LogWarning($"[LocalDataIO] File not found at {filePath}");
                 return null;
             }
 
@@ -45,6 +46,11 @@ namespace CORE.FileIO
             catch (IOException e)
             {
                 Debug.LogError($"Failed to load file from {filePath}. Error: {e.Message}");
+                return null;
+            }
+            catch (Exception e)
+            {
+                Debug.LogError($"[LocalDataIO] Failed to decrypt/deserialize file at {filePath}: {e.Message}");
                 return null;
             }
         }
@@ -76,15 +82,44 @@ namespace CORE.FileIO
 
         private static string GetSavedKey()
         {
-            string ppk = "GameId";
+            const string ppk = "GameId";
+            const string keyFileName = ".encryption.key";
+
+            // Prefer PlayerPrefs, but also persist to disk as a backup so the same key survives prefs resets.
             if (PlayerPrefs.HasKey(ppk))
             {
                 return PlayerPrefs.GetString(ppk);
             }
 
+            // Attempt to read a previously saved key file if PlayerPrefs were cleared.
+            var keyFilePath = Path.Combine(Application.persistentDataPath, keyFileName);
+            if (File.Exists(keyFilePath))
+            {
+                try
+                {
+                    var fileKey = File.ReadAllText(keyFilePath);
+                    PlayerPrefs.SetString(ppk, fileKey);
+                    PlayerPrefs.Save();
+                    return fileKey;
+                }
+                catch (Exception e)
+                {
+                    Debug.LogWarning($"[LocalDataIO] Failed reading key file at {keyFilePath}: {e.Message}");
+                }
+            }
+
+            // Generate and persist a new key.
             var key = Cipher.GenerateBase64Key();
             PlayerPrefs.SetString(ppk, key);
             PlayerPrefs.Save();
+            try
+            {
+                File.WriteAllText(keyFilePath, key);
+            }
+            catch (Exception e)
+            {
+                Debug.LogWarning($"[LocalDataIO] Failed writing key file at {keyFilePath}: {e.Message}");
+            }
             return key;
         }
 
@@ -121,27 +156,5 @@ namespace CORE.FileIO
             }
         }
 
-        public static object LoadDefault(Type type, string resourcesPath)
-        {
-            if (type == null) throw new ArgumentNullException(nameof(type));
-            var textAsset = Resources.Load<TextAsset>(resourcesPath);
-            if (textAsset == null)
-            {
-                Debug.LogError($"[LocalDataIO] Default resource not found at Resources/{resourcesPath}.json");
-                return null;
-            }
-
-            try
-            {
-                return NavJson.FromJson(textAsset.text, type);
-            }
-            catch (Exception e)
-            {
-                Debug.LogError($"[LocalDataIO] Failed to parse default resource at {resourcesPath}: {e.Message}");
-                return null;
-            }
-        }
     }
 }
-
-

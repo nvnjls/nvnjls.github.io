@@ -21,7 +21,6 @@ namespace CORE.Serialization.Json
                 if (token == Token.Comma) continue;
                 var name = ParseString();
                 if (NextToken() != Token.Colon) return null;
-                reader.Read(); // :
                 table[name] = ParseValue(depth + 1);
             }
 

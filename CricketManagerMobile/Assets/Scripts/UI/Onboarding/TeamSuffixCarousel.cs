@@ -34,7 +34,7 @@ namespace UI.Onboarding
             }
 
             LoadSuffixes();
-            InitializeWithCurrentIndex();
+            InitializeWithCurrentIndex(randomize: true);
             _initialized = true;
             return _suffixes.Count > 0;
         }
@@ -68,11 +68,21 @@ namespace UI.Onboarding
             }
         }
 
-        private void InitializeWithCurrentIndex()
+        private void InitializeWithCurrentIndex(bool randomize = false)
         {
+            var startIndex = 0;
+            if (_suffixes.Count > 0 && randomize)
+            {
+                startIndex = Random.Range(0, _suffixes.Count);
+            }
+            else if (_carousel != null)
+            {
+                startIndex = Mathf.Clamp(_carousel.CurrentIndex, 0, Mathf.Max(_suffixes.Count - 1, 0));
+            }
+
             if (_carousel != null)
             {
-                _carousel.Initialize(_suffixes, OnIndexChanged, Mathf.Clamp(_carousel.CurrentIndex, 0, Mathf.Max(_suffixes.Count - 1, 0)));
+                _carousel.Initialize(_suffixes, OnIndexChanged, startIndex);
             }
 
             UpdateSuffix();

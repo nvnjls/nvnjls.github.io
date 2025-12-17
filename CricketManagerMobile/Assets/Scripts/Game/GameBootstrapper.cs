@@ -8,19 +8,21 @@ namespace Game
         public override void MapBindings()
         {
             DataBinder.Bind<UserDataModel>().ToDataAt("Json/System/UserData");
-            CommandBinder.Bind<CountrySelectedEvent, string>()
-                .To<CountrySelectedCommand>();
-            CommandBinder.Bind<MascotSelectedEvent, string>().To<MascotSelectedCommand>();
-            CommandBinder.Bind<CitySelectedEvent, CitySelectionPayload>().To<CitySelectedCommand>();
-            CommandBinder.Bind<TeamSuffixSelectedEvent, string>().To<TeamSuffixSelectedCommand>();
-            CommandBinder.Bind<StartGameEvent, string>().To<StartGameCommand>();
+            CommandBinder.BindEvent<CountrySelectedEvent>().To<CountrySelectedCommand>();
+            CommandBinder.BindEvent<MascotSelectedEvent>().To<MascotSelectedCommand>();
+            CommandBinder.BindEvent<CitySelectedEvent>().To<CitySelectedCommand>();
+            CommandBinder.BindEvent<TeamSuffixSelectedEvent>().To<TeamSuffixSelectedCommand>();
+            CommandBinder.BindEvent<StartGameEvent>().To<StartGameCommand>();
 
         }
 
-        public override void OnInitialize()
+        public void Start()
         {
             var startGameEvent = InjectionBinder.Resolve<StartGameEvent>();
-            startGameEvent.Dispatch("this");
+            var UserDataModel = InjectionBinder.Resolve<UserDataModel>();
+            startGameEvent.Dispatch(UserDataModel);
         }
     }
 }
+
+
