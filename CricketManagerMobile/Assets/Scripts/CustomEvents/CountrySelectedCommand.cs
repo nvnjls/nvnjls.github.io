@@ -11,13 +11,12 @@ namespace CustomEvents
 
         public void Execute(string payload)
         {
-            var countryId = payload;
             if (_userData == null)
             {
                 return;
             }
 
-            _userData.SelectedCountryId = countryId;
+            _userData.SelectedCountryId = payload;
         }
     }
 }

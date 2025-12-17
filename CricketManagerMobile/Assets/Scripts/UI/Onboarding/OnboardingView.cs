@@ -1,6 +1,5 @@
 using CORE.DI;
 using CustomEvents;
-using Unity.VisualScripting;
 using UnityEngine;
 
 namespace UI.Onboarding

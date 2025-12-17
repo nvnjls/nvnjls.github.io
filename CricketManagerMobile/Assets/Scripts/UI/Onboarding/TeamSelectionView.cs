@@ -16,9 +16,9 @@ namespace UI.Onboarding
         [SerializeField] private TeamSuffixCarousel _teamSuffixCarousel;
         [SerializeField] private TMP_Text _selectedTeamSuffixText;
 
-        [Inject] private MascotSelectedEvent _mascotSelectedEvent;
-        [Inject] private CitySelectedEvent _citySelectedEvent;
-        [Inject] private TeamSuffixSelectedEvent _teamSuffixSelectedEvent;
+        [Inject] private TeamSelectedEvent _teamSelectedEvent;
+
+        private string _countryId;
 
         internal bool Initialize(string countryId)
         {
@@ -28,6 +28,7 @@ namespace UI.Onboarding
                 return false;
             }
 
+            _countryId = countryId;
             var allOk = true;
 
             if (_mascotCarousel == null)
@@ -62,8 +63,18 @@ namespace UI.Onboarding
 
         public void OnContinueClicked()
         {
-            var mascotId = _mascotCarousel.GetCurrentMascotId();
-            _mascotSelectedEvent?.Dispatch(mascotId);
+            if (string.IsNullOrWhiteSpace(_countryId))
+            {
+                Debug.LogError("[TeamSelectionView] Cannot dispatch selection without a country id.");
+                return;
+            }
+
+            var mascotId = _mascotCarousel != null ? _mascotCarousel.GetCurrentMascotId() : null;
+            if (string.IsNullOrWhiteSpace(mascotId))
+            {
+                Debug.LogError("[TeamSelectionView] No mascot selected or mascot carousel missing.");
+                return;
+            }
 
             var city = _cityCarousel != null ? _cityCarousel.GetCurrentCity() : null;
             if (city == null)
@@ -72,23 +83,24 @@ namespace UI.Onboarding
                 return;
             }
 
-            _citySelectedEvent?.Dispatch(new CitySelectionPayload
-            {
-                CityId = city.Id,
-                CityName = city.Name,
-                CityFact = city.Info
-            });
-
             var suffix = _teamSuffixCarousel != null ? _teamSuffixCarousel.GetCurrentSuffix() : null;
             if (string.IsNullOrWhiteSpace(suffix))
             {
                 Debug.LogError("[TeamSelectionView] No team suffix selected or suffix carousel missing.");
                 return;
             }
-            _teamSuffixSelectedEvent?.Dispatch(suffix);
-            Debug.Log("[TeamSelectionView] Continue clicked, selections dispatched.");
+            var payload = new TeamSelectionPayload
+            {
+                CountryId = _countryId,
+                MascotId = mascotId,
+                CityId = city.Id,
+                CityName = city.Name,
+                CityFact = city.Info,
+                TeamSuffix = suffix
+            };
+
+            _teamSelectedEvent?.Dispatch(payload);
+            Debug.Log("[TeamSelectionView] Continue clicked, team selection dispatched.");
         }
     }
 }
-
-

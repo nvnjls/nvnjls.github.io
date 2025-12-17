@@ -1,7 +1,7 @@
-using CustomEvents;
-using CORE.DI;
 using UnityEngine;
 using UnityEngine.UI;
+using CORE.DI;
+using CustomEvents;
 
 namespace UI.Onboarding
 
@@ -17,16 +17,17 @@ namespace UI.Onboarding
         [Inject]
         private CountrySelectedEvent _countrySelectedEvent;
 
-
-        public void Initialize(Sprite flagIcon, string countryID)
+        public void Initialize(Sprite flagIcon, string countryId)
         {
             if (_flagImage != null)
+            {
                 _flagImage.sprite = flagIcon;
-            _countryNameText.text = countryID;
+            }
+            _countryNameText.text = countryId;
             var button = GetComponent<Button>();
             button.onClick.AddListener(() =>
             {
-                _countrySelectedEvent.Dispatch(countryID);
+                _countrySelectedEvent.Dispatch(countryId);
             });
         }
 

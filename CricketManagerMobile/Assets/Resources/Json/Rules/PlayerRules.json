@@ -1,0 +1,409 @@
+{
+    "SchemaVersion": "1.0.0",
+    "AgeRules": {
+        "InitialWorldFill": {
+            "Min": 18,
+            "Max": 36,
+            "BucketDistribution": [
+                {
+                    "AgeMin": 18,
+                    "AgeMax": 21,
+                    "Weight": 0.2
+                },
+                {
+                    "AgeMin": 22,
+                    "AgeMax": 27,
+                    "Weight": 0.35
+                },
+                {
+                    "AgeMin": 28,
+                    "AgeMax": 31,
+                    "Weight": 0.25
+                },
+                {
+                    "AgeMin": 32,
+                    "AgeMax": 36,
+                    "Weight": 0.2
+                }
+            ]
+        },
+        "YouthCampSpawn": {
+            "Distribution": "Triangular",
+            "Min": 18,
+            "Mode": 19,
+            "Max": 21
+        },
+        "MarketSpawn": {
+            "BucketDistribution": [
+                {
+                    "AgeMin": 22,
+                    "AgeMax": 27,
+                    "Weight": 0.35
+                },
+                {
+                    "AgeMin": 28,
+                    "AgeMax": 31,
+                    "Weight": 0.4
+                },
+                {
+                    "AgeMin": 32,
+                    "AgeMax": 34,
+                    "Weight": 0.2
+                },
+                {
+                    "AgeMin": 35,
+                    "AgeMax": 36,
+                    "Weight": 0.05
+                }
+            ]
+        },
+        "AgeBands": {
+            "Youth": {
+                "Min": 18,
+                "Max": 21
+            },
+            "Prime": {
+                "Min": 22,
+                "Max": 31
+            },
+            "Veteran": {
+                "Min": 32,
+                "Max": 36
+            }
+        }
+    },
+    "RarityRules": {
+        "StartingRatingRanges": {
+            "Common": [
+                20,
+                30
+            ],
+            "Rare": [
+                30,
+                50
+            ],
+            "Epic": [
+                50,
+                60
+            ],
+            "Legendary": [
+                60,
+                70
+            ]
+        },
+        "PotentialRanges": {
+            "Common": [
+                40,
+                60
+            ],
+            "Rare": [
+                55,
+                75
+            ],
+            "Epic": [
+                70,
+                90
+            ],
+            "Legendary": [
+                85,
+                100
+            ]
+        }
+    },
+    "SkillRules": {
+        "RatingScale": {
+            "Min": 0,
+            "Max": 100
+        },
+        "AgeCurveMultiplier": {
+            "Brackets": [
+                {
+                    "AgeMin": 0,
+                    "AgeMax": 22,
+                    "Mult": 0.75
+                },
+                {
+                    "AgeMin": 23,
+                    "AgeMax": 24,
+                    "Mult": 0.85
+                },
+                {
+                    "AgeMin": 25,
+                    "AgeMax": 27,
+                    "Mult": 0.95
+                },
+                {
+                    "AgeMin": 28,
+                    "AgeMax": 30,
+                    "Mult": 1.0
+                },
+                {
+                    "AgeMin": 31,
+                    "AgeMax": 33,
+                    "Mult": 0.9
+                },
+                {
+                    "AgeMin": 34,
+                    "AgeMax": 35,
+                    "Mult": 0.8
+                },
+                {
+                    "AgeMin": 36,
+                    "AgeMax": 99,
+                    "Mult": 0.65
+                }
+            ]
+        },
+        "RoleStatRules": {
+            "OverallRatingFormula": {
+                "BatsMan": {
+                    "Batting": 0.7,
+                    "Fielding": 0.3
+                },
+                "Bowler": {
+                    "Bowling": 0.7,
+                    "Fielding": 0.3
+                },
+                "WicketKeeper": {
+                    "Batting": 0.6,
+                    "Fielding": 0.4
+                },
+                "AllRounder": {
+                    "Batting": 0.35,
+                    "Bowling": 0.35,
+                    "Fielding": 0.3
+                }
+            },
+            "StatGeneration": {
+                "CoreRatingByRarity": {
+                    "Common": [
+                        30,
+                        50
+                    ],
+                    "Rare": [
+                        45,
+                        65
+                    ],
+                    "Epic": [
+                        60,
+                        80
+                    ],
+                    "Legendary": [
+                        75,
+                        90
+                    ]
+                },
+                "BatsMan": {
+                    "Batting": {
+                        "FromCore": true
+                    },
+                    "Fielding": {
+                        "FromCore": true
+                    },
+                    "Bowling": {
+                        "Range": [
+                            0,
+                            25
+                        ]
+                    }
+                },
+                "Bowler": {
+                    "Bowling": {
+                        "FromCore": true
+                    },
+                    "Fielding": {
+                        "FromCore": true
+                    },
+                    "Batting": {
+                        "Range": [
+                            0,
+                            25
+                        ]
+                    }
+                },
+                "WicketKeeper": {
+                    "Batting": {
+                        "FromCore": true
+                    },
+                    "Fielding": {
+                        "FromCore": true
+                    },
+                    "Bowling": {
+                        "Range": [
+                            0,
+                            5
+                        ]
+                    }
+                },
+                "AllRounder": {
+                    "Batting": {
+                        "FromCore": true
+                    },
+                    "Bowling": {
+                        "FromCore": true
+                    },
+                    "Fielding": {
+                        "FromCore": true
+                    }
+                }
+            }
+        },
+        "InitialState": {
+            "Stamina": {
+                "Range": [
+                    70,
+                    100
+                ]
+            },
+            "Form": {
+                "Range": [
+                    45,
+                    70
+                ]
+            },
+            "Morale": {
+                "Range": [
+                    60,
+                    90
+                ]
+            }
+        }
+    },
+    "TraitsRules": {
+        "RarityTraitCount": {
+            "Common": 0,
+            "Rare": 1,
+            "Epic": 2,
+            "Legendary": 3
+        }
+    },
+    "RetirementRules": {
+        "Trigger": "SeasonEndOnly",
+        "HardCapAge": 37,
+        "RetireChanceByAge": [
+            {
+                "AgeMin": 0,
+                "AgeMax": 31,
+                "P": 0.0
+            },
+            {
+                "AgeMin": 32,
+                "AgeMax": 32,
+                "P": 0.1
+            },
+            {
+                "AgeMin": 33,
+                "AgeMax": 33,
+                "P": 0.2
+            },
+            {
+                "AgeMin": 34,
+                "AgeMax": 34,
+                "P": 0.35
+            },
+            {
+                "AgeMin": 35,
+                "AgeMax": 35,
+                "P": 0.6
+            },
+            {
+                "AgeMin": 36,
+                "AgeMax": 36,
+                "P": 1.0
+            }
+        ],
+        "RarityMultiplier": {
+            "Common": 1.1,
+            "Rare": 1.0,
+            "Epic": 0.9,
+            "Legendary": 0.85
+        }
+    },
+    "GenerationContexts": {
+        "InitialWorldFill": {
+            "SyntheticBaseline": {
+                "CareerStartAge": 19,
+                "MatchesPerSeasonRange": [
+                    10,
+                    14
+                ]
+            }
+        },
+        "YouthCamp": {
+            "CareerStatsInit": "Zero",
+            "Rules": {
+                "OneActiveYouthAtATime": true,
+                "SpawnOnScoutClickOnly": true,
+                "ReplaceOnSignOrExpire": true,
+                "ExpireAfterSeasons": 2,
+                "ExpireAction": "AutoListToMarket"
+            }
+        },
+        "Market": {
+            "CareerStatsInit": "SyntheticBaseline",
+            "SyntheticBaseline": {
+                "CareerStartAge": 19,
+                "MatchesPerSeasonRange": [
+                    10,
+                    14
+                ],
+                "BatsmanRuns": {
+                    "RunsPerMatchLerp": {
+                        "Min": 18,
+                        "Max": 55,
+                        "Input": "BattingRatingNormalized"
+                    }
+                },
+                "BowlerWickets": {
+                    "WicketsPerMatchLerp": {
+                        "Min": 0.8,
+                        "Max": 3.0,
+                        "Input": "BowlingRatingNormalized"
+                    }
+                },
+                "Dismissals": {
+                    "DismissalChanceByBattingOrder": {
+                        "TopOrder": 0.05,
+                        "MiddleOrder": 0.1,
+                        "LowerOrder": 0.15
+                    }
+                }
+            },
+            "ListingRules": {
+                "ListDurationSeasons": 2,
+                "MarketListingsCap": 60,
+                "RefreshMode": "PerSeasonAndManualRefresh"
+            }
+        }
+    },
+    "VacancyFillPolicy": {
+        "Enabled": true,
+        "Method": "DeficitDriven",
+        "PickBand": "HighestDeficit",
+        "TieBreakOrder": [
+            "Prime",
+            "Veteran",
+            "Youth"
+        ],
+        "BandToAgeDistribution": {
+            "Youth": {
+                "Distribution": "Triangular",
+                "Min": 18,
+                "Mode": 19,
+                "Max": 21
+            },
+            "Prime": {
+                "Distribution": "Triangular",
+                "Min": 22,
+                "Mode": 27,
+                "Max": 31
+            },
+            "Veteran": {
+                "Distribution": "Triangular",
+                "Min": 32,
+                "Mode": 34,
+                "Max": 36
+            }
+        }
+    }
+}

@@ -1,26 +1,27 @@
 using CORE.DI;
-using UnityEngine;
 
 namespace CustomEvents
 {
     /// <summary>
-    /// Persists selected city to user data when city selection is confirmed.
+    /// Persists all team selection choices to the user data model.
     /// </summary>
-    public class CitySelectedCommand : ICommand<CitySelectionPayload>
+    public class TeamSelectedCommand : ICommand<TeamSelectionPayload>
     {
         [Inject] private UserDataModel _userData;
 
-        public void Execute(CitySelectionPayload payload)
+        public void Execute(TeamSelectionPayload payload)
         {
             if (payload == null || _userData == null)
             {
                 return;
             }
 
+            _userData.SelectedCountryId = payload.CountryId;
+            _userData.SelectedMascotId = payload.MascotId;
             _userData.SelectedCityId = payload.CityId;
             _userData.SelectedCityName = payload.CityName;
             _userData.SelectedCityFact = payload.CityFact;
-            Debug.Log($"CitySelectedCommand: Selected CityId={_userData.SelectedCityId}, CityName={_userData.SelectedCityName}");
+            _userData.SelectedTeamSuffix = payload.TeamSuffix;
         }
     }
 }

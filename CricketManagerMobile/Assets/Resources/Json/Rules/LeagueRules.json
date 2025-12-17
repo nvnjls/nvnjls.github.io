@@ -1,0 +1,48 @@
+{
+  "SchemaVersion": "1.0.0",
+  "Tiers": [
+    {
+      "Tier": "Amateur",
+      "DisplayName": "Amateur League",
+      "TeamCount": 4,
+      "NextLeagueSeats": 2,
+      "Info": "Local amateur competition."
+    },
+    {
+      "Tier": "SemiPro",
+      "DisplayName": "Semi-Pro League",
+      "TeamCount": 6,
+      "NextLeagueSeats": 2,
+      "Info": "Semi-professional competition."
+    },
+    {
+      "Tier": "Professional",
+      "DisplayName": "Professional League",
+      "TeamCount": 8,
+      "NextLeagueSeats": 2,
+      "Info": "National professional competition."
+    },
+    {
+      "Tier": "Premier",
+      "DisplayName": "Premier League",
+      "TeamCount": 8,
+      "NextLeagueSeats": 0,
+      "Info": "Top tier premier competition."
+    }
+  ],
+  "TierOrdering": [
+    "Amateur",
+    "SemiPro",
+    "Professional",
+    "Premier"
+  ],
+  "TeamAllocation": {
+    "PlayerTeamStartTier": "Amateur",
+    "FillOrder": [
+      "Amateur",
+      "SemiPro",
+      "Professional",
+      "Premier"
+    ]
+  }
+}

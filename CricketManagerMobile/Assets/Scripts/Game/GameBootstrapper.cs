@@ -9,9 +9,7 @@ namespace Game
         {
             DataBinder.Bind<UserDataModel>().ToDataAt("Json/System/UserData");
             CommandBinder.BindEvent<CountrySelectedEvent>().To<CountrySelectedCommand>();
-            CommandBinder.BindEvent<MascotSelectedEvent>().To<MascotSelectedCommand>();
-            CommandBinder.BindEvent<CitySelectedEvent>().To<CitySelectedCommand>();
-            CommandBinder.BindEvent<TeamSuffixSelectedEvent>().To<TeamSuffixSelectedCommand>();
+            CommandBinder.BindEvent<TeamSelectedEvent>().To<TeamSelectedCommand>();
             CommandBinder.BindEvent<StartGameEvent>().To<StartGameCommand>();
 
         }
@@ -24,5 +22,3 @@ namespace Game
         }
     }
 }
-
-

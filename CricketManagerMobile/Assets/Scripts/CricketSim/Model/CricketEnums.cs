@@ -6,7 +6,6 @@ namespace CricketSim.Model
         Amateur,
         SemiPro,
         Professional,
-        Elite,
         Premier
     }
 

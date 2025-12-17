@@ -1,0 +1,241 @@
+{
+    "SchemaVersion": "1.0.0",
+    "TeamGeneration": {
+        "TeamIdentity": {
+            "NameFormat": "{CityName} {Suffix}",
+            "DescriptionFormat": "Based in {CityName}. Known for {CountryTraitTag} cricket.",
+            "CitySource": "Resources/Json/{country}/Cities",
+            "SuffixSource": "Resources/Json/TeamNameSuffixes",
+            "EnsureUniqueNames": true,
+            "MaxNameCollisionRetries": 50
+        },
+        "InitialFans": {
+            "Mode": "ByLeagueTier",
+            "ByTier": {
+                "Amateur": {
+                    "Min": 200,
+                    "Max": 12000
+                },
+                "SemiPro": {
+                    "Min": 12000,
+                    "Max": 600000
+                },
+                "Professional": {
+                    "Min": 600000,
+                    "Max": 2500000
+                },
+                "Premier": {
+                    "Min": 2500000,
+                    "Max": 15000000
+                }
+            }
+        }
+    },
+    "RosterRules": {
+        "PlayersPerTeam": {
+            "Min": 16,
+            "Max": 20
+        },
+        "Composition": {
+            "WicketKeepers": {
+                "Min": 2,
+                "Max": 4,
+                "Preferred": 2
+            },
+            "SpecialistBatsmen": {
+                "Min": 5,
+                "Max": 8,
+                "Preferred": 6
+            },
+            "SpecialistBowlers": {
+                "Min": 5,
+                "Max": 8,
+                "Preferred": 6
+            },
+            "AllRounders": {
+                "Min": 2,
+                "Max": 4,
+                "Preferred": 3
+            }
+        },
+        "BattingPositionTargets": {
+            "TopOrder": {
+                "Min": 3,
+                "Max": 5,
+                "Preferred": 4
+            },
+            "MiddleOrder": {
+                "Min": 4,
+                "Max": 6,
+                "Preferred": 5
+            },
+            "LowerOrder": {
+                "Min": 3,
+                "Max": 5,
+                "Preferred": 4
+            }
+        },
+        "CaptainSelection": {
+            "ChooseFrom": "HighestLeadershipProxy",
+            "Fallback": "HighestOverallRating"
+        },
+        "RarityComposition": {
+            "Tiers": {
+                "Amateur": {
+                    "Targets": {
+                        "Common": 12,
+                        "Rare": 3,
+                        "Epic": 1,
+                        "Legendary": 0
+                    },
+                    "Caps": {
+                        "Common": 18,
+                        "Rare": 6,
+                        "Epic": 1,
+                        "Legendary": 0
+                    }
+                },
+                "SemiPro": {
+                    "Targets": {
+                        "Common": 9,
+                        "Rare": 6,
+                        "Epic": 1,
+                        "Legendary": 0
+                    },
+                    "Caps": {
+                        "Common": 14,
+                        "Rare": 9,
+                        "Epic": 2,
+                        "Legendary": 0
+                    }
+                },
+                "Professional": {
+                    "Targets": {
+                        "Common": 4,
+                        "Rare": 10,
+                        "Epic": 2,
+                        "Legendary": 0
+                    },
+                    "Caps": {
+                        "Common": 8,
+                        "Rare": 12,
+                        "Epic": 4,
+                        "Legendary": 2
+                    }
+                },
+                "Premier": {
+                    "Targets": {
+                        "Common": 0,
+                        "Rare": 11,
+                        "Epic": 3,
+                        "Legendary": 2
+                    },
+                    "Caps": {
+                        "Common": 0,
+                        "Rare": 14,
+                        "Epic": 6,
+                        "Legendary": 4
+                    }
+                }
+            },
+            "Guarantees": {
+                "OneEpicAge18PerTeam": true,
+                "EpicAge18RoleBias": {
+                    "BatsMan": 0.4,
+                    "Bowler": 0.3,
+                    "AllRounder": 0.2,
+                    "WicketKeeper": 0.1
+                }
+            }
+        },
+        "AgeComposition": {
+            "AgeBands": [
+                {
+                    "Id": "Youth",
+                    "Min": 18,
+                    "Max": 21
+                },
+                {
+                    "Id": "Prime",
+                    "Min": 22,
+                    "Max": 31
+                },
+                {
+                    "Id": "Veteran",
+                    "Min": 32,
+                    "Max": 36
+                }
+            ],
+            "Tiers": {
+                "Amateur": {
+                    "Targets": {
+                        "Youth": 4,
+                        "Prime": 9,
+                        "Veteran": 3
+                    },
+                    "Min": {
+                        "Youth": 2,
+                        "Prime": 8,
+                        "Veteran": 1
+                    },
+                    "Max": {
+                        "Youth": 6,
+                        "Prime": 12,
+                        "Veteran": 4
+                    }
+                },
+                "SemiPro": {
+                    "Targets": {
+                        "Youth": 3,
+                        "Prime": 10,
+                        "Veteran": 3
+                    },
+                    "Min": {
+                        "Youth": 1,
+                        "Prime": 8,
+                        "Veteran": 1
+                    },
+                    "Max": {
+                        "Youth": 5,
+                        "Prime": 13,
+                        "Veteran": 4
+                    }
+                },
+                "Professional": {
+                    "Targets": {
+                        "Youth": 2,
+                        "Prime": 11,
+                        "Veteran": 3
+                    },
+                    "Min": {
+                        "Youth": 1,
+                        "Prime": 9,
+                        "Veteran": 1
+                    },
+                    "Max": {
+                        "Youth": 4,
+                        "Prime": 13,
+                        "Veteran": 4
+                    }
+                },
+                "Premier": {
+                    "Targets": {
+                        "Youth": 1,
+                        "Prime": 12,
+                        "Veteran": 3
+                    },
+                    "Min": {
+                        "Youth": 0,
+                        "Prime": 10,
+                        "Veteran": 1
+                    },
+                    "Max": {
+                        "Youth": 3,
+                        "Prime": 14,
+                        "Veteran": 4
+                    }
+                }
+            }
+        }
+    }
+}
