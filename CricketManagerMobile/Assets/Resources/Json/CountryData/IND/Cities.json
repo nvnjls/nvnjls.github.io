@@ -1,0 +1,152 @@
+{
+  "CITY001": {
+    "name": "Mumbai",
+    "population": 21000000,
+    "fact": "The toughest talent pool in India — picking Mumbai means unlocking prodigies and handling legendary fan expectations."
+  },
+  "CITY002": {
+    "name": "Delhi",
+    "population": 19800000,
+    "fact": "Known for fiery, aggressive cricket cultures — Delhi squads bring passion and pressure-driven performances."
+  },
+  "CITY003": {
+    "name": "Bangalore",
+    "population": 13200000,
+    "fact": "A paradise for big hitters — high-scoring pitches make Bangalore perfect for explosive batting teams."
+  },
+  "CITY004": {
+    "name": "Hyderabad",
+    "population": 10200000,
+    "fact": "Produces elegant stroke-makers and fiery pacers — ideal for balanced, tactical squads."
+  },
+  "CITY005": {
+    "name": "Chennai",
+    "population": 11300000,
+    "fact": "A spin-lover’s dream — slow turning pitches give Chennai teams a huge home advantage."
+  },
+  "CITY006": {
+    "name": "Kolkata",
+    "population": 14900000,
+    "fact": "Home of iconic cricket moments — Kolkata fans create unmatched stadium atmospheres."
+  },
+  "CITY007": {
+    "name": "Pune",
+    "population": 6600000,
+    "fact": "Disciplined cricketing culture — great for managers who value consistency and controlled gameplay."
+  },
+  "CITY008": {
+    "name": "Ahmedabad",
+    "population": 8200000,
+    "fact": "Boasts the world’s largest cricket stadium — huge attendance boosts your team’s revenue and morale."
+  },
+  "CITY009": {
+    "name": "Jaipur",
+    "population": 4000000,
+    "fact": "Dry climate helps swing bowlers — ideal if you want to build a deadly pace attack."
+  },
+  "CITY010": {
+    "name": "Lucknow",
+    "population": 3800000,
+    "fact": "A rising cricket hub — perfect for managers who love nurturing raw young talent."
+  },
+  "CITY011": {
+    "name": "Kanpur",
+    "population": 3200000,
+    "fact": "Unpredictable pitches reward clever managers who adapt strategies mid-match."
+  },
+  "CITY012": {
+    "name": "Nagpur",
+    "population": 2900000,
+    "fact": "Dry surfaces turn sharply — a dream city for spin-heavy squad building."
+  },
+  "CITY013": {
+    "name": "Indore",
+    "population": 3000000,
+    "fact": "One of India’s most batting-friendly cities — ideal for creating run-machine squads."
+  },
+  "CITY014": {
+    "name": "Bhopal",
+    "population": 2600000,
+    "fact": "Fantastic for long-term managers — a reservoir of underrated players waiting to be developed."
+  },
+  "CITY015": {
+    "name": "Surat",
+    "population": 7000000,
+    "fact": "Home to agile, fast fielders — Surat teams excel in pressure situations."
+  },
+  "CITY016": {
+    "name": "Patna",
+    "population": 2500000,
+    "fact": "A goldmine for fearless hitters — choosing Patna means discovering raw power talents."
+  },
+  "CITY017": {
+    "name": "Coimbatore",
+    "population": 2300000,
+    "fact": "Known for producing technically sound batters — great for classic cricket purists."
+  },
+  "CITY018": {
+    "name": "Visakhapatnam",
+    "population": 2200000,
+    "fact": "Balanced conditions — perfect for managers who love building all-rounder-heavy squads."
+  },
+  "CITY019": {
+    "name": "Kochi",
+    "population": 2100000,
+    "fact": "Coastal airflow boosts swing — perfect for managers who love new-ball dominance."
+  },
+  "CITY020": {
+    "name": "Thiruvananthapuram",
+    "population": 1900000,
+    "fact": "A modern cricketing fortress — boosts fan engagement and premium ticket sales."
+  },
+  "CITY021": {
+    "name": "Chandigarh",
+    "population": 1600000,
+    "fact": "Pipeline of tough, aggressive North Indian cricketers — ideal for high-intensity playstyles."
+  },
+  "CITY022": {
+    "name": "Ranchi",
+    "population": 1400000,
+    "fact": "Birthplace of MS Dhoni — your team gets an automatic ‘finisher mindset’ reputation boost."
+  },
+  "CITY023": {
+    "name": "Guwahati",
+    "population": 1100000,
+    "fact": "Northeast’s cricket capital — picking Guwahati expands your fanbase into an untapped region."
+  },
+  "CITY024": {
+    "name": "Vadodara",
+    "population": 2100000,
+    "fact": "Land of all-rounders — great for managers who rely on flexible, multi-role players."
+  },
+  "CITY025": {
+    "name": "Rajkot",
+    "population": 1600000,
+    "fact": "Flat tracks produce batting spectacles — ideal for aggressive, boundary-hitting squads."
+  },
+  "CITY026": {
+    "name": "Jamshedpur",
+    "population": 1300000,
+    "fact": "Excellent training culture — youth players here develop faster than average."
+  },
+  "CITY027": {
+    "name": "Dehradun",
+    "population": 1000000,
+    "fact": "Altitude advantage yields extra bounce — a secret weapon for bowlers."
+  },
+  "CITY028": {
+    "name": "Mangalore",
+    "population": 620000,
+    "fact": "Players from here are known for strong temperament — perfect for tight run chases."
+  },
+  "CITY029": {
+    "name": "Amritsar",
+    "population": 1200000,
+    "fact": "Famous for raw power hitters — ideal for fearless batting lineups."
+  },
+  "CITY030": {
+    "name": "Mysore",
+    "population": 980000,
+    "fact": "Calm, methodical cricketing culture — great for building technically strong squads long-term."
+  }
+}

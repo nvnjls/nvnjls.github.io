@@ -1,0 +1,52 @@
+{
+  "AFG001": {
+    "name": "Kabul",
+    "population": 4434550,
+    "fact": "The high-altitude capital; Kabul National Cricket Stadium is the country's primary hub, known for a thin atmosphere that helps the ball travel further."
+  },
+  "AFG002": {
+    "name": "Kandahar",
+    "population": 614254,
+    "fact": "A historic cultural center with a major international stadium; the dry, dusty conditions are a dream for master leg-spinners."
+  },
+  "AFG003": {
+    "name": "Herat",
+    "population": 574300,
+    "fact": "A western trade hub; its unique climate produces gritty, resilient cricketers often known for their physical endurance."
+  },
+  "AFG004": {
+    "name": "Mazar-i-Sharif",
+    "population": 523300,
+    "fact": "The northern stronghold for the sport; home to a newly developing stadium aimed at grassroots talent discovery."
+  },
+  "AFG005": {
+    "name": "Jalalabad",
+    "population": 271900,
+    "fact": "Home to the Ghazi Amanullah Khan Stadium; known as a 'nursery' for the national team due to its year-round playing weather."
+  },
+  "AFG006": {
+    "name": "Lashkar Gah",
+    "population": 276831,
+    "fact": "The desert heat of the Helmand region produces hardy fast bowlers with a naturally aggressive playstyle."
+  },
+  "AFG007": {
+    "name": "Kunduz",
+    "population": 268893,
+    "fact": "A regional hub near the northern border; known for producing technically sound opening batters."
+  },
+  "AFG008": {
+    "name": "Khost",
+    "population": 160214,
+    "fact": "Famous for its passionate local 'Spin Ghar' regional fanbase; matches here provide a massive morale boost to home squads."
+  },
+  "AFG009": {
+    "name": "Ghazni",
+    "population": 143379,
+    "fact": "An ancient fortress city; the hard, bouncy tracks here reward tall bowlers who can exploit steep bounce."
+  },
+  "AFG010": {
+    "name": "Gardez",
+    "population": 103601,
+    "fact": "A mountainous eastern hub; cold-weather training here builds high-stamina players with superior mental toughness."
+  }
+}

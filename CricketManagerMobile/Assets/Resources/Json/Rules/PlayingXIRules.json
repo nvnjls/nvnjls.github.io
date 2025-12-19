@@ -1,0 +1,59 @@
+{
+    "SchemaVersion": "1.0.0",
+    "PlayingXI": {
+        "TotalPlayers": 11,
+        "MaxForeignPlayers": 4,
+        "RoleRequirements": {
+            "WicketKeeper": {
+                "Min": 1,
+                "Max": 1
+            },
+            "BatsMan": {
+                "Min": 4,
+                "Max": 6
+            },
+            "Bowler": {
+                "Min": 4,
+                "Max": 6
+            },
+            "AllRounder": {
+                "Min": 1,
+                "Max": 3
+            }
+        },
+        "BowlingStyleRequirements": {
+            "MinPaceBowlers": 2,
+            "MinSpinBowlers": 1
+        }
+    },
+    "SelectionRules": {
+        "PrimaryMetric": "OverallRating",
+        "WhenMultipleValidPlayers": "Random"
+    },
+    "BattingOrderRules": {
+        "TopOrderSlots": 3,
+        "MiddleOrderSlots": 4,
+        "LowerOrderSlots": 4,
+        "RolePriority": {
+            "TopOrder": [
+                "BatsMan",
+                "AllRounder",
+                "WicketKeeper"
+            ],
+            "MiddleOrder": [
+                "BatsMan",
+                "AllRounder",
+                "WicketKeeper"
+            ],
+            "LowerOrder": [
+                "AllRounder",
+                "Bowler"
+            ]
+        }
+    },
+    "FallbackRules": {
+        "IfRoleUnavailable": "RelaxMaximums",
+        "IfBowlingStyleUnavailable": "IgnoreBowlingStyle",
+        "EnsurePlayingXI": true
+    }
+}

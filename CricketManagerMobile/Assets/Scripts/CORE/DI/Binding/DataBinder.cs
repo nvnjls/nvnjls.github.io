@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using CORE.FileIO;
+using UnityEngine.Experimental.GlobalIllumination;
 
 namespace CORE.DI
 {
@@ -37,7 +38,7 @@ namespace CORE.DI
                 return;
 
             var (folder, file) = SplitPath(info.Path);
-            LocalDataIO.EncryptAndSave(info.Instance, folder, file);
+            LocalDataIO.Save(info.Instance, folder, file);
         }
 
         private (string folder, string file) SplitPath(string path)
@@ -57,7 +58,7 @@ namespace CORE.DI
         private T LoadModel<T>(string path) where T : class, new()
         {
             var (folder, file) = SplitPath(path);
-            var local = LocalDataIO.DecryptAndLoad<T>(folder, file);
+            var local = LocalDataIO.Load<T>(folder, file);
             if (local != null)
             {
                 return local;

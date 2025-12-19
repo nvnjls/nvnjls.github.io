@@ -1,7 +1,10 @@
 using System;
+using System.Runtime.InteropServices;
 using CORE.DI;
+using CricketSim.Model;
 using CustomEvents;
 using UI.Onboarding;
+using UI.TeamManagement;
 using UnityEngine;
 
 namespace UI.Menu
@@ -9,12 +12,17 @@ namespace UI.Menu
     public class MenuView : View
     {
         [SerializeField] GameObject PopupContainer;
-
+        [SerializeField] TeamView TeamView;
         [Inject] private StartGameEvent _startGameEvent;
+
+        [Inject] private SetupGameEvent _setupGameEvent;
+
 
         public override void BindEvents()
         {
             BindEvent(_startGameEvent, OnStartGame);
+            BindEvent(_setupGameEvent, InitializeGameUI);
+
         }
 
         private void OnStartGame(UserDataModel userData)
@@ -29,8 +37,13 @@ namespace UI.Menu
                 OnboardingView obv = CoreCreator.Instantiate<OnboardingView>(Resources.Load<GameObject>("UI/OnboardingScreenView"), PopupContainer.transform);
                 obv.gameObject.SetActive(true);
             }
+
         }
 
+        private void InitializeGameUI(Team team)
+        {
+            TeamView.Initialize(team);
+        }
 
     }
 }

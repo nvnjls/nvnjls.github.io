@@ -1,0 +1,127 @@
+{
+  "PAK001": {
+    "name": "Karachi",
+    "population": 18076794,
+    "fact": "A coastal powerhouse — the high humidity at the National Bank Stadium assists reverse swing, making it a dream for legendary pace bowlers."
+  },
+  "PAK002": {
+    "name": "Lahore",
+    "population": 14825828,
+    "fact": "The spiritual heart of Pakistan cricket — the Gaddafi Stadium atmosphere provides a massive 'home pride' boost to local squads."
+  },
+  "PAK003": {
+    "name": "Faisalabad",
+    "population": 3892830,
+    "fact": "Industrial grit meets cricket — known for producing incredibly hard-working and disciplined players who excel in long sessions."
+  },
+  "PAK004": {
+    "name": "Peshawar",
+    "population": 2548929,
+    "fact": "A hub for raw, high-altitude pace — produces fearless bowlers with naturally high release points and aggressive mindsets."
+  },
+  "PAK005": {
+    "name": "Gujranwala",
+    "population": 2543542,
+    "fact": "The city of wrestlers and cricketers — produces physically imposing players with unmatched stamina and explosive power."
+  },
+  "PAK006": {
+    "name": "Rawalpindi",
+    "population": 2486558,
+    "fact": "Home of the 'Pindi Express' — the skiddy, fast tracks here are perfect for managers building a terrifying pace attack."
+  },
+  "PAK007": {
+    "name": "Multan",
+    "population": 2258379,
+    "fact": "A batter's paradise — extreme heat and flat tracks at the Multan Cricket Stadium lead to legendary high-scoring spectacles."
+  },
+  "PAK008": {
+    "name": "Hyderabad",
+    "population": 2058729,
+    "fact": "Slow, turning tracks — the dry conditions here provide a natural advantage to tactical off-spinners and leg-break specialists."
+  },
+  "PAK009": {
+    "name": "Islamabad",
+    "population": 1301128,
+    "fact": "The modern high-performance hub — features world-class academies that specialize in developing Technically Perfect (TP) youth players."
+  },
+  "PAK010": {
+    "name": "Quetta",
+    "population": 1253108,
+    "fact": "High-altitude advantage — the thin air helps the ball travel faster through the air, perfect for big-hitting boundary hunters."
+  },
+  "PAK011": {
+    "name": "Bahawalpur",
+    "population": 970074,
+    "fact": "Historical cricketing ties — a region known for nurturing classical stroke-makers and traditional spin talent."
+  },
+  "PAK012": {
+    "name": "Sialkot",
+    "population": 789386,
+    "fact": "The world's cricket gear capital — hosting matches here grants a 'Premium Equipment' buff, slightly increasing player bat speed."
+  },
+  "PAK013": {
+    "name": "Sargodha",
+    "population": 775091,
+    "fact": "Known for producing calm, methodical cricketers who value consistency and controlled match-building."
+  },
+  "PAK014": {
+    "name": "Larkana",
+    "population": 609434,
+    "fact": "A reservoir of untapped talent from the Sindh interior — ideal for managers who love scouting for raw 'diamond in the rough' players."
+  },
+  "PAK015": {
+    "name": "Sukkur",
+    "population": 595585,
+    "fact": "The ultimate test of fitness — the intense arid heat rewards squads with elite conditioning and endurance."
+  },
+  "PAK016": {
+    "name": "Sheikhupura",
+    "population": 587443,
+    "fact": "A historic satellite for Lahore’s talent pool — famous for producing reliable, technically sound opening batters."
+  },
+  "PAK017": {
+    "name": "Rahim Yar Khan",
+    "population": 530892,
+    "fact": "Produces versatile all-rounders — the diverse playing conditions here develop multi-role flexibility in young cricketers."
+  },
+  "PAK018": {
+    "name": "Dera Ghazi Khan",
+    "population": 526088,
+    "fact": "Gritty regional talent — players from this region are known for their high mental resilience and 'fighting' spirit in tight chases."
+  },
+  "PAK019": {
+    "name": "Sahiwal",
+    "population": 495075,
+    "fact": "A nursery for middle-order stability — produces batters who excel at rotating strike and building long innings."
+  },
+  "PAK020": {
+    "name": "Wah",
+    "population": 485860,
+    "fact": "A disciplined, high-IQ cricketing environment — perfect for building squads with superior defensive tactical attributes."
+  },
+  "PAK021": {
+    "name": "Jhang",
+    "population": 483182,
+    "fact": "Famous for elegant, wristy batters — produces cricketers with high aesthetic 'style' ratings and excellent placement."
+  },
+  "PAK022": {
+    "name": "Gujrat",
+    "population": 469248,
+    "fact": "Produces sharp, agile fielders — teams from Gujrat excel in pressure situations and close-in catching."
+  },
+  "PAK023": {
+    "name": "Okara",
+    "population": 447596,
+    "fact": "A fertile ground for emerging athletic talent — known for high-velocity bowlers and fast-moving outfielders."
+  },
+  "PAK024": {
+    "name": "Kasur",
+    "population": 423971,
+    "fact": "Local high-intensity games — creates cricketers who thrive in loud, high-pressure environments."
+  },
+  "PAK025": {
+    "name": "Mardan",
+    "population": 422758,
+    "fact": "Nurturing ground for fearless power hitters — choosing Mardan gives you access to some of the cleanest strikers in the North."
+  }
+}

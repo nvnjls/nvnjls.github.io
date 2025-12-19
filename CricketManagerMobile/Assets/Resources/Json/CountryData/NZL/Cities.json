@@ -1,0 +1,52 @@
+{
+  "NZ001": {
+    "name": "Auckland",
+    "population": 1657000,
+    "fact": "The unique drop-in pitch at Eden Park has extremely short straight boundaries, making it a dream for power-hitters but a nightmare for bowlers."
+  },
+  "NZ002": {
+    "name": "Wellington",
+    "population": 418500,
+    "fact": "Known as the 'Windy City,' the heavy gales at the Basin Reserve can cause the ball to swing and drift unpredictably, rewarding master swing bowlers."
+  },
+  "NZ003": {
+    "name": "Christchurch",
+    "population": 381500,
+    "fact": "Hagley Oval offers a classic English-style lush green outfield and consistent bounce, perfect for technically sound opening batters."
+  },
+  "NZ004": {
+    "name": "Hamilton",
+    "population": 176500,
+    "fact": "Seddon Park features a boutique, village-style atmosphere with pitches that often slow down, giving a significant boost to tactical off-spinners."
+  },
+  "NZ005": {
+    "name": "Tauranga",
+    "population": 151300,
+    "fact": "Bay Oval is famous for its excellent drainage and flat tracks, often leading to high-scoring T20 spectacles and aggressive batting buffs."
+  },
+  "NZ006": {
+    "name": "Dunedin",
+    "population": 130700,
+    "fact": "The southernmost international ground in the world; the chilly conditions can stiffen fingers, testing the 'Handling' and 'Fielding' attributes of visiting teams."
+  },
+  "NZ007": {
+    "name": "Napier",
+    "population": 65000,
+    "fact": "McLean Park is historically one of the most batting-friendly wickets in the country, ideal for breaking run-scoring records in your simulation."
+  },
+  "NZ008": {
+    "name": "Nelson",
+    "population": 54100,
+    "fact": "A sunny regional hub with a boutique ground; provides a morale boost to players who prefer calm, high-visibility playing environments."
+  },
+  "NZ009": {
+    "name": "Whangarei",
+    "population": 58000,
+    "fact": "The northernmost cricket hub; the sub-tropical humidity helps the ball retain its shine longer, assisting traditional seam bowlers."
+  },
+  "NZ010": {
+    "name": "Invercargill",
+    "population": 56000,
+    "fact": "Produces gritty, cold-weather hardened cricketers; players from this region have higher 'Mental Toughness' and 'Stamina' stats."
+  }
+}

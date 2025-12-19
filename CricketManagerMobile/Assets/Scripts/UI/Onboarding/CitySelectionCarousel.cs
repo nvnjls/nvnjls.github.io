@@ -1,5 +1,4 @@
 using System.Collections.Generic;
-using System.Globalization;
 using CORE.DI;
 using CORE.ExtendedUI;
 using CORE.Serialization.Json;
@@ -60,7 +59,7 @@ namespace UI.Onboarding
 
         private bool LoadCities(string countryId)
         {
-            var path = $"Json/{countryId}/Cities";
+            var path = $"Json/CountryData/{countryId}/Cities";
             var textAsset = Resources.Load<TextAsset>(path);
             if (textAsset == null)
             {
@@ -87,7 +86,7 @@ namespace UI.Onboarding
                         Id = kvp.Key,
                         Name = GetString(cityData, "name"),
                         Info = GetString(cityData, "fact"),
-                        Population = ParsePopulation(GetString(cityData, "population"))
+                        Population = GetInt(cityData, "population")
                     };
 
                     if (!string.IsNullOrWhiteSpace(city.Name))
@@ -175,17 +174,24 @@ namespace UI.Onboarding
             return data.TryGetValue(key, out var value) ? value?.ToString() : null;
         }
 
-        private static float ParsePopulation(string populationText)
+        private static int GetInt(Dictionary<string, object> data, string key)
         {
-            if (string.IsNullOrWhiteSpace(populationText))
-            {
-                return 0f;
-            }
+            if (data == null || string.IsNullOrEmpty(key))
+                return 0;
 
-            var cleaned = populationText.Replace(",", "");
-            return float.TryParse(cleaned, NumberStyles.Any, CultureInfo.InvariantCulture, out var result)
-                ? result
-                : 0f;
+            if (!data.TryGetValue(key, out var value) || value == null) return 0;
+
+            switch (value)
+            {
+                case int i:
+                    return i;
+                case long l:
+                    return (int)l;
+                case double d:
+                    return (int)d;
+                default:
+                    return int.TryParse(value.ToString(), out var parsed) ? parsed : 0;
+            }
         }
     }
 }

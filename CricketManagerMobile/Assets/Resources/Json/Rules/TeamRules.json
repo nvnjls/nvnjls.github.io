@@ -39,7 +39,7 @@
         "Composition": {
             "WicketKeepers": {
                 "Min": 2,
-                "Max": 4,
+                "Max": 3,
                 "Preferred": 2
             },
             "SpecialistBatsmen": {

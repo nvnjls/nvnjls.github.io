@@ -9,7 +9,8 @@ namespace CricketSim.Model
         public string Description { get; set; }
         public string CountryId { get; set; }
         public int Fans { get; set; }
-        public List<string> PlayerIds { get; set; }
+        public List<Player> Players { get; set; }
+        public List<string> PlayingXIPlayerIds { get; set; }
     }
 
 }

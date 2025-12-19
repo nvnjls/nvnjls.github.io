@@ -8,12 +8,12 @@ namespace CORE.DI
     /// <summary>
     /// Binds events to one or more command types and executes them when invoked.
     /// </summary>
-    public class CommandBinder
+    public class EventBinder
     {
         private readonly InjectionBinder _injectionBinder;
         private readonly Dictionary<Type, List<Type>> _eventToCommands = new();
 
-        public CommandBinder(InjectionBinder injectionBinder)
+        public EventBinder(InjectionBinder injectionBinder)
         {
             _injectionBinder = injectionBinder ?? throw new ArgumentNullException(nameof(injectionBinder));
         }
@@ -109,11 +109,11 @@ namespace CORE.DI
 
         public class BindExpression<TPayload>
         {
-            private readonly CommandBinder _binder;
+            private readonly EventBinder _binder;
             private readonly Type _eventType;
             private readonly CoreEvent<TPayload> _eventInstance;
 
-            public BindExpression(CommandBinder binder, Type eventType, CoreEvent<TPayload> eventInstance)
+            public BindExpression(EventBinder binder, Type eventType, CoreEvent<TPayload> eventInstance)
             {
                 _binder = binder;
                 _eventType = eventType;
@@ -155,11 +155,11 @@ namespace CORE.DI
 
         public class BindExpression
         {
-            private readonly CommandBinder _binder;
+            private readonly EventBinder _binder;
             private readonly Type _eventType;
             private readonly CoreEvent _eventInstance;
 
-            public BindExpression(CommandBinder binder, Type eventType, CoreEvent eventInstance)
+            public BindExpression(EventBinder binder, Type eventType, CoreEvent eventInstance)
             {
                 _binder = binder;
                 _eventType = eventType;
@@ -182,14 +182,14 @@ namespace CORE.DI
                     commands.Add(commandType);
                     _eventInstance.AddListener(() =>
                     {
-                    try
-                    {
-                        var command = (ICommand)_binder._injectionBinder.Resolve(commandType);
-                        _binder._injectionBinder.InjectPropertiesInto(command);
-                        command.Execute();
-                    }
-                    catch (Exception ex)
-                    {
+                        try
+                        {
+                            var command = (ICommand)_binder._injectionBinder.Resolve(commandType);
+                            _binder._injectionBinder.InjectPropertiesInto(command);
+                            command.Execute();
+                        }
+                        catch (Exception ex)
+                        {
                             Debug.LogError($"[CommandBinder] Failed executing command {commandType.Name} for event {_eventType.Name}: {ex.Message}");
                         }
                     });
@@ -204,12 +204,12 @@ namespace CORE.DI
         /// </summary>
         public class BindExpressionDynamic
         {
-            private readonly CommandBinder _binder;
+            private readonly EventBinder _binder;
             private readonly Type _eventType;
             private readonly Type _payloadType; // void indicates no payload
             private readonly object _eventInstance;
 
-            public BindExpressionDynamic(CommandBinder binder, Type eventType, Type payloadType, object eventInstance)
+            public BindExpressionDynamic(EventBinder binder, Type eventType, Type payloadType, object eventInstance)
             {
                 _binder = binder;
                 _eventType = eventType;

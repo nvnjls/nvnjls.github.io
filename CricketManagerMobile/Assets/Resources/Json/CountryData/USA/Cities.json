@@ -1,0 +1,127 @@
+{
+  "USA001": {
+    "name": "NY",
+    "population": 8478072,
+    "fact": "The global financial center; home to the high-capacity Nassau County stadium and a massive, diverse cricketing fanbase."
+  },
+  "USA002": {
+    "name": "LA",
+    "population": 3878704,
+    "fact": "The entertainment capital; hosting the return of cricket to the Olympics in 2028 and home to the star-studded Knight Riders."
+  },
+  "USA003": {
+    "name": "Chicago",
+    "population": 2721308,
+    "fact": "A high-intensity market; known for its fierce local leagues and massive South Asian population driving demand for the sport."
+  },
+  "USA004": {
+    "name": "Houston",
+    "population": 2390125,
+    "fact": "A humid, pace-friendly hub; Moosa Stadium is an ICC-certified venue that rewards raw speed and reverse swing."
+  },
+  "USA005": {
+    "name": "Phoenix",
+    "population": 1673164,
+    "fact": "Extreme desert heat; tests player stamina and favors dry-zone specialists who can handle sun-baked outfields."
+  },
+  "USA006": {
+    "name": "Philadelphia",
+    "population": 1573916,
+    "fact": "The cradle of American cricket; historic clubs here maintain traditional standards and prioritize technical mastery."
+  },
+  "USA007": {
+    "name": "SA",
+    "population": 1526656,
+    "fact": "A rapidly growing Texas hub; provides a morale boost for teams looking to expand their presence in the southern frontier."
+  },
+  "USA008": {
+    "name": "SD",
+    "population": 1404452,
+    "fact": "Coastal conditions and mild weather; ideal for developing consistent seamers and agile, fast outfielders."
+  },
+  "USA009": {
+    "name": "Dallas",
+    "population": 1326087,
+    "fact": "The heart of MLC; Grand Prairie Stadium is the nation's premier purpose-built venue with a world-class atmosphere."
+  },
+  "USA010": {
+    "name": "SJ",
+    "population": 997368,
+    "fact": "The tech capital; home to a data-driven cricket culture that rewards analytical managers and tactical depth."
+  },
+  "USA011": {
+    "name": "Austin",
+    "population": 993588,
+    "fact": "A high-growth talent reservoir; picking Austin attracts young, adventurous players with high potential for skill development."
+  },
+  "USA012": {
+    "name": "Jacksonville",
+    "population": 1009833,
+    "fact": "A strategic southeastern hub; offers vast open spaces for developing large-scale training facilities and academies."
+  },
+  "USA013": {
+    "name": "FW",
+    "population": 1008106,
+    "fact": "A gritty, blue-collar environment; produces tough cricketers who excel in high-pressure, physical situations."
+  },
+  "USA014": {
+    "name": "Charlotte",
+    "population": 943476,
+    "fact": "A rising southern powerhouse; known for producing disciplined all-rounders in a professional sporting environment."
+  },
+  "USA015": {
+    "name": "Columbus",
+    "population": 933263,
+    "fact": "A massive regional base; features dedicated youth grounds that speed up the progression of academy players."
+  },
+  "USA016": {
+    "name": "Indianapolis",
+    "population": 891484,
+    "fact": "Home to a premier World Sports Park; the high-quality facilities provide a permanent boost to team fitness ratings."
+  },
+  "USA017": {
+    "name": "SF",
+    "population": 827526,
+    "fact": "Known for the iconic Unicorns; the Bay Area's unique microclimate can cause unexpected ball swing in early sessions."
+  },
+  "USA018": {
+    "name": "Seattle",
+    "population": 780995,
+    "fact": "A high-tech cricketing frontier; home to the Orcas and a community that values innovative, analytical strategies."
+  },
+  "USA019": {
+    "name": "Denver",
+    "population": 729019,
+    "fact": "Mile-high altitude; the thin air makes the ball fly further, giving a boost to boundary-hitting power."
+  },
+  "USA020": {
+    "name": "OKC",
+    "population": 712919,
+    "fact": "Wide-open plains and heavy winds; rewards bowlers who can control ball drift and batters with strong core strength."
+  },
+  "USA021": {
+    "name": "Nashville",
+    "population": 704963,
+    "fact": "A vibrant, high-energy market; provides a significant revenue boost through high ticket sales and fan engagement."
+  },
+  "USA022": {
+    "name": "DC",
+    "population": 702250,
+    "fact": "The capital of the Freedom; a hub for high-profile matches that attract national and international attention."
+  },
+  "USA023": {
+    "name": "EP",
+    "population": 681723,
+    "fact": "High-altitude desert conditions; ideal for training players in extreme environments to build elite mental grit."
+  },
+  "USA024": {
+    "name": "LV",
+    "population": 678922,
+    "fact": "The ultimate entertainment hub; hosting night matches here significantly boosts team fame and player celebrity status."
+  },
+  "USA025": {
+    "name": "Boston",
+    "population": 673458,
+    "fact": "A historic academic center; produces high-IQ cricketers who excel in complex, strategic match scenarios."
+  }
+}

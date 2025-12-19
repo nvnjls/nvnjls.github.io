@@ -7,7 +7,9 @@ namespace CORE.Serialization.Json
         private void SerializeObject(object obj, int depth)
         {
             GuardCycles(obj);
-            var props = obj.GetType().GetProperties(BindingFlags.Public | BindingFlags.Instance);
+            var type = obj.GetType();
+            var props = type.GetProperties(BindingFlags.Public | BindingFlags.Instance);
+            var fields = type.GetFields(BindingFlags.Public | BindingFlags.Instance);
             _builder.Append('{');
             var first = true;
             foreach (var prop in props)
@@ -19,6 +21,17 @@ namespace CORE.Serialization.Json
                 SerializeString(prop.Name);
                 _builder.Append(_pretty ? ": " : ":");
                 SerializeValue(prop.GetValue(obj), depth + 1);
+                first = false;
+            }
+
+            foreach (var field in fields)
+            {
+                if (field.GetCustomAttribute<NavJsonIgnoreAttribute>() != null) continue;
+                if (!first) _builder.Append(',');
+                WriteNewLine(depth + 1);
+                SerializeString(field.Name);
+                _builder.Append(_pretty ? ": " : ":");
+                SerializeValue(field.GetValue(obj), depth + 1);
                 first = false;
             }
 

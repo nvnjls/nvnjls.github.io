@@ -11,5 +11,6 @@ namespace CustomEvents
         public string CityName { get; set; }
         public string CityFact { get; set; }
         public string TeamSuffix { get; set; }
+        public string TeamId { get; set; }
     }
 }

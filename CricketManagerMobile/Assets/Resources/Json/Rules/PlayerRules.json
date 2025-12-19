@@ -251,20 +251,20 @@
         "InitialState": {
             "Stamina": {
                 "Range": [
-                    70,
-                    100
+                    4,
+                    5
                 ]
             },
             "Form": {
                 "Range": [
-                    45,
-                    70
+                    4,
+                    5
                 ]
             },
             "Morale": {
                 "Range": [
-                    60,
-                    90
+                    4,
+                    5
                 ]
             }
         }
@@ -330,14 +330,7 @@
             }
         },
         "YouthCamp": {
-            "CareerStatsInit": "Zero",
-            "Rules": {
-                "OneActiveYouthAtATime": true,
-                "SpawnOnScoutClickOnly": true,
-                "ReplaceOnSignOrExpire": true,
-                "ExpireAfterSeasons": 2,
-                "ExpireAction": "AutoListToMarket"
-            }
+            "CareerStatsInit": "Zero"
         },
         "Market": {
             "CareerStatsInit": "SyntheticBaseline",

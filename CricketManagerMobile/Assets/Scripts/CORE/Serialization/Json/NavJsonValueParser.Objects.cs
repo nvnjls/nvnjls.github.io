@@ -11,7 +11,7 @@ namespace CORE.Serialization.Json
         private Dictionary<string, object> ParseObject(int depth)
         {
             EnsureDepth(depth);
-            var table = new Dictionary<string, object>(StringComparer.Ordinal);
+            var table = new Dictionary<string, object>(StringComparer.OrdinalIgnoreCase);
             reader.Read(); // {
 
             while (true)

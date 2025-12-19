@@ -1,0 +1,127 @@
+{
+  "AUS001": {
+    "name": "Sydney",
+    "population": 5143256,
+    "fact": "The historic heart of Australian cricket — the SCG is a spin-friendly haven that rewards tactical patience and elite leg-spinners."
+  },
+  "AUS002": {
+    "name": "Melbourne",
+    "population": 5245182,
+    "fact": "Home to the massive MCG — the sheer scale of the stadium boosts team revenue and provides a 'big stage' morale buff for high-pressure matches."
+  },
+  "AUS003": {
+    "name": "Brisbane",
+    "population": 2693649,
+    "fact": "The 'Gabba' is a fast-bowling fortress — known for extra bounce and pace, making it the ultimate destination for aggressive, intimidation-based bowling squads."
+  },
+  "AUS004": {
+    "name": "Perth",
+    "population": 2363562,
+    "fact": "Blistering heat and lightning-fast tracks — Perth produces the quickest pitches in the world, ideal for managers who value raw, terrifying pace."
+  },
+  "AUS005": {
+    "name": "Adelaide",
+    "population": 1449366,
+    "fact": "The home of Day-Night spectacles — specialized pink-ball conditions here favor swing bowlers and reward clever tactical timing."
+  },
+  "AUS006": {
+    "name": "Gold Coast",
+    "population": 750997,
+    "fact": "A modern, high-energy T20 hub — perfect for managers who focus on explosive short-form entertainment and rapid brand growth."
+  },
+  "AUS007": {
+    "name": "Newcastle",
+    "population": 534033,
+    "fact": "A gritty industrial cricket hub — produces tough, hard-working players with high mental resilience in tight games."
+  },
+  "AUS008": {
+    "name": "Canberra",
+    "population": 510641,
+    "fact": "A high-altitude advantage with a pristine outfield — Manuka Oval is a batter's paradise, rewarding clean strikers and high-scoring strategies."
+  },
+  "AUS009": {
+    "name": "Sunshine Coast",
+    "population": 417982,
+    "fact": "Coastal airflow and humid conditions — ideal for nurturing young swing bowlers who can exploit the sea breeze."
+  },
+  "AUS010": {
+    "name": "Wollongong",
+    "population": 318258,
+    "fact": "Coastal conditions that favor seam movement — excellent for building a balanced bowling attack with high tactical depth."
+  },
+  "AUS011": {
+    "name": "Geelong",
+    "population": 308915,
+    "fact": "A strong regional pipeline for Victoria — known for producing disciplined all-rounders and technically sound captains."
+  },
+  "AUS012": {
+    "name": "Hobart",
+    "population": 233592,
+    "fact": "Chilly air and heavy atmosphere — Bellerive Oval offers massive assistance to swing and seam bowlers, perfect for early wickets."
+  },
+  "AUS013": {
+    "name": "Townsville",
+    "population": 189356,
+    "fact": "North Queensland's cricket capital — tropical conditions test player stamina and reward high fitness levels."
+  },
+  "AUS014": {
+    "name": "Cairns",
+    "population": 163214,
+    "fact": "The gateway to the tropics — humid air and slow surfaces provide a unique challenge for managers who favor tactical spin."
+  },
+  "AUS015": {
+    "name": "Toowoomba",
+    "population": 152087,
+    "fact": "Garden city conditions — a rich tradition of producing high-quality youth talent with strong foundational techniques."
+  },
+  "AUS016": {
+    "name": "Darwin",
+    "population": 138567,
+    "fact": "The dry-season cricket hub — intense heat and unique clay surfaces favor players with extreme physical endurance."
+  },
+  "AUS017": {
+    "name": "Ballarat",
+    "population": 119284,
+    "fact": "High-intensity regional culture — produces fearless cricketers known for aggressive playstyles in colder climates."
+  },
+  "AUS018": {
+    "name": "Bendigo",
+    "population": 106022,
+    "fact": "A historic sporting center — rewards consistent, methodical gameplay and produces reliable middle-order batters."
+  },
+  "AUS019": {
+    "name": "Albury",
+    "population": 101370,
+    "fact": "A cross-border talent pool — unique location allows managers to scout from both NSW and Victorian pathways."
+  },
+  "AUS020": {
+    "name": "Launceston",
+    "population": 93194,
+    "fact": "Home to some of Australia's oldest clubs — a traditionalist's dream for building squads with deep technical mastery."
+  },
+  "AUS021": {
+    "name": "Mackay",
+    "population": 89193,
+    "fact": "Regional Queensland powerhouse — produces raw power hitters who thrive in high-scoring, explosive environments."
+  },
+  "AUS022": {
+    "name": "Rockhampton",
+    "population": 82876,
+    "fact": "Tough tropical conditions — ideal for training players with high mental grit and heat tolerance."
+  },
+  "AUS023": {
+    "name": "Bunbury",
+    "population": 82626,
+    "fact": "Western Australia’s regional gem — a reservoir of underrated pace bowlers waiting for a national breakthrough."
+  },
+  "AUS024": {
+    "name": "Bundaberg",
+    "population": 78626,
+    "fact": "Small city with big talent — produces resilient cricketers known for their 'never say die' attitude in tight run chases."
+  },
+  "AUS025": {
+    "name": "Coffs Harbour",
+    "population": 76479,
+    "fact": "Coastal haven with excellent facilities — a popular hub for neutral matches and developing versatile all-rounders."
+  }
+}

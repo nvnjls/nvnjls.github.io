@@ -1,0 +1,52 @@
+{
+  "LKA001": {
+    "name": "Colombo",
+    "population": 5648000,
+    "fact": "Home to the R. Premadasa Stadium and SSC — famous for record-breaking Test totals and a high-energy, urban atmosphere."
+  },
+  "LKA002": {
+    "name": "SJK",
+    "population": 2234289,
+    "fact": "The official capital and administrative heart of the sport, hosting elite high-performance academies."
+  },
+  "LKA003": {
+    "name": "Moratuwa",
+    "population": 207755,
+    "fact": "De Soysa Stadium is legendary for its beachside vibe and producing fearless, hard-hitting opening batters."
+  },
+  "LKA004": {
+    "name": "Negombo",
+    "population": 153670,
+    "fact": "Humid coastal air aids swing; known for producing agile fielders and a fast-paced coastal cricket culture."
+  },
+  "LKA005": {
+    "name": "Kandy",
+    "population": 125351,
+    "fact": "Pallekele Stadium offers a scenic mountain backdrop and pitches that reward swing and disciplined seam bowling."
+  },
+  "LKA006": {
+    "name": "Galle",
+    "population": 99478,
+    "fact": "The Galle International Stadium is one of the world's most iconic spin-friendly venues, flanked by a historic Dutch Fort."
+  },
+  "LKA007": {
+    "name": "Trincomalee",
+    "population": 99135,
+    "fact": "A historic port city with a growing talent pool; its deep-water harbor atmosphere creates unique playing conditions."
+  },
+  "LKA008": {
+    "name": "Jaffna",
+    "population": 88138,
+    "fact": "The rising cricket hub of the North — known for discovering gritty, technically sound players from an untapped region."
+  },
+  "LKA009": {
+    "name": "Dambulla",
+    "population": 72000,
+    "fact": "Situated in the dry zone; Rangiri Dambulla Stadium is known for reliable weather and tactical pace-friendly wickets."
+  },
+  "LKA010": {
+    "name": "Hambantota",
+    "population": 11213,
+    "fact": "The Mahinda Rajapaksa Stadium is famous for its open, windy layout that tests a batter's strength and aids natural swing."
+  }
+}

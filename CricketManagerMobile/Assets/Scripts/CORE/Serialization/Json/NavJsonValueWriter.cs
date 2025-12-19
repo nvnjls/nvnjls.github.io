@@ -31,20 +31,26 @@ namespace CORE.Serialization.Json
                 case null:
                     _builder.Append("null");
                     break;
+                case DateTime dt:
+                    SerializeString(dt.ToString("o"));
+                    break;
                 case string s:
                     SerializeString(s);
                     break;
+                case Enum e:
+                    SerializeString(e.ToString());
+                    break;
                 case bool b:
                     _builder.Append(b ? "true" : "false");
+                    break;
+                case IConvertible conv when conv.GetTypeCode() is >= TypeCode.SByte and <= TypeCode.Decimal:
+                    _builder.Append(Convert.ToString(conv, System.Globalization.CultureInfo.InvariantCulture));
                     break;
                 case IDictionary dict:
                     SerializeDictionary(dict, depth);
                     break;
                 case IList list:
                     SerializeArray(list, depth);
-                    break;
-                case Enum e:
-                    SerializeString(e.ToString());
                     break;
                 default:
                     SerializeObject(value, depth);

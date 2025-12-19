@@ -8,7 +8,6 @@ namespace CricketSim.Model
         public DateTime CurrentDate { get; set; }
         public DateTime WorldStartDate { get; set; }
         public List<string> CountryIdList { get; set; }
-        public List<Contract> Contracts { get; set; }
 
         public int GetSeasonForDate(DateTime date)
         {

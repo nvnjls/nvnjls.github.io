@@ -1,0 +1,127 @@
+{
+  "ENG001": {
+    "name": "London",
+    "population": 8982000,
+    "fact": "Home to the 'Home of Cricket' (Lord's) and the historic Oval — ideal for a mix of traditional and modern high-pressure matches."
+  },
+  "ENG002": {
+    "name": "Birmingham",
+    "population": 1149000,
+    "fact": "Edgbaston is known for its electric atmosphere and swing-friendly conditions, perfect for managers who value noisy home support."
+  },
+  "ENG003": {
+    "name": "Manchester",
+    "population": 553000,
+    "fact": "Old Trafford offers true bounce and pace, but be prepared for 'rain-interrupted' tactical shifts in your match engine."
+  },
+  "ENG004": {
+    "name": "Leeds",
+    "population": 793000,
+    "fact": "Headingley's slope and overcast skies make it a swing-bowler's paradise, rewarding clever seam movement and patient batting."
+  },
+  "ENG005": {
+    "name": "Nottingham",
+    "population": 331000,
+    "fact": "Trent Bridge is a historic venue for high-scoring limited-overs games and legendary swing bowling under the floodlights."
+  },
+  "ENG006": {
+    "name": "Southampton",
+    "population": 253000,
+    "fact": "The Ageas Bowl's open layout favors cross-breezes, helping spin and swing to dominate in the later sessions."
+  },
+  "ENG007": {
+    "name": "Bristol",
+    "population": 467000,
+    "fact": "Known for short boundaries and flat decks, this is a top-tier city for building a 'six-hitting' aggressive squad."
+  },
+  "ENG008": {
+    "name": "Durham",
+    "population": 52000,
+    "fact": "The Riverside Ground's northern location often yields damp, green pitches that provide extra juice for your fast bowlers."
+  },
+  "ENG009": {
+    "name": "Leicester",
+    "population": 357000,
+    "fact": "A historic breeding ground for multi-talented all-rounders; perfect for managers building versatile, utility-heavy teams."
+  },
+  "ENG010": {
+    "name": "Northampton",
+    "population": 224000,
+    "fact": "Dry pitches often assist slow-medium pacers and tactical spinners, making it a dream for disciplined, economy-focused squads."
+  },
+  "ENG011": {
+    "name": "Derby",
+    "population": 261000,
+    "fact": "Consistent, hard tracks reward technically sound batters who can build long, methodical innings."
+  },
+  "ENG012": {
+    "name": "Worcester",
+    "population": 102000,
+    "fact": "The scenic New Road ground is prone to flooding, but when dry, it offers some of the best batting conditions in the country."
+  },
+  "ENG013": {
+    "name": "Taunton",
+    "population": 68000,
+    "fact": "Somerset's home is a 'Ciderabad' batting paradise; high scores are the norm here, so stock up on boundary-hitters."
+  },
+  "ENG014": {
+    "name": "Canterbury",
+    "population": 157000,
+    "fact": "Famous for the 'Lime Tree' ground; the unique boundary rules and coastal air provide a nostalgic and tactical challenge."
+  },
+  "ENG015": {
+    "name": "Chelmsford",
+    "population": 181000,
+    "fact": "A fortress for aggressive T20 play; the passionate fans and tight boundaries boost your squad's momentum significantly."
+  },
+  "ENG016": {
+    "name": "Hove",
+    "population": 91000,
+    "fact": "Coastal breezes at Sussex's home ground assist natural outswing, making new-ball bowlers extremely lethal."
+  },
+  "ENG017": {
+    "name": "Scarborough",
+    "population": 61000,
+    "fact": "A festival-style atmosphere on a bouncy track; perfect for scouting raw, aggressive talent during summer peaks."
+  },
+  "ENG018": {
+    "name": "Oxford",
+    "population": 152000,
+    "fact": "A hub for intellectual cricket strategy; produces players with high 'Cricket IQ' and superior mental attributes."
+  },
+  "ENG019": {
+    "name": "Cambridge",
+    "population": 124000,
+    "fact": "Tradition meets technique; known for technically perfect batters and disciplined bowling units."
+  },
+  "ENG020": {
+    "name": "Sheffield",
+    "population": 584000,
+    "fact": "A gritty industrial background produces tough, resilient players who excel in pressure-cooker away games."
+  },
+  "ENG021": {
+    "name": "Liverpool",
+    "population": 498000,
+    "fact": "Sporting passion runs deep here; picking Liverpool grants a massive 'Home Advantage' morale boost."
+  },
+  "ENG022": {
+    "name": "Newcastle",
+    "population": 300000,
+    "fact": "Cooler temperatures and northern grit make players from this region exceptionally hardy in long Test matches."
+  },
+  "ENG023": {
+    "name": "Brighton",
+    "population": 290000,
+    "fact": "A trendy cricket hub focusing on fast-paced, high-entertainment limited overs gameplay."
+  },
+  "ENG024": {
+    "name": "York",
+    "population": 210000,
+    "fact": "Rich historical ties to Yorkshire cricket; provides a steady stream of technically sound, high-potential youth talent."
+  },
+  "ENG025": {
+    "name": "Cardiff",
+    "population": 362000,
+    "fact": "While in Wales, it is a key venue for the ECB; known for turning tracks that favor elite spin-bowling rotations."
+  }
+}

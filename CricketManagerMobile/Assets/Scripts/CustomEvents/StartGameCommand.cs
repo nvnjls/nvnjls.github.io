@@ -1,12 +1,11 @@
-using System;
 using CORE.DI;
-using UI.Onboarding;
 using UnityEngine;
 
 namespace CustomEvents
 {
+
     /// <summary>
-    /// Starts the game by showing onboarding when the player has not completed it.
+    /// Starts the game by showing onboarding when the game is started.
     /// </summary>
     public class StartGameCommand : ICommand<UserDataModel>
     {

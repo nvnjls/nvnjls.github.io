@@ -1,0 +1,52 @@
+{
+  "BGD001": {
+    "name": "Dhaka",
+    "population": 22015000,
+    "fact": "The bustling capital and the heart of the nation's cricket; home to the iconic Sher-e-Bangla National Stadium."
+  },
+  "BGD002": {
+    "name": "Chattogram",
+    "population": 7639000,
+    "fact": "A major port city with a historic cricketing legacy; known for the Zahur Ahmed Chowdhury Stadium which often aids spin."
+  },
+  "BGD003": {
+    "name": "Gazipur",
+    "population": 2677715,
+    "fact": "A rapidly growing industrial hub; its proximity to Dhaka makes it a key region for feeding talent into the national academies."
+  },
+  "BGD004": {
+    "name": "Khulna",
+    "population": 1500000,
+    "fact": "A riverside city known for producing technically sound players; home to the Sheikh Abu Naser Stadium."
+  },
+  "BGD005": {
+    "name": "Narayanganj",
+    "population": 967951,
+    "fact": "Home to the Khan Shaheb Osman Ali Stadium in Fatullah, famous for hosting high-stakes international matches."
+  },
+  "BGD006": {
+    "name": "Rajshahi",
+    "population": 763580,
+    "fact": "A historic education hub with a strong domestic cricket presence at the Shaheed Kamruzzaman Stadium."
+  },
+  "BGD007": {
+    "name": "Sylhet",
+    "population": 532839,
+    "fact": "Known for the picturesque Sylhet International Cricket Stadium, which often features green, seaming tracks."
+  },
+  "BGD008": {
+    "name": "Rangpur",
+    "population": 708570,
+    "fact": "A key northern hub; the 'Cricket Garden' ground here is a popular venue for domestic first-class matches."
+  },
+  "BGD009": {
+    "name": "Cumilla",
+    "population": 440233,
+    "fact": "Produces high-intensity athletes; the local fans are among the most passionate in the Bangladesh Premier League (BPL)."
+  },
+  "BGD010": {
+    "name": "Barishal",
+    "population": 419484,
+    "fact": "A southern stronghold for the sport; its regional stadium is a nursery for emerging bowling talent."
+  }
+}

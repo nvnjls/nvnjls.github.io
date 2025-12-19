@@ -1,0 +1,127 @@
+{
+  "RSA001": {
+    "name": "Johannesburg",
+    "population": 5926668,
+    "fact": "The 'Bullring' (Wanderers) is high altitude — the ball travels further for batters, and the pace is lightning fast."
+  },
+  "RSA002": {
+    "name": "Cape Town",
+    "population": 4772846,
+    "fact": "Newlands is famous for its afternoon sea breeze; perfect for swing bowlers who can move the ball late in the day."
+  },
+  "RSA003": {
+    "name": "Durban",
+    "population": 3953654,
+    "fact": "Coastal humidity leads to heavy swing early on, but the Kingsmead pitch often slows down, aiding tactical spinners."
+  },
+  "RSA004": {
+    "name": "Pretoria",
+    "population": 2565660,
+    "fact": "Centurion is known for its legendary 'Pistorius' bounce — a nightmare for visiting batters but a dream for tall pacers."
+  },
+  "RSA005": {
+    "name": "Port Elizabeth",
+    "population": 1271776,
+    "fact": "St George's Park features a slower, abrasive pitch — ideal for reverse swing and patient, methodical middle-order batters."
+  },
+  "RSA006": {
+    "name": "Bloemfontein",
+    "population": 555331,
+    "fact": "A dry, inland hub with true bounce; consistently rewards technically sound players and offers a fair contest."
+  },
+  "RSA007": {
+    "name": "East London",
+    "population": 334336,
+    "fact": "Windy coastal conditions test a bowler's control but help clever medium-pacers find unexpected movement."
+  },
+  "RSA008": {
+    "name": "Benoni",
+    "population": 158777,
+    "fact": "A historic talent nursery; picking Benoni boosts your youth academy's efficiency for discovering raw bowling talent."
+  },
+  "RSA009": {
+    "name": "Pietermaritzburg",
+    "population": 223448,
+    "fact": "Produces gritty, high-stamina players; your squad gets a mental resilience buff during long away tours."
+  },
+  "RSA010": {
+    "name": "Kimberley",
+    "population": 225160,
+    "fact": "Extreme heat and dry air; requires elite player fitness but offers significant assistance to leg-spinners."
+  },
+  "RSA011": {
+    "name": "Polokwane",
+    "population": 227301,
+    "fact": "A rising hub for northern talent; perfect for managers who want to expand their fanbase into the Limpopo region."
+  },
+  "RSA012": {
+    "name": "Mbombela",
+    "population": 150000,
+    "fact": "Humid, tropical conditions; tests player endurance and rewards squads with high 'Conditioning' stats."
+  },
+  "RSA013": {
+    "name": "Potchefstroom",
+    "population": 162762,
+    "fact": "The 'Home of High Performance'; hosting matches here increases your players' skill development rate."
+  },
+  "RSA014": {
+    "name": "George",
+    "population": 157395,
+    "fact": "Lush outfields and coastal moisture; helps seamers maintain the condition of the ball for longer periods."
+  },
+  "RSA015": {
+    "name": "Paarl",
+    "population": 112062,
+    "fact": "Nestled in the mountains; the still air and hot sun make this one of the highest-scoring grounds in the country."
+  },
+  "RSA016": {
+    "name": "Worcester",
+    "population": 97098,
+    "fact": "Regional stronghold for technically sound batters; known for producing 'Anchor' players for the national side."
+  },
+  "RSA017": {
+    "name": "Vanderbijlpark",
+    "population": 95000,
+    "fact": "Industrial grit; produces tough, fast bowlers who thrive on flat, unhelpful tracks."
+  },
+  "RSA018": {
+    "name": "Welkom",
+    "population": 211011,
+    "fact": "Produces 'mining town' mental toughness; players are less likely to experience morale drops under pressure."
+  },
+  "RSA019": {
+    "name": "Stellenbosch",
+    "population": 190000,
+    "fact": "A hub for elite coaching and scientific analysis; boosts your team's 'Tactical Awareness' attribute."
+  },
+  "RSA020": {
+    "name": "Ladysmith",
+    "population": 64855,
+    "fact": "Inland conditions with variable bounce; rewards managers who can adapt their field placements mid-match."
+  },
+  "RSA021": {
+    "name": "Grahamstown",
+    "population": 50217,
+    "fact": "Classic school-level cricket culture; generates youth players with exceptionally high 'Basics' and 'Technique'."
+  },
+  "RSA022": {
+    "name": "Upington",
+    "population": 74834,
+    "fact": "Desert-fringe heat; the ultimate test of hydration and stamina for your visiting opponents."
+  },
+  "RSA023": {
+    "name": "Oudtshoorn",
+    "population": 61507,
+    "fact": "Produces unique, unorthodox talent; a great place to find 'mystery' bowlers or inventive batters."
+  },
+  "RSA024": {
+    "name": "Richards Bay",
+    "population": 57387,
+    "fact": "Intense coastal humidity aids old-ball reverse swing earlier than in other South African regions."
+  },
+  "RSA025": {
+    "name": "Krugersdorp",
+    "population": 140643,
+    "fact": "Rugged terrain and hard tracks; produces aggressive fast-medium bowlers and fearless fielders."
+  }
+}

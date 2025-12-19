@@ -1,0 +1,52 @@
+{
+  "WIN001": {
+    "name": "Kingston",
+    "population": 1180000,
+    "fact": "Sabina Park is historic for its steep bounce and pace — it is a graveyard for tentative batters and a playground for fast bowlers."
+  },
+  "WIN002": {
+    "name": "Bridgetown",
+    "population": 110000,
+    "fact": "Known as 'The Mecca' of Caribbean cricket; the Kensington Oval offers true bounce where technical masters are born."
+  },
+  "WIN003": {
+    "name": "POS",
+    "population": 544000,
+    "fact": "The Queen's Park Oval is picturesque; the humid air and abrasive surface provide a natural advantage to tactical spinners."
+  },
+  "WIN004": {
+    "name": "Georgetown",
+    "population": 200000,
+    "fact": "Providence Stadium has a high water table, leading to slow, turning tracks that reward clever, patient match-building."
+  },
+  "WIN005": {
+    "name": "SJ",
+    "population": 22000,
+    "fact": "The Sir Vivian Richards Stadium is a high-energy venue; choosing this city unlocks 'Master Blaster' levels of batting aggression."
+  },
+  "WIN006": {
+    "name": "GI",
+    "population": 25000,
+    "fact": "Home of the Daren Sammy Ground; named after a dual T20 World Cup-winning captain, it boosts squad morale in short-form tournaments."
+  },
+  "WIN007": {
+    "name": "Basseterre",
+    "population": 13000,
+    "fact": "Warner Park is famous for very short boundaries; it is a paradise for power-hitters and produces high-scoring thrillers."
+  },
+  "WIN008": {
+    "name": "Roseau",
+    "population": 15000,
+    "fact": "Windsor Park is a scenic hub; its cool mountain breezes help swing bowlers dominate early morning sessions."
+  },
+  "WIN009": {
+    "name": "Kingstown",
+    "population": 13000,
+    "fact": "Arnos Vale features a unique backdrop; it produces resilient cricketers who thrive in unconventional settings."
+  },
+  "WIN010": {
+    "name": "SG",
+    "population": 34000,
+    "fact": "The National Cricket Stadium is noted for its elongated shape; it rewards batters with elite placement and fast runners."
+  }
+}

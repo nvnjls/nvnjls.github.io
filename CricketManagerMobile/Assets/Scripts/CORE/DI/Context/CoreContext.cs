@@ -6,7 +6,7 @@ namespace CORE.DI.Context
     public abstract class CoreContext : ViewContext
     {
         protected InjectionBinder InjectionBinder { get; set; }
-        protected CommandBinder CommandBinder { get; set; }
+        protected EventBinder EventBinder { get; set; }
         protected DataBinder DataBinder { get; set; }
 
         public void SubscribeView(View view)
@@ -47,32 +47,14 @@ namespace CORE.DI.Context
         private void Initialize()
         {
             InjectionBinder = new();
-            CommandBinder = new CommandBinder(InjectionBinder);
+            EventBinder = new EventBinder(InjectionBinder);
             DataBinder = new DataBinder(InjectionBinder);
-            InjectionBinder.BindSingleton(CommandBinder);
+            InjectionBinder.BindSingleton(EventBinder);
             InjectionBinder.BindSingleton(DataBinder);
             MapBindings();
             CoreCreator.SetBinder(SubscribeView);
             ScanAndRegisterSceneViews(SubscribeView);
             OnInitializeComplete();
-        }
-
-        protected virtual void OnApplicationPause(bool pauseStatus)
-        {
-            if (pauseStatus)
-            {
-                DataBinder?.SaveAll();
-            }
-        }
-
-        protected virtual void OnApplicationQuit()
-        {
-            DataBinder?.SaveAll();
-        }
-
-        protected virtual void OnDisable()
-        {
-            DataBinder?.SaveAll();
         }
 
         private void OnDestroy()

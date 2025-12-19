@@ -33,9 +33,38 @@ namespace CORE.Serialization.Json
                 return value.ToString();
             }
 
+            var nullableUnderlying = Nullable.GetUnderlyingType(targetType);
+            if (nullableUnderlying == typeof(DateTime))
+            {
+                return ConvertToType(value, typeof(DateTime));
+            }
+
+            if (targetType == typeof(DateTime))
+            {
+                if (value is string s &&
+                    DateTime.TryParse(s, CultureInfo.InvariantCulture, DateTimeStyles.AssumeUniversal | DateTimeStyles.AdjustToUniversal, out var parsed))
+                {
+                    return parsed;
+                }
+
+                return Convert.ChangeType(value, targetType, CultureInfo.InvariantCulture);
+            }
+
             if (targetType.IsPrimitive || targetType == typeof(decimal))
             {
                 return Convert.ChangeType(value, targetType, CultureInfo.InvariantCulture);
+            }
+
+            if (targetType.IsArray && value is System.Collections.IList arrVal)
+            {
+                var elementType = targetType.GetElementType();
+                var arr = Array.CreateInstance(elementType, arrVal.Count);
+                for (var i = 0; i < arrVal.Count; i++)
+                {
+                    arr.SetValue(ConvertToType(arrVal[i], elementType), i);
+                }
+
+                return arr;
             }
 
             if (typeof(System.Collections.IList).IsAssignableFrom(targetType) && targetType.IsGenericType && value is IList<object> listObj)
@@ -48,6 +77,22 @@ namespace CORE.Serialization.Json
                 }
 
                 return list;
+            }
+
+            if (typeof(System.Collections.IDictionary).IsAssignableFrom(targetType) && targetType.IsGenericType && value is Dictionary<string, object> dictObj)
+            {
+                var args = targetType.GetGenericArguments();
+                var keyType = args[0];
+                var valType = args[1];
+                var genericDict = (System.Collections.IDictionary)Activator.CreateInstance(targetType);
+                foreach (var kvp in dictObj)
+                {
+                    var key = ConvertToType(kvp.Key, keyType);
+                    var val = ConvertToType(kvp.Value, valType);
+                    genericDict.Add(key, val);
+                }
+
+                return genericDict;
             }
 
             if (value is Dictionary<string, object> dict)

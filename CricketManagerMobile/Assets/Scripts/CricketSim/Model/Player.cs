@@ -7,6 +7,7 @@ namespace CricketSim.Model
         public string Name { get; set; }
         public string Id { get; set; }
         public string Country { get; set; }
+        public BowlingStyle BowlingStyle { get; set; }
         public bool Gender { get; set; }
         public bool IsRightHanded { get; set; }
         public int Age { get; set; }

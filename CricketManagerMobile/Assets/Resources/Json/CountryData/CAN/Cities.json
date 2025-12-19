@@ -1,0 +1,127 @@
+{
+  "CAN001": {
+    "name": "Toronto",
+    "population": 2794356,
+    "fact": "The historic TCSC Ground met international standards early on and hosted the high-profile Sahara Cup between India and Pakistan in the 90s."
+  },
+  "CAN002": {
+    "name": "Montreal",
+    "population": 1762949,
+    "fact": "A historic site for early tours; the diverse culture of Montreal supports a growing interest in fast-paced T20 cricket leagues."
+  },
+  "CAN003": {
+    "name": "Calgary",
+    "population": 1306784,
+    "fact": "Riley Park is the flagship ground for regional leagues; its high-altitude location helps the ball travel further for power-hitters."
+  },
+  "CAN004": {
+    "name": "Edmonton",
+    "population": 1010899,
+    "fact": "Home to Victoria Park, featuring Alberta's first turf wicket; ideal for nurturing technical mastery in a regional sporting hub."
+  },
+  "CAN005": {
+    "name": "Ottawa",
+    "population": 1017449,
+    "fact": "Rideau Hall has hosted cricket since 1865; the historic pavilion and Governor General's grounds add a traditional 'prestige' buff to teams."
+  },
+  "CAN006": {
+    "name": "Winnipeg",
+    "population": 749607,
+    "fact": "Assiniboine Park is the premier facility for the Manitoba league; its consistent pitches produce reliable middle-order stability."
+  },
+  "CAN007": {
+    "name": "Mississauga",
+    "population": 717961,
+    "fact": "Iceland Oval is home to one of Canada's largest clubs; its top-tier turf wickets provide an excellent environment for developing pace bowlers."
+  },
+  "CAN008": {
+    "name": "Vancouver",
+    "population": 662248,
+    "fact": "Stanley Park's Brockton Point has hosted major foreign tours since 1900, including Donald Bradman's legendary 1932 Australian side."
+  },
+  "CAN009": {
+    "name": "Brampton",
+    "population": 656480,
+    "fact": "The modern heart of Canadian T20; home to the CAA Centre and the Global T20 Canada tournament final."
+  },
+  "CAN010": {
+    "name": "Hamilton",
+    "population": 569353,
+    "fact": "A rising talent hub in Ontario; regional academies here specialize in high-performance youth coaching for all-rounders."
+  },
+  "CAN011": {
+    "name": "Surrey",
+    "population": 568322,
+    "fact": "A West Coast powerhouse with a massive South Asian diaspora driving a booming local club scene and high participation rates."
+  },
+  "CAN012": {
+    "name": "Quebec City",
+    "population": 549459,
+    "fact": "A historic hub where European tradition meets a growing interest in the fast-paced, multi-format evolution of the game."
+  },
+  "CAN013": {
+    "name": "Laval",
+    "population": 438334,
+    "fact": "A key feeder city for Montreal's elite clubs; known for producing agile, fast-moving fielders with high energy."
+  },
+  "CAN014": {
+    "name": "London",
+    "population": 422324,
+    "fact": "Known for a disciplined regional league; produces consistent players with strong foundational techniques and 'team-first' mindsets."
+  },
+  "CAN015": {
+    "name": "Halifax",
+    "population": 439819,
+    "fact": "The East Coast's rising hub; its cool, humid maritime air helps swing bowlers dominate early morning sessions."
+  },
+  "CAN016": {
+    "name": "Oshawa",
+    "population": 175383,
+    "fact": "An industrial-fringe city with a growing amateur circuit that values grit and high mental resilience under pressure."
+  },
+  "CAN017": {
+    "name": "Windsor",
+    "population": 229660,
+    "fact": "Positioned near the US border; often acts as a bridge for cross-border matches and scouting talent from North American pathways."
+  },
+  "CAN018": {
+    "name": "Saskatoon",
+    "population": 266141,
+    "fact": "A prairie stronghold; its hard, dry tracks during the summer peak reward high-velocity bowling and aggressive batting."
+  },
+  "CAN019": {
+    "name": "Regina",
+    "population": 226403,
+    "fact": "A rapidly developing cricket scene with new dedicated pitches aimed at fostering high-potential youth talent in the region."
+  },
+  "CAN020": {
+    "name": "Sherbrooke",
+    "population": 172918,
+    "fact": "A regional hub in Quebec that produces versatile players comfortable in multi-format environments."
+  },
+  "CAN021": {
+    "name": "St. John's",
+    "population": 110525,
+    "fact": "Home to all-girls teams and a tight-knit community league; excellent for discovering unique, technically sound regional talent."
+  },
+  "CAN022": {
+    "name": "Victoria",
+    "population": 91867,
+    "fact": "Beacon Hill Park dates back to the 1800s; the mild coastal weather provides consistent year-round playing conditions."
+  },
+  "CAN023": {
+    "name": "Kitchener",
+    "population": 256885,
+    "fact": "Part of a high-density tech corridor; uses data analytics in local coaching to build highly efficient, strategic players."
+  },
+  "CAN024": {
+    "name": "Markham",
+    "population": 338503,
+    "fact": "A diverse hub in Ontario with extreme interest in the sport, leading to high-stakes local rivalries and elite club competition."
+  },
+  "CAN025": {
+    "name": "Vaughan",
+    "population": 323103,
+    "fact": "Home to a large immigrant population that ensures packed local grounds and high morale for home teams."
+  }
+}
