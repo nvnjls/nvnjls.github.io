@@ -1,6 +1,7 @@
 using CORE.DI;
 using CustomEvents;
 using CricketSim.Model;
+using System.Diagnostics;
 
 namespace Game.Generation
 {
@@ -31,8 +32,10 @@ namespace Game.Generation
             {
                 _userData.SelectedTeamId = payload.TeamId;
             }
-            // Team selectedTeam = state.Teams.Find(t => t.Id == payload.TeamId);
-            // _setupGameEvent.Dispatch(selectedTeam);
+            Team selectedTeam = state.Teams.Find(t => t.Id == payload.TeamId);
+            UnityEngine.Debug.Log("[GenerateWorldCommand] World generation complete. selected team is" + selectedTeam.Name);
+            UnityEngine.Debug.Log("[GenerateWorldCommand]Dispatching SetupGameEvent.");
+            _setupGameEvent.Dispatch(selectedTeam);
         }
     }
 }

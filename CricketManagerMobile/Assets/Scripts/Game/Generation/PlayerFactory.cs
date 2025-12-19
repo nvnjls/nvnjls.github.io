@@ -234,7 +234,7 @@ namespace Game.Generation
             var wBat = w?.Batting ?? 0;
             var wBowl = w?.Bowling ?? 0;
             var wField = w?.Fielding ?? 0;
-            UnityEngine.Debug.Log($"[TeamRosterGenerator][PlayerGen] Team={teamId}, Tier={tier}, Role={role}, Rarity={rarity}, Age={age}, Country={countryId}, StartBase={startingBase} {(usedFallbackStart ? "(fallback range)" : string.Empty)}, Start Bat/Bowl/Field={startBatting}/{startBowling}/{startFielding}, Pot Bat/Bowl/Field={potBatting}/{potBowling}/{potFielding}, AgeProgress={ageProgress:F2}, Final Bat/Bowl/Field={finalBatting}/{finalBowling}/{finalFielding}, Overall={overall}, Weights B/Bw/F={wBat}/{wBowl}/{wField}, Cats B/Bw/F={cat.BattingCategory}/{cat.BowlingCategory}/{cat.FieldingCategory}");
+            //UnityEngine.Debug.Log($"[TeamRosterGenerator][PlayerGen] Team={teamId}, Tier={tier}, Role={role}, Rarity={rarity}, Age={age}, Country={countryId}, StartBase={startingBase} {(usedFallbackStart ? "(fallback range)" : string.Empty)}, Start Bat/Bowl/Field={startBatting}/{startBowling}/{startFielding}, Pot Bat/Bowl/Field={potBatting}/{potBowling}/{potFielding}, AgeProgress={ageProgress:F2}, Final Bat/Bowl/Field={finalBatting}/{finalBowling}/{finalFielding}, Overall={overall}, Weights B/Bw/F={wBat}/{wBowl}/{wField}, Cats B/Bw/F={cat.BattingCategory}/{cat.BowlingCategory}/{cat.FieldingCategory}");
         }
 
         private enum StatCategory

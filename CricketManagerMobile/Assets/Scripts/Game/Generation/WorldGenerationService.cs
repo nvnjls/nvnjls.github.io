@@ -78,16 +78,17 @@ namespace Game.Generation
                 };
 
                 var isPlayerTier = tier == leagueRules.TeamAllocation.PlayerTeamStartTier;
-                var reservePlayerSlot = isPlayerTier;
+                // Only the first team generated in the player's tier should use the player's selections.
+                var playerTeamSlotPending = isPlayerTier;
 
                 for (int i = 0; i < tierRule.TeamCount; i++)
                 {
-                    var team = CreateTeam(idGen, teamRules, selection, tier, cityList, suffixList, reservePlayerSlot);
+                    var team = CreateTeam(idGen, teamRules, selection, tier, cityList, suffixList, playerTeamSlotPending);
                     team.Players = rosterGenerator.GenerateRosterForTeam(team, tier, countryProfile, countryPlayerNames, idGen, out var playingXI);
                     team.PlayingXIPlayerIds = playingXI;
                     league.TeamIds.Add(team.Id);
                     teams.Add(team);
-                    reservePlayerSlot = false;
+                    playerTeamSlotPending = false;
                 }
 
                 leagues.Add(league);
@@ -112,10 +113,17 @@ namespace Game.Generation
             return state;
         }
 
-        private Team CreateTeam(IdGenerator idGen, TeamRules teamRules, TeamSelectionPayload selection, CricketLeagues tier, List<string> cities, List<string> suffixes, bool isPlayerTeam)
+        private Team CreateTeam(
+            IdGenerator idGen,
+            TeamRules teamRules,
+            TeamSelectionPayload selection,
+            CricketLeagues tier,
+            List<string> cities,
+            List<string> suffixes,
+            bool isPlayerSlot)
         {
-            var cityName = isPlayerTeam ? selection.CityName : PickRandomOrFallback(cities, selection.CountryId);
-            var suffix = isPlayerTeam ? selection.TeamSuffix : PickRandomOrFallback(suffixes, selection.CountryId);
+            var cityName = isPlayerSlot ? selection.CityName : PickRandomOrFallback(cities, selection.CountryId);
+            var suffix = isPlayerSlot ? selection.TeamSuffix : PickRandomOrFallback(suffixes, selection.CountryId);
             var name = teamRules.TeamGeneration.TeamIdentity.NameFormat
                 .Replace("{CityName}", cityName)
                 .Replace("{Suffix}", suffix);
@@ -124,7 +132,7 @@ namespace Game.Generation
                 .Replace("{CountryTraitTag}", string.Empty);
 
             var teamId = idGen.TeamId(selection.CountryId, tier);
-            if (isPlayerTeam)
+            if (isPlayerSlot)
             {
                 selection.TeamId = teamId;
                 Log($"Player team assigned Id={teamId}, Name={name}, Tier={tier}");

@@ -17,6 +17,11 @@ namespace UI.Menu
 
         [Inject] private SetupGameEvent _setupGameEvent;
 
+        private void OnEnable()
+        {
+            // Re-bind in case the view was disabled and listeners were removed in OnDisable.
+            BindEvents();
+        }
 
         public override void BindEvents()
         {
@@ -47,5 +52,4 @@ namespace UI.Menu
 
     }
 }
-
 

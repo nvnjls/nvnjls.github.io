@@ -12,7 +12,7 @@ namespace Game
             DataBinder.Bind<UserDataModel>().ToDataAt("Json/System/UserData");
             DataBinder.Bind<WorldState>().ToDataAt("Json/System/WorldState");
             InjectionBinder.BindSingleton(new WorldGenerationService());
-            EventBinder.BindEvent<SetupGameEvent>();
+            EventBinder.BindEvent<SetupGameEvent>().To<SetupGameCommand>();
             EventBinder.BindEvent<CountrySelectedEvent>().To<CountrySelectedCommand>();
             EventBinder.BindEvent<TeamSelectedEvent>().To<TeamSelectedCommand>().To<GenerateWorldCommand>();
             EventBinder.BindEvent<StartGameEvent>().To<StartGameCommand>();
@@ -27,3 +27,5 @@ namespace Game
         }
     }
 }
+
+
