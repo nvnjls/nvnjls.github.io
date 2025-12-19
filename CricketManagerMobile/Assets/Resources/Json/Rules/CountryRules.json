@@ -129,7 +129,7 @@
             }
         },
         {
-            "CountryId": "SL",
+            "CountryId": "LKA",
             "DisplayName": "Sri Lanka",
             "TraitTags": [
                 "SpinCraft",
@@ -153,7 +153,7 @@
             }
         },
         {
-            "CountryId": "NZ",
+            "CountryId": "NZL",
             "DisplayName": "New Zealand",
             "TraitTags": [
                 "SeamFriendly",
@@ -177,7 +177,7 @@
             }
         },
         {
-            "CountryId": "SA",
+            "CountryId": "RSA",
             "DisplayName": "South Africa",
             "TraitTags": [
                 "PacePower",
@@ -201,7 +201,7 @@
             }
         },
         {
-            "CountryId": "BAN",
+            "CountryId": "BGD",
             "DisplayName": "Bangladesh",
             "TraitTags": [
                 "SpinHeavy",
@@ -249,7 +249,7 @@
             }
         },
         {
-            "CountryId": "WI",
+            "CountryId": "WIN",
             "DisplayName": "West Indies",
             "TraitTags": [
                 "PacePower",
@@ -273,11 +273,11 @@
             }
         },
         {
-            "CountryId": "ZIM",
-            "DisplayName": "Zimbabwe",
+            "CountryId": "CAN",
+            "DisplayName": "Canada",
             "TraitTags": [
-                "Balanced",
-                "DevelopmentNation"
+                "Emerging",
+                "Balanced"
             ],
             "BowlingStyleMix": {
                 "PaceShare": 0.55,
@@ -285,9 +285,9 @@
             },
             "YouthScouting": {
                 "RoleMix": {
-                    "BatsManShare": 0.35,
-                    "BowlerShare": 0.35,
-                    "AllRounderShare": 0.22,
+                    "BatsManShare": 0.34,
+                    "BowlerShare": 0.34,
+                    "AllRounderShare": 0.24,
                     "WicketKeeperShare": 0.08
                 },
                 "BowlingStyleMix": {
@@ -297,26 +297,26 @@
             }
         },
         {
-            "CountryId": "IRE",
-            "DisplayName": "Ireland",
+            "CountryId": "USA",
+            "DisplayName": "United States",
             "TraitTags": [
-                "SeamFriendly",
-                "Workmanlike"
+                "PowerHitters",
+                "Athletic"
             ],
             "BowlingStyleMix": {
-                "PaceShare": 0.63,
-                "SpinShare": 0.37
+                "PaceShare": 0.58,
+                "SpinShare": 0.42
             },
             "YouthScouting": {
                 "RoleMix": {
-                    "BatsManShare": 0.33,
-                    "BowlerShare": 0.38,
-                    "AllRounderShare": 0.21,
+                    "BatsManShare": 0.36,
+                    "BowlerShare": 0.34,
+                    "AllRounderShare": 0.22,
                     "WicketKeeperShare": 0.08
                 },
                 "BowlingStyleMix": {
-                    "PaceShare": 0.65,
-                    "SpinShare": 0.35
+                    "PaceShare": 0.58,
+                    "SpinShare": 0.42
                 }
             }
         }

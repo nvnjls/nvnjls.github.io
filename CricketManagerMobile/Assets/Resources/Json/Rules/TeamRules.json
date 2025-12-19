@@ -4,7 +4,7 @@
         "TeamIdentity": {
             "NameFormat": "{CityName} {Suffix}",
             "DescriptionFormat": "Based in {CityName}. Known for {CountryTraitTag} cricket.",
-            "CitySource": "Resources/Json/{country}/Cities",
+            "CitySource": "Resources/Json/CountryData/{country}/Cities",
             "SuffixSource": "Resources/Json/TeamNameSuffixes",
             "EnsureUniqueNames": true,
             "MaxNameCollisionRetries": 50
