@@ -23,7 +23,8 @@ namespace Game
         {
             var startGameEvent = InjectionBinder.Resolve<StartGameEvent>();
             var userDataModel = InjectionBinder.Resolve<UserDataModel>();
-            startGameEvent.Dispatch(userDataModel);
+            var worldState = InjectionBinder.Resolve<WorldState>();
+            startGameEvent.Dispatch(new StartGamePayload(userDataModel, worldState));
         }
     }
 }

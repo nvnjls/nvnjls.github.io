@@ -1,301 +1,458 @@
+using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using CORE.DI;
+using CORE.FileIO;
 using CricketSim.Model;
-using CustomEvents;
 using UnityEngine;
-using UnityEngine.UI;
+using UnityEngine.UI.Extensions;
 
 namespace UI.TeamManagement
 {
     public class TeamView : View
     {
-        [SerializeField] private PlayingSlotTarget[] _playingSlots = new PlayingSlotTarget[11];
-        [SerializeField] private Transform _reserveListContainer;
-        [SerializeField] private ScrollRect _reserveScroll;
-        [SerializeField] private PlayerCardView _playerCardPrefab;
-        [SerializeField] private TeamDragController _dragController;
+        private const string PlayerCardResourcePath = "UI/PlayerCardView";
 
-        [Inject] private TeamUpdatedEvent _teamUpdatedEvent;
-
-        private readonly List<Player> _playingXI = new();
-        private readonly List<Player> _reserves = new();
-        private readonly List<PlayerCardView> _reserveCards = new();
-        private readonly Queue<PlayerCardView> _reservePool = new();
-
+        [SerializeField] private Transform _reservePlayersContainer;
+        [SerializeField] private ReorderableList _reservesList;
+        [SerializeField] private List<TeamSlotList> _slotLists = new();
+        private GameObject _playerCardPrefab;
+        private bool _slotsAreZeroBased;
+        private bool _refreshQueued;
+        private bool _saveAfterRefresh;
         private Team _team;
-        private Dictionary<string, Player> _playerLookup;
 
-        public bool Initialize(Team team)
+        [Inject] private WorldState _worldState;
+
+        public void Initialize(Team team)
         {
-
             if (team == null)
             {
                 Debug.LogError("[TeamView] Cannot initialize without a team.");
-                return false;
+                return;
             }
-            List<Player> roster = team.Players;
 
-            if (roster == null)
+            if (team.Players == null)
             {
                 Debug.LogError("[TeamView] Cannot initialize without a roster.");
-                return false;
+                return;
             }
 
             _team = team;
-            _playerLookup = roster.Where(p => p != null && !string.IsNullOrWhiteSpace(p.Id))
+            CacheSlotIndexing();
+            _playerCardPrefab = ResolvePlayerCardPrefab();
+            if (_playerCardPrefab == null)
+            {
+                return;
+            }
+
+            var reserveParent = ResolveReserveParent();
+            if (reserveParent == null)
+            {
+                Debug.LogWarning("[TeamView] Reserve players container is not assigned.");
+                return;
+            }
+
+            ClearReserveCards(reserveParent);
+            ClearSlotCards();
+
+            var playerLookup = team.Players
+                .Where(p => p != null && !string.IsNullOrWhiteSpace(p.Id))
                 .GroupBy(p => p.Id)
                 .Select(g => g.First())
                 .ToDictionary(p => p.Id, p => p);
 
-            BuildLists();
-            BindDragController();
-            RenderPlayingXI();
-            RenderReserves();
-            return true;
-        }
-
-        public void HandleDrop(PlayerCardView draggedCard, TeamListType targetList, int targetIndex)
-        {
-            if (draggedCard == null)
+            var playingIds = team.PlayingXIPlayerIds ?? new List<string>();
+            var assignedIds = new HashSet<string>();
+            var orderedSlots = GetOrderedSlotLists();
+            for (int i = 0; i < orderedSlots.Count; i++)
             {
-                return;
-            }
-
-            if (targetList == TeamListType.PlayingXI)
-            {
-                SwapIntoPlayingXI(draggedCard, targetIndex);
-            }
-            else
-            {
-                SwapIntoReserve(draggedCard, targetIndex);
-            }
-
-            _dragController?.MarkDropHandled();
-        }
-
-        private void SwapIntoPlayingXI(PlayerCardView draggedCard, int targetIndex)
-        {
-            if (targetIndex < 0 || targetIndex >= _playingSlots.Length)
-            {
-                return;
-            }
-
-            if (draggedCard.ListType == TeamListType.PlayingXI)
-            {
-                SwapPlayingSlots(draggedCard.Index, targetIndex);
-                return;
-            }
-
-            if (draggedCard.ListType != TeamListType.Reserve || draggedCard.Index < 0 || draggedCard.Index >= _reserves.Count)
-            {
-                return;
-            }
-
-            var incoming = _reserves[draggedCard.Index];
-            var outgoing = targetIndex < _playingXI.Count ? _playingXI[targetIndex] : null;
-
-            _playingXI[targetIndex] = incoming;
-            _reserves[draggedCard.Index] = outgoing;
-            UpdateTeamPlayingXI();
-
-            RenderPlayingXI();
-            RenderReserves();
-            DispatchTeamUpdated();
-        }
-
-        private void SwapIntoReserve(PlayerCardView draggedCard, int targetIndex)
-        {
-            if (draggedCard.ListType == TeamListType.Reserve)
-            {
-                if (targetIndex < 0 || targetIndex >= _reserves.Count || draggedCard.Index == targetIndex)
-                {
-                    return;
-                }
-
-                (_reserves[draggedCard.Index], _reserves[targetIndex]) = (_reserves[targetIndex], _reserves[draggedCard.Index]);
-                RenderReserves();
-                DispatchTeamUpdated();
-                return;
-            }
-
-            if (draggedCard.ListType != TeamListType.PlayingXI || draggedCard.Index < 0 || draggedCard.Index >= _playingXI.Count)
-            {
-                return;
-            }
-
-            targetIndex = Mathf.Clamp(targetIndex, 0, _reserves.Count - 1);
-            var outgoingReserve = _reserves[targetIndex];
-            _reserves[targetIndex] = _playingXI[draggedCard.Index];
-            _playingXI[draggedCard.Index] = outgoingReserve;
-            UpdateTeamPlayingXI();
-
-            RenderPlayingXI();
-            RenderReserves();
-            DispatchTeamUpdated();
-        }
-
-        private void SwapPlayingSlots(int fromIndex, int toIndex)
-        {
-            if (fromIndex < 0 || fromIndex >= _playingXI.Count || toIndex < 0 || toIndex >= _playingXI.Count)
-            {
-                return;
-            }
-
-            if (fromIndex == toIndex)
-            {
-                return;
-            }
-
-            (_playingXI[fromIndex], _playingXI[toIndex]) = (_playingXI[toIndex], _playingXI[fromIndex]);
-            UpdateTeamPlayingXI();
-            RenderPlayingXI();
-            DispatchTeamUpdated();
-        }
-
-        private void BindDragController()
-        {
-            if (_dragController == null)
-            {
-                _dragController = GetComponentInChildren<TeamDragController>();
-            }
-
-            _dragController?.Initialize(this);
-        }
-
-        private void BuildLists()
-        {
-            _playingXI.Clear();
-            _reserves.Clear();
-
-            var playingIds = _team.PlayingXIPlayerIds ?? new List<string>();
-            for (int i = 0; i < 11; i++)
-            {
-                var id = i < playingIds.Count ? playingIds[i] : null;
-                _playingXI.Add(LookupPlayer(id));
-            }
-
-            var playingSet = new HashSet<string>(_playingXI.Where(p => p != null).Select(p => p.Id));
-            foreach (var player in _playerLookup.Values)
-            {
-                if (!playingSet.Contains(player.Id))
-                {
-                    _reserves.Add(player);
-                }
-            }
-        }
-
-        private Player LookupPlayer(string playerId)
-        {
-            if (string.IsNullOrWhiteSpace(playerId))
-            {
-                return null;
-            }
-
-            return _playerLookup != null && _playerLookup.TryGetValue(playerId, out var player) ? player : null;
-        }
-
-        private void RenderPlayingXI()
-        {
-            for (int i = 0; i < _playingSlots.Length; i++)
-            {
-                var slot = _playingSlots[i];
-                if (slot == null)
+                var slot = orderedSlots[i];
+                if (slot?.List?.Content == null)
                 {
                     continue;
                 }
 
-                slot.Initialize(i, _dragController);
-
-                PlayerCardView card = slot.GetComponentInChildren<PlayerCardView>();
-                if (card == null && _playerCardPrefab != null)
+                if (i >= playingIds.Count)
                 {
-                    card = Instantiate(_playerCardPrefab, slot.transform);
+                    continue;
                 }
 
-                if (card != null)
+                var id = playingIds[i];
+                if (string.IsNullOrWhiteSpace(id) || !playerLookup.TryGetValue(id, out var player))
                 {
-                    var player = i < _playingXI.Count ? _playingXI[i] : null;
-                    card.Bind(player, TeamListType.PlayingXI, i, _dragController);
+                    continue;
                 }
+
+                CreatePlayerCard(slot.List.Content, player);
+                assignedIds.Add(player.Id);
             }
+
+            foreach (var player in team.Players)
+            {
+                if (player == null || assignedIds.Contains(player.Id))
+                {
+                    continue;
+                }
+
+                CreatePlayerCard(reserveParent, player);
+            }
+
+            RefreshLists();
+            RefreshBattingPositionIndicators();
         }
 
-        private void RenderReserves()
+
+        private PlayerCardView CreatePlayerCard(Transform parent, Player player)
         {
-            if (_reserveListContainer == null || _playerCardPrefab == null)
-            {
-                Debug.LogWarning("[TeamView] Reserve list container or prefab not assigned.");
-                return;
-            }
-
-            if (_reserveScroll != null && _reserveScroll.content == null && _reserveListContainer is RectTransform contentRect)
-            {
-                _reserveScroll.content = contentRect;
-            }
-
-            while (_reserveCards.Count < _reserves.Count)
-            {
-                var card = GetReserveCard();
-                _reserveCards.Add(card);
-            }
-
-            for (int i = 0; i < _reserveCards.Count; i++)
-            {
-                var card = _reserveCards[i];
-                if (i < _reserves.Count)
-                {
-                    card.gameObject.SetActive(true);
-                    card.Bind(_reserves[i], TeamListType.Reserve, i, _dragController);
-                    var target = card.GetComponent<ReserveSlotTarget>();
-                    if (target != null)
-                    {
-                        target.Initialize(i, _dragController);
-                    }
-                }
-                else
-                {
-                    card.gameObject.SetActive(false);
-                    _reservePool.Enqueue(card);
-                }
-            }
-
-            _reserveCards.RemoveAll(c => !c.gameObject.activeSelf);
-        }
-
-        private PlayerCardView GetReserveCard()
-        {
-            if (_reservePool.Count > 0)
-            {
-                var pooled = _reservePool.Dequeue();
-                pooled.transform.SetParent(_reserveListContainer, false);
-                return pooled;
-            }
-
-            var card = Instantiate(_playerCardPrefab, _reserveListContainer);
-            var slotTarget = card.GetComponent<ReserveSlotTarget>();
-            if (slotTarget == null)
-            {
-                slotTarget = card.gameObject.AddComponent<ReserveSlotTarget>();
-            }
-
-            slotTarget.Initialize(_reserveCards.Count, _dragController);
+            var card = CoreCreator.Instantiate<PlayerCardView>(_playerCardPrefab, parent);
+            card.Initialize(player);
+            card.SetDesiredBattingPositionIndicator(false);
             return card;
         }
 
-        private void UpdateTeamPlayingXI()
+
+
+        private void OnEnable()
         {
-            _team.PlayingXIPlayerIds = _playingXI.Select(p => p?.Id ?? string.Empty).ToList();
+            CacheSlotIndexing();
+            RegisterList(_reservesList);
+            foreach (var slot in _slotLists)
+            {
+                var list = slot != null ? slot.List : null;
+                if (list != null)
+                {
+                    list.IsDisplacable = true;
+                    list.maxItems = 1;
+                }
+                RegisterList(list);
+            }
         }
 
-        private void DispatchTeamUpdated()
+        private void OnDisable()
         {
-            _teamUpdatedEvent?.Dispatch(new TeamUpdatePayload
+            base.OnDisable();
+            UnregisterList(_reservesList);
+            foreach (var slot in _slotLists)
             {
-                Team = _team,
-                PlayingXIPlayerIds = _team.PlayingXIPlayerIds,
-                ReservePlayerIds = _reserves.Select(p => p?.Id ?? string.Empty).ToList()
-            });
+                UnregisterList(slot != null ? slot.List : null);
+            }
         }
+
+        private void RegisterList(ReorderableList list)
+        {
+            if (list == null)
+            {
+                return;
+            }
+
+            list.OnElementDropped.AddListener(HandleDrop);
+        }
+
+        private void UnregisterList(ReorderableList list)
+        {
+            if (list == null)
+            {
+                return;
+            }
+
+            list.OnElementDropped.RemoveListener(HandleDrop);
+        }
+
+        private void HandleDrop(ReorderableList.ReorderableListEventStruct args)
+        {
+            if (args.DroppedObject == null || args.ToList == null)
+            {
+                return;
+            }
+
+            if (args.DroppedObject.GetComponent<PlayerCardView>() == null)
+            {
+                return;
+            }
+
+            if (args.ToList == _reservesList && args.FromList == _reservesList)
+            {
+                HandleReservesReordered();
+                return;
+            }
+
+            if (args.ToList == _reservesList)
+            {
+                HandleReturnedToReserves();
+                return;
+            }
+
+            int slotIndex = GetSlotIndex(args.ToList);
+            if (slotIndex >= 0)
+            {
+                HandlePlacedInSlot(slotIndex);
+            }
+        }
+
+        private int GetSlotIndex(ReorderableList list)
+        {
+            if (list == null)
+            {
+                return -1;
+            }
+
+            foreach (var slot in _slotLists)
+            {
+                if (slot != null && slot.List == list)
+                {
+                    return slot.SlotIndex;
+                }
+            }
+
+            return -1;
+        }
+
+        private void HandlePlacedInSlot(int slotIndex)
+        {
+            var slot = GetSlotList(slotIndex);
+            if (slot == null || slot.List == null)
+            {
+                return;
+            }
+
+            QueueSlotUpdate();
+
+            // update team model + slot UI
+        }
+
+        private void HandleReturnedToReserves()
+        {
+            // update team model + reserves UI
+            QueueSlotUpdate();
+        }
+
+        private void HandleReservesReordered()
+        {
+            // update reserves order in model
+            QueueIndicatorRefresh();
+        }
+
+        private TeamSlotList GetSlotList(int slotIndex)
+        {
+            foreach (var slot in _slotLists)
+            {
+                if (slot != null && slot.SlotIndex == slotIndex)
+                {
+                    return slot;
+                }
+            }
+
+            return null;
+        }
+
+        private void CacheSlotIndexing()
+        {
+            _slotsAreZeroBased = _slotLists.Any(slot => slot != null && slot.SlotIndex == 0);
+        }
+
+        private void QueueSlotUpdate()
+        {
+            QueueRosterRefresh(true);
+        }
+
+        private void QueueIndicatorRefresh()
+        {
+            QueueRosterRefresh(false);
+        }
+
+        private void QueueRosterRefresh(bool savePlayingXI)
+        {
+            _saveAfterRefresh |= savePlayingXI;
+            if (_refreshQueued)
+            {
+                return;
+            }
+
+            _refreshQueued = true;
+            StartCoroutine(RefreshAfterDrop());
+        }
+
+        private IEnumerator RefreshAfterDrop()
+        {
+            yield return null;
+            _refreshQueued = false;
+
+            RefreshLists();
+            RefreshBattingPositionIndicators();
+
+            if (_saveAfterRefresh)
+            {
+                _saveAfterRefresh = false;
+                SavePlayingXI();
+            }
+        }
+
+        private void RefreshBattingPositionIndicators()
+        {
+            foreach (var slot in _slotLists)
+            {
+                if (slot == null || slot.List == null || slot.List.Content == null)
+                {
+                    continue;
+                }
+
+                var content = slot.List.Content;
+                for (int i = 0; i < content.childCount; i++)
+                {
+                    var card = content.GetChild(i).GetComponent<PlayerCardView>();
+                    if (card == null || card.Player == null)
+                    {
+                        continue;
+                    }
+
+                    bool isDesired = card.IsDesiredBattingPosition(card.Player.BattingPosition, slot.SlotIndex, _slotsAreZeroBased);
+                    card.SetDesiredBattingPositionIndicator(isDesired);
+                }
+            }
+
+            if (_reservesList?.Content == null)
+            {
+                return;
+            }
+
+            var reservesContent = _reservesList.Content;
+            for (int i = 0; i < reservesContent.childCount; i++)
+            {
+                var card = reservesContent.GetChild(i).GetComponent<PlayerCardView>();
+                if (card != null)
+                {
+                    card.SetDesiredBattingPositionIndicator(false);
+                }
+            }
+        }
+
+        private List<TeamSlotList> GetOrderedSlotLists()
+        {
+            return _slotLists
+                .Where(slot => slot != null)
+                .OrderBy(slot => slot.SlotIndex)
+                .ToList();
+        }
+
+        private void RefreshLists()
+        {
+            _reservesList?.Refresh();
+            foreach (var slot in _slotLists)
+            {
+                slot?.List?.Refresh();
+            }
+        }
+
+        private void SavePlayingXI()
+        {
+            if (_team == null)
+            {
+                return;
+            }
+
+            var orderedSlots = GetOrderedSlotLists();
+            if (orderedSlots.Count == 0)
+            {
+                return;
+            }
+
+            var ids = new List<string>();
+            foreach (var slot in orderedSlots)
+            {
+                ids.Add(GetSlotPlayerId(slot));
+            }
+
+            _team.PlayingXIPlayerIds = ids;
+            PersistWorldState();
+        }
+
+        private string GetSlotPlayerId(TeamSlotList slot)
+        {
+            if (slot?.List?.Content == null)
+            {
+                return string.Empty;
+            }
+
+            var content = slot.List.Content;
+            for (int i = 0; i < content.childCount; i++)
+            {
+                var card = content.GetChild(i).GetComponent<PlayerCardView>();
+                if (card?.Player?.Id != null)
+                {
+                    return card.Player.Id;
+                }
+            }
+
+            return string.Empty;
+        }
+
+        private void PersistWorldState()
+        {
+            if (_worldState == null)
+            {
+                Debug.LogWarning("[TeamView] WorldState not available to save Playing XI.");
+                return;
+            }
+
+            LocalDataIO.Save(_worldState, "Json/System", "WorldState");
+        }
+
+        private GameObject ResolvePlayerCardPrefab()
+        {
+            if (_playerCardPrefab != null)
+            {
+                return _playerCardPrefab;
+            }
+
+            var prefab = Resources.Load<GameObject>(PlayerCardResourcePath);
+            if (prefab == null)
+            {
+                Debug.LogError($"[TeamView] Player card prefab not found at Resources/{PlayerCardResourcePath}.");
+            }
+
+            return prefab;
+        }
+
+        private Transform ResolveReserveParent()
+        {
+            if (_reservesList != null && _reservesList.Content != null)
+            {
+                return _reservesList.Content;
+            }
+
+            return _reservePlayersContainer;
+        }
+
+        private void ClearSlotCards()
+        {
+            foreach (var slot in _slotLists)
+            {
+                if (slot?.List?.Content == null)
+                {
+                    continue;
+                }
+
+                ClearCards(slot.List.Content);
+            }
+        }
+
+        private void ClearReserveCards(Transform parent)
+        {
+            ClearCards(parent);
+        }
+
+        private void ClearCards(Transform parent)
+        {
+            for (int i = parent.childCount - 1; i >= 0; i--)
+            {
+                var child = parent.GetChild(i);
+                if (child.GetComponent<PlayerCardView>() != null)
+                {
+                    Destroy(child.gameObject);
+                }
+            }
+        }
+
     }
 }

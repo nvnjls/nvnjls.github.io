@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Globalization;
+using System.Reflection;
 
 namespace CORE.Serialization.Json
 {
@@ -98,14 +99,30 @@ namespace CORE.Serialization.Json
             if (value is Dictionary<string, object> dict)
             {
                 var instance = Activator.CreateInstance(targetType);
-                var props = targetType.GetProperties();
+                var props = targetType.GetProperties(BindingFlags.Public | BindingFlags.Instance);
+                var setMembers = new HashSet<string>();
                 foreach (var prop in props)
                 {
                     if (!prop.CanWrite) continue;
+                    if (prop.GetIndexParameters().Length > 0) continue;
+                    if (prop.GetCustomAttribute<NavJsonIgnoreAttribute>() != null) continue;
                     if (dict.TryGetValue(prop.Name, out var propVal))
                     {
                         var converted = ConvertToType(propVal, prop.PropertyType);
                         prop.SetValue(instance, converted);
+                        setMembers.Add(prop.Name);
+                    }
+                }
+
+                var fields = targetType.GetFields(BindingFlags.Public | BindingFlags.Instance);
+                foreach (var field in fields)
+                {
+                    if (setMembers.Contains(field.Name)) continue;
+                    if (field.GetCustomAttribute<NavJsonIgnoreAttribute>() != null) continue;
+                    if (dict.TryGetValue(field.Name, out var fieldVal))
+                    {
+                        var converted = ConvertToType(fieldVal, field.FieldType);
+                        field.SetValue(instance, converted);
                     }
                 }
 

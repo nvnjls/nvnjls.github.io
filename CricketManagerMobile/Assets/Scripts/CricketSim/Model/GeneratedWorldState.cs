@@ -8,5 +8,10 @@ namespace CricketSim.Model
         public List<Country> Countries { get; set; }
         public List<League> Leagues { get; set; }
         public List<Team> Teams { get; set; }
+
+        public Team GetTeamById(string teamID)
+        {
+            return Teams.Find(team => team.Id == teamID);
+        }
     }
 }

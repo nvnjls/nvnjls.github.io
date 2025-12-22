@@ -11,25 +11,25 @@ namespace CricketSim.Model
         public bool Gender { get; set; }
         public bool IsRightHanded { get; set; }
         public int Age { get; set; }
-        public Rarity Rarity;
+        public Rarity Rarity { get; set; }
         public int Morale { get; set; }
         public int Stamina { get; set; }
         public int Form { get; set; }
         public bool IsInjured { get; set; }
-        public sbyte BattingRating;
-        public sbyte BowlingRating;
-        public sbyte FieldingRating;
-        public sbyte BattingPotential;
-        public sbyte BowlingPotential;
-        public sbyte FieldingPotential;
-        public string ProfileImageId;
-        public string Info;
-        public Dictionary<BattingTraits, int> BattingTradeOffsLevels;
-        public Dictionary<BowlingTraits, int> BowlingTradeOffsLevels;
-        public Dictionary<CaptaincyTraits, int> CaptaincyTradeOffsLevels;
-        public Dictionary<FieldingTraits, int> FieldingTradeOffsLevels;
-        public BattingPosition BattingPosition;
-        public Specialization Specialization;
+        public sbyte BattingRating { get; set; }
+        public sbyte BowlingRating { get; set; }
+        public sbyte FieldingRating { get; set; }
+        public sbyte BattingPotential { get; set; }
+        public sbyte BowlingPotential { get; set; }
+        public sbyte FieldingPotential { get; set; }
+        public string ProfileImageId { get; set; }
+        public string Info { get; set; }
+        public Dictionary<BattingTraits, int> BattingTradeOffsLevels { get; set; }
+        public Dictionary<BowlingTraits, int> BowlingTradeOffsLevels { get; set; }
+        public Dictionary<CaptaincyTraits, int> CaptaincyTradeOffsLevels { get; set; }
+        public Dictionary<FieldingTraits, int> FieldingTradeOffsLevels { get; set; }
+        public BattingPosition BattingPosition { get; set; }
+        public Specialization Specialization { get; set; }
     }
 }
 

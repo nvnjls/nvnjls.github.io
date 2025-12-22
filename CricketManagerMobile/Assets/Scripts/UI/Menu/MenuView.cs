@@ -4,6 +4,7 @@ using CORE.DI;
 using CricketSim.Model;
 using CustomEvents;
 using UI.Onboarding;
+using UI.Story;
 using UI.TeamManagement;
 using UnityEngine;
 
@@ -30,19 +31,31 @@ namespace UI.Menu
 
         }
 
-        private void OnStartGame(UserDataModel userData)
+        private void OnStartGame(StartGamePayload payload)
         {
             if (PopupContainer == null)
             {
                 Debug.LogError("[MenuView] PopupContainer reference is missing.");
             }
 
-            if (!userData.IsOnboardingComplete)
+            if (!payload.UserData.IsOnboardingComplete)
             {
                 OnboardingView obv = CoreCreator.Instantiate<OnboardingView>(Resources.Load<GameObject>("UI/OnboardingScreenView"), PopupContainer.transform);
                 obv.gameObject.SetActive(true);
             }
+            else
+            {
+                InitializeGameUI(payload.WorldState.GetTeamById(payload.UserData.SelectedTeamId));
+                ShowStory();
+            }
 
+        }
+
+        private void ShowStory()
+        {
+            StoryView sv = CoreCreator.Instantiate<StoryView>(Resources.Load<GameObject>("UI/StoryView"), PopupContainer.transform);
+            sv.gameObject.SetActive(true);
+            sv.Initialize();
         }
 
         private void InitializeGameUI(Team team)
