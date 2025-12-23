@@ -10,6 +10,9 @@ namespace UI.Story
         [SerializeField] private TMP_Text _titleText;
         [SerializeField] private TMP_Text _descriptionText;
         [SerializeField] private Image _visualImage;
+        [SerializeField] private RectTransform _scaleRoot;
+
+        public RectTransform ScaleRoot => _scaleRoot != null ? _scaleRoot : transform as RectTransform;
 
         public void SetData(StoryEntry entry, Sprite visual)
         {

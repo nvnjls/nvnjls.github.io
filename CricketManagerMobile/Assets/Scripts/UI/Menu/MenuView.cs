@@ -3,6 +3,7 @@ using System.Runtime.InteropServices;
 using CORE.DI;
 using CricketSim.Model;
 using CustomEvents;
+using Test.Story;
 using UI.Onboarding;
 using UI.Story;
 using UI.TeamManagement;
@@ -53,7 +54,7 @@ namespace UI.Menu
 
         private void ShowStory()
         {
-            StoryView sv = CoreCreator.Instantiate<StoryView>(Resources.Load<GameObject>("UI/StoryView"), PopupContainer.transform);
+            TestStoryVoronoiView sv = CoreCreator.Instantiate<TestStoryVoronoiView>(Resources.Load<GameObject>("UI/TestStoryView"), PopupContainer.transform);
             sv.gameObject.SetActive(true);
             sv.Initialize();
         }

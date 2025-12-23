@@ -10,6 +10,24 @@ Shader "FancyScrollViewGallery/Voronoi"
     {
         [PerRendererData] _MainTex ("Sprite Texture", 2D) = "white" {}
         _Color ("Tint", Color) = (1,1,1,1)
+        _StoryTexCount ("Story Texture Count", Float) = 0
+        _StoryTexScale ("Story Texture Scale", Float) = 0.5
+        _OverlayEnabled ("Overlay Enabled", Float) = 1
+        [Enum(None,0,Linework,1,Glow,2,Grain,3,Stripes,4,Dots,5)] _OverlayMode ("Overlay Mode", Float) = 1
+        _OverlayStrength ("Overlay Strength", Range(0, 1)) = 1
+        _OverlayScale ("Overlay Scale", Range(0.1, 4)) = 1
+        _OverlayColor ("Overlay Color", Color) = (0, 0, 0, 1)
+        _PaletteColorA ("Gradient Color 1", Color) = (0.10, 0.25, 0.45, 1)
+        _PaletteColorB ("Gradient Color 2", Color) = (0.10, 0.45, 0.35, 1)
+        _PaletteColorC ("Highlight Mix", Color) = (0.78, 0.90, 0.98, 1)
+        [NoScaleOffset] _StoryTex0 ("Story Tex 0", 2D) = "white" {}
+        [NoScaleOffset] _StoryTex1 ("Story Tex 1", 2D) = "white" {}
+        [NoScaleOffset] _StoryTex2 ("Story Tex 2", 2D) = "white" {}
+        [NoScaleOffset] _StoryTex3 ("Story Tex 3", 2D) = "white" {}
+        [NoScaleOffset] _StoryTex4 ("Story Tex 4", 2D) = "white" {}
+        [NoScaleOffset] _StoryTex5 ("Story Tex 5", 2D) = "white" {}
+        [NoScaleOffset] _StoryTex6 ("Story Tex 6", 2D) = "white" {}
+        [NoScaleOffset] _StoryTex7 ("Story Tex 7", 2D) = "white" {}
 
         _StencilComp ("Stencil Comparison", Float) = 8
         _Stencil ("Stencil ID", Float) = 0

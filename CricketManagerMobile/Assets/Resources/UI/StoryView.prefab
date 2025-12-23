@@ -358,6 +358,7 @@ GameObject:
   - component: {fileID: 6894540154294871739}
   - component: {fileID: 3593659327946577273}
   - component: {fileID: 5411305574125795865}
+  - component: {fileID: 5849920238554855959}
   m_Layer: 5
   m_Name: StoryView
   m_TagString: Untagged
@@ -442,6 +443,23 @@ MonoBehaviour:
   _contentRoot: {fileID: 9030836646974072207}
   _narrationResourcePath: Json/Narration
   _visualsResourcePath: Textures/Story/Act1
+  _pageStep: 0.8
+--- !u!114 &5849920238554855959
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5515674606367181895}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dc90a8cdea7f44c5aa025c6ac429ea7e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UI.Story.StoryScrollSnapScaleView
+  _scrollRect: {fileID: 6014598283179694804}
+  _contentRoot: {fileID: 9030836646974072207}
+  _centerScale: 0.9
+  _sideScale: 0.6
 --- !u!1 &6890973543429163511
 GameObject:
   m_ObjectHideFlags: 0

@@ -14,6 +14,7 @@ namespace UI.Story
         [SerializeField] private RectTransform _contentRoot;
         [SerializeField] private string _narrationResourcePath = "Json/Narration";
         [SerializeField] private string _visualsResourcePath = "Textures/Story/Act1";
+        [SerializeField, Range(0.1f, 1f)] private float _pageStep = 0.8f;
 
         private readonly List<StoryEntry> _entries = new();
         private readonly List<StoryPageView> _pages = new();
@@ -49,6 +50,7 @@ namespace UI.Story
                 _dotsIndicator.Bind(_scrollSnap, _entries.Count);
             }
 
+            _scrollSnap.PageStep = Mathf.Max(_pageStep, 0.1f);
             _scrollSnap.StartingScreen = Mathf.Clamp(_scrollSnap.StartingScreen, 0, Mathf.Max(_entries.Count - 1, 0));
             _scrollSnap.UpdateLayout(true);
             _initialized = true;

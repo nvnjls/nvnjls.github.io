@@ -2,20 +2,24 @@
 %TAG !u! tag:unity3d.com,2011:
 --- !u!21 &2100000
 Material:
-  serializedVersion: 6
+  serializedVersion: 8
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Name: Voronoi
   m_Shader: {fileID: 4800000, guid: 6d7f769d6caa34873b0666242dde0150, type: 3}
-  m_ShaderKeywords: 
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords: []
+  m_InvalidKeywords: []
   m_LightmapFlags: 4
   m_EnableInstancingVariants: 0
   m_DoubleSidedGI: 0
   m_CustomRenderQueue: -1
   stringTagMap: {}
   disabledShaderPasses: []
+  m_LockedProperties: 
   m_SavedProperties:
     serializedVersion: 3
     m_TexEnvs:
@@ -55,6 +59,39 @@ Material:
         m_Texture: {fileID: 0}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
+    - _StoryTex0:
+        m_Texture: {fileID: 2800000, guid: 3737b75c278ae42fbac310653757967e, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _StoryTex1:
+        m_Texture: {fileID: 2800000, guid: d52c05a4e7cef4d5ab3b0d2e2249ab11, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _StoryTex2:
+        m_Texture: {fileID: 2800000, guid: 125a9dd5a24de4c0484a881400ae64c4, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _StoryTex3:
+        m_Texture: {fileID: 2800000, guid: 1676976b7fd874eacaad4f1ea81cf11a, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _StoryTex4:
+        m_Texture: {fileID: 2800000, guid: dd7927e793a9343b18942d9157c79f5f, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _StoryTex5:
+        m_Texture: {fileID: 2800000, guid: 98e41872de66f419f8337ae2c7f1b026, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _StoryTex6:
+        m_Texture: {fileID: 2800000, guid: 387f4aa6d35dd40e58121714a94a49c0, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _StoryTex7:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: []
     m_Floats:
     - _BumpScale: 1
     - _ColorMask: 15
@@ -67,18 +104,30 @@ Material:
     - _Metallic: 0
     - _Mode: 0
     - _OcclusionStrength: 1
+    - _OverlayEnabled: 1
+    - _OverlayMode: 3
+    - _OverlayScale: 2.02
+    - _OverlayStrength: 0.578
     - _Parallax: 0.02
     - _SmoothnessTextureChannel: 0
     - _SpecularHighlights: 1
     - _SrcBlend: 1
     - _Stencil: 0
-    - _StencilComp: 8
+    - _StencilComp: 0
     - _StencilOp: 0
     - _StencilReadMask: 255
     - _StencilWriteMask: 255
+    - _StoryTexCount: 7
+    - _StoryTexScale: 1
     - _UVSec: 0
     - _UseUIAlphaClip: 0
     - _ZWrite: 1
     m_Colors:
     - _Color: {r: 1, g: 1, b: 1, a: 1}
     - _EmissionColor: {r: 0, g: 0, b: 0, a: 1}
+    - _OverlayColor: {r: 0, g: 0, b: 0, a: 1}
+    - _PaletteColorA: {r: 0, g: 0, b: 0, a: 1}
+    - _PaletteColorB: {r: 0, g: 0, b: 0, a: 1}
+    - _PaletteColorC: {r: 0.6595635, g: 1, b: 0.495283, a: 1}
+  m_BuildTextureStacks: []
+  m_AllowLocking: 1
