@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Threading.Tasks;
 using UnityEngine;
 using CORE.DI.CustomEvents;
 
@@ -151,6 +152,38 @@ namespace CORE.DI
 
                 return this;
             }
+
+            public BindExpression<TPayload> ToAsync<TCommand>() where TCommand : class, ICommandAsync<TPayload>
+            {
+                var commandType = typeof(TCommand);
+                _binder.EnsureCommandBinding(commandType);
+
+                if (!_binder._eventToCommands.TryGetValue(_eventType, out var commands))
+                {
+                    commands = new List<Type>();
+                    _binder._eventToCommands[_eventType] = commands;
+                }
+
+                if (!commands.Contains(commandType))
+                {
+                    commands.Add(commandType);
+                    _eventInstance.AddAsyncListener(async payload =>
+                    {
+                        try
+                        {
+                            var command = (ICommandAsync<TPayload>)_binder._injectionBinder.Resolve(commandType);
+                            _binder._injectionBinder.InjectPropertiesInto(command);
+                            await command.ExecuteAsync(payload);
+                        }
+                        catch (Exception ex)
+                        {
+                            Debug.LogError($"[CommandBinder] Failed executing async command {commandType.Name} for event {_eventType.Name}: {ex.Message}");
+                        }
+                    });
+                }
+
+                return this;
+            }
         }
 
         public class BindExpression
@@ -191,6 +224,38 @@ namespace CORE.DI
                         catch (Exception ex)
                         {
                             Debug.LogError($"[CommandBinder] Failed executing command {commandType.Name} for event {_eventType.Name}: {ex.Message}");
+                        }
+                    });
+                }
+
+                return this;
+            }
+
+            public BindExpression ToAsync<TCommand>() where TCommand : class, ICommandAsync
+            {
+                var commandType = typeof(TCommand);
+                _binder.EnsureCommandBinding(commandType);
+
+                if (!_binder._eventToCommands.TryGetValue(_eventType, out var commands))
+                {
+                    commands = new List<Type>();
+                    _binder._eventToCommands[_eventType] = commands;
+                }
+
+                if (!commands.Contains(commandType))
+                {
+                    commands.Add(commandType);
+                    _eventInstance.AddAsyncListener(async () =>
+                    {
+                        try
+                        {
+                            var command = (ICommandAsync)_binder._injectionBinder.Resolve(commandType);
+                            _binder._injectionBinder.InjectPropertiesInto(command);
+                            await command.ExecuteAsync();
+                        }
+                        catch (Exception ex)
+                        {
+                            Debug.LogError($"[CommandBinder] Failed executing async command {commandType.Name} for event {_eventType.Name}: {ex.Message}");
                         }
                     });
                 }
@@ -252,6 +317,41 @@ namespace CORE.DI
                 return this;
             }
 
+            public BindExpressionDynamic ToAsync<TCommand>() where TCommand : class
+            {
+                var commandType = typeof(TCommand);
+                _binder.EnsureCommandBinding(commandType);
+
+                if (!_binder._eventToCommands.TryGetValue(_eventType, out var commands))
+                {
+                    commands = new List<Type>();
+                    _binder._eventToCommands[_eventType] = commands;
+                }
+
+                if (!commands.Contains(commandType))
+                {
+                    commands.Add(commandType);
+
+                    try
+                    {
+                        if (_payloadType == typeof(void))
+                        {
+                            BindNoPayloadAsync(commandType);
+                        }
+                        else
+                        {
+                            BindWithPayloadAsync(commandType);
+                        }
+                    }
+                    catch (Exception ex)
+                    {
+                        Debug.LogError($"[CommandBinder] Failed binding async command {commandType.Name} for event {_eventType.Name}: {ex.Message}");
+                    }
+                }
+
+                return this;
+            }
+
             private void BindNoPayload(Type commandType)
             {
                 if (_eventInstance is not CoreEvent noPayloadEvent)
@@ -274,6 +374,28 @@ namespace CORE.DI
                 });
             }
 
+            private void BindNoPayloadAsync(Type commandType)
+            {
+                if (_eventInstance is not CoreEvent noPayloadEvent)
+                {
+                    throw new InvalidOperationException($"[CommandBinder] Event {_eventType.Name} is not a BaseCoreEventNoPayload instance.");
+                }
+
+                noPayloadEvent.AddAsyncListener(async () =>
+                {
+                    try
+                    {
+                        var command = (ICommandAsync)_binder._injectionBinder.Resolve(commandType);
+                        _binder._injectionBinder.InjectPropertiesInto(command);
+                        await command.ExecuteAsync();
+                    }
+                    catch (Exception ex)
+                    {
+                        Debug.LogError($"[CommandBinder] Failed executing async command {commandType.Name} for event {_eventType.Name}: {ex.Message}");
+                    }
+                });
+            }
+
             private void BindWithPayload(Type commandType)
             {
                 var addListener = _eventInstance.GetType().GetMethod("AddListener");
@@ -286,6 +408,22 @@ namespace CORE.DI
                 var handlerMethod = typeof(BindExpressionDynamic).GetMethod(nameof(HandleEvent), System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance);
                 var genericHandler = handlerMethod!.MakeGenericMethod(_payloadType, commandType);
                 var delegateType = typeof(Action<>).MakeGenericType(_payloadType);
+                var listener = Delegate.CreateDelegate(delegateType, this, genericHandler);
+
+                addListener.Invoke(_eventInstance, new object[] { listener });
+            }
+
+            private void BindWithPayloadAsync(Type commandType)
+            {
+                var addListener = _eventInstance.GetType().GetMethod("AddAsyncListener");
+                if (addListener == null)
+                {
+                    throw new InvalidOperationException($"[CommandBinder] Event {_eventType.Name} does not expose AddAsyncListener.");
+                }
+
+                var handlerMethod = typeof(BindExpressionDynamic).GetMethod(nameof(HandleEventAsync), System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance);
+                var genericHandler = handlerMethod!.MakeGenericMethod(_payloadType, commandType);
+                var delegateType = typeof(Func<,>).MakeGenericType(_payloadType, typeof(Task));
                 var listener = Delegate.CreateDelegate(delegateType, this, genericHandler);
 
                 addListener.Invoke(_eventInstance, new object[] { listener });
@@ -304,6 +442,21 @@ namespace CORE.DI
                 catch (Exception ex)
                 {
                     Debug.LogError($"[CommandBinder] Failed executing command {typeof(TCommand).Name} for event {_eventType.Name}: {ex.Message}");
+                }
+            }
+
+            private async Task HandleEventAsync<TPayload, TCommand>(TPayload payload)
+                where TCommand : class, ICommandAsync<TPayload>
+            {
+                try
+                {
+                    var command = (ICommandAsync<TPayload>)_binder._injectionBinder.Resolve(typeof(TCommand));
+                    _binder._injectionBinder.InjectPropertiesInto(command);
+                    await command.ExecuteAsync(payload);
+                }
+                catch (Exception ex)
+                {
+                    Debug.LogError($"[CommandBinder] Failed executing async command {typeof(TCommand).Name} for event {_eventType.Name}: {ex.Message}");
                 }
             }
         }

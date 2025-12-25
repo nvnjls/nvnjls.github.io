@@ -13,5 +13,13 @@ namespace CricketSim.Model
         {
             return Teams.Find(team => team.Id == teamID);
         }
+
+        public void UpdateWorldStateFrom(WorldState source)
+        {
+            this.World = source.World;
+            this.Countries = source.Countries;
+            this.Leagues = source.Leagues;
+            this.Teams = source.Teams;
+        }
     }
 }

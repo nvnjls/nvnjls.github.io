@@ -1162,6 +1162,7 @@ GameObject:
   - component: {fileID: 364487880}
   - component: {fileID: 364487879}
   - component: {fileID: 364487878}
+  - component: {fileID: 364487881}
   m_Layer: 5
   m_Name: NextMatch
   m_TagString: Untagged
@@ -1273,6 +1274,20 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 364487876}
   m_CullTransparentMesh: 1
+--- !u!114 &364487881
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 364487876}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c08c4b15285c459da5a6ba387b3bb04f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UI.Simulation.ContinueSimView
+  _continueButton: {fileID: 364487878}
+  _leagueId: 
 --- !u!1 &394777291
 GameObject:
   m_ObjectHideFlags: 0

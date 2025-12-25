@@ -1,0 +1,209 @@
+{
+    "version": "v1_ai_vs_ai_t20",
+    "description": "Instant AI vs AI T20 simulation rules for scoreboard-less matches and season stat generation",
+    "no_result_chance": 0.01,
+    "team_strength": {
+        "weights": {
+            "batting": 0.55,
+            "bowling": 0.35,
+            "fielding": 0.10
+        },
+        "win_probability": {
+            "base": 0.50,
+            "delta_divisor": 180,
+            "min": 0.35,
+            "max": 0.65
+        }
+    },
+    "innings": {
+        "first_innings": {
+            "base_runs_range": [
+                140,
+                175
+            ],
+            "adjustments": {
+                "bat_vs_bowl_multiplier": 0.5,
+                "fielding_multiplier": 0.1,
+                "random_noise": [
+                    -10,
+                    10
+                ]
+            },
+            "final_runs_clamp": [
+                115,
+                205
+            ],
+            "all_out_balls_remaining_range": [
+                10,
+                20
+            ],
+            "wickets_by_runs": [
+                {
+                    "if_runs_below": 135,
+                    "wickets_range": [
+                        7,
+                        10
+                    ]
+                },
+                {
+                    "if_runs_between": [
+                        135,
+                        175
+                    ],
+                    "wickets_range": [
+                        4,
+                        8
+                    ]
+                },
+                {
+                    "if_runs_above": 175,
+                    "wickets_range": [
+                        3,
+                        7
+                    ]
+                }
+            ]
+        },
+        "second_innings": {
+            "if_chasing_wins": {
+                "runs": "target + 1",
+                "wickets_range": [
+                    2,
+                    7
+                ],
+                "balls_remaining_range": [
+                    6,
+                    30
+                ]
+            },
+            "if_chasing_loses": {
+                "runs_deficit_range": [
+                    1,
+                    35
+                ],
+                "wickets_range": [
+                    7,
+                    10
+                ],
+                "balls_remaining_range": [
+                    10,
+                    20
+                ]
+            }
+        }
+    },
+    "taglines": {
+        "type": "generic_margin_only",
+        "rules": {
+            "defended": "Won by {run_margin} runs",
+            "chased": "Won by {wickets_remaining} wickets",
+            "chased_with_balls": "Won by {wickets_remaining} wickets ({balls_remaining} balls remaining)"
+        },
+        "selection": {
+            "use_balls_remaining_when_chasing": true
+        }
+    },
+    "player_stats": {
+        "global_rules": {
+            "matches_increment_for_all_xi": true,
+            "stat_updates_only_for_selected_players": true,
+            "involved_players_per_team_range": [
+                3,
+                6
+            ]
+        },
+        "selection_bias": {
+            "batting_roles_preference": [
+                "TopOrder",
+                "MiddleOrder",
+                "LowerOrder"
+            ],
+            "bowling_roles_preference": [
+                "Bowler",
+                "AllRounder"
+            ]
+        },
+        "batting": {
+            "contributors_range": [
+                2,
+                4
+            ],
+            "team_run_contribution_percent": [
+                60,
+                85
+            ],
+            "top_scorer": {
+                "run_share_percent": [
+                    28,
+                    45
+                ],
+                "max_runs_cap": 95,
+                "strike_rate_range": [
+                    120,
+                    165
+                ],
+                "not_out_chance_if_team_wickets_leq_7": 0.35
+            },
+            "other_batters": {
+                "run_share_percent": [
+                    8,
+                    25
+                ],
+                "strike_rate_range": [
+                    110,
+                    200
+                ]
+            },
+            "boundaries": {
+                "fours_ratio": [
+                    0.10,
+                    0.18
+                ],
+                "sixes_ratio": [
+                    0.04,
+                    0.12
+                ]
+            },
+            "milestones": {
+                "half_century_runs": 50,
+                "century_runs": 100
+            }
+        },
+        "bowling": {
+            "contributors_range": [
+                1,
+                3
+            ],
+            "fixed_overs_per_bowler": 4,
+            "wicket_distribution": {
+                "strike_bowler_percent": [
+                    35,
+                    50
+                ],
+                "max_typical_wickets": 4
+            },
+            "economy_ranges": {
+                "good": [
+                    5.8,
+                    7.8
+                ],
+                "average": [
+                    6.8,
+                    9.0
+                ],
+                "expensive": [
+                    7.8,
+                    10.8
+                ]
+            },
+            "five_wicket_haul": {
+                "enabled": true,
+                "conditions": {
+                    "opponent_runs_below": 140,
+                    "opponent_all_out": true
+                },
+                "probability": 0.01
+            }
+        }
+    }
+}

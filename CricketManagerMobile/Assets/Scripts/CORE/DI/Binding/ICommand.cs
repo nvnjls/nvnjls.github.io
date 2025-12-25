@@ -1,3 +1,5 @@
+using System.Threading.Tasks;
+
 namespace CORE.DI
 {
     /// <summary>
@@ -14,5 +16,21 @@ namespace CORE.DI
     public interface ICommand
     {
         void Execute();
+    }
+
+    /// <summary>
+    /// Async command contract with a payload.
+    /// </summary>
+    public interface ICommandAsync<T>
+    {
+        Task ExecuteAsync(T payload);
+    }
+
+    /// <summary>
+    /// Async command contract without a payload.
+    /// </summary>
+    public interface ICommandAsync
+    {
+        Task ExecuteAsync();
     }
 }
