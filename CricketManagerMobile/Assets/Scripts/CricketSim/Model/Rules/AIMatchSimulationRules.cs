@@ -164,6 +164,8 @@ namespace CricketSim.Model.Rules
         public class BowlingRules
         {
             public int[] contributors_range;
+            public bool ensure_min_contributors_for_wickets;
+            public string overflow_strategy;
             public int fixed_overs_per_bowler;
             public WicketDistributionRules wicket_distribution;
             public EconomyRangeRules economy_ranges;

@@ -628,7 +628,41 @@ namespace Game.Generation
             }
 
             var eligible = ResolveEligiblePlayers(bowlingXi, bowlingInvolved, rules.player_stats?.global_rules);
+            var maxTypical = bowlingRules.wicket_distribution?.max_typical_wickets ?? 4;
+            maxTypical = Math.Max(1, maxTypical);
+            var requiredBowlers = 1;
+            if (bowlingRules.ensure_min_contributors_for_wickets)
+            {
+                requiredBowlers = Math.Max(1, (int)Math.Ceiling(innings.Wickets / (double)maxTypical));
+            }
+
+            if (eligible.Count < requiredBowlers)
+            {
+                foreach (var player in bowlingXi)
+                {
+                    if (player == null)
+                    {
+                        continue;
+                    }
+
+                    if (eligible.Any(p => p.Id == player.Id))
+                    {
+                        continue;
+                    }
+
+                    eligible.Add(player);
+                    if (eligible.Count >= requiredBowlers)
+                    {
+                        break;
+                    }
+                }
+            }
+
             var contributorCount = ResolveRange(rng, bowlingRules.contributors_range, 1, 3);
+            if (bowlingRules.ensure_min_contributors_for_wickets)
+            {
+                contributorCount = Math.Max(contributorCount, requiredBowlers);
+            }
             contributorCount = Math.Max(1, Math.Min(contributorCount, eligible.Count));
 
             var ordered = OrderByBowlingPreference(eligible, rules.player_stats?.selection_bias?.bowling_roles_preference);
@@ -768,10 +802,20 @@ namespace Game.Generation
                 maxTypical = totalWickets;
             }
 
+            int CapFor(string id)
+            {
+                if (!string.IsNullOrWhiteSpace(forcedBowlerId) && id == forcedBowlerId && forcedWickets > maxTypical)
+                {
+                    return forcedWickets;
+                }
+
+                return maxTypical;
+            }
+
             var remaining = totalWickets;
             if (!string.IsNullOrWhiteSpace(forcedBowlerId) && forcedWickets > 0)
             {
-                var forced = Math.Min(forcedWickets, Math.Min(maxTypical, totalWickets));
+                var forced = Math.Min(forcedWickets, totalWickets);
                 result[forcedBowlerId] = forced;
                 remaining -= forced;
             }
@@ -786,13 +830,14 @@ namespace Game.Generation
             }
 
             var eligible = bowlers.Where(b => !string.IsNullOrWhiteSpace(b.Id)).ToList();
+            var overflowStrategy = rules?.overflow_strategy ?? "round_robin";
             var index = 0;
             var assignedThisPass = false;
             while (remaining > 0 && eligible.Count > 0)
             {
                 var bowler = eligible[index % eligible.Count];
                 var current = result.TryGetValue(bowler.Id, out var existing) ? existing : 0;
-                if (current < maxTypical)
+                if (current < CapFor(bowler.Id))
                 {
                     result[bowler.Id] = current + 1;
                     remaining -= 1;
@@ -804,12 +849,29 @@ namespace Game.Generation
                 {
                     if (!assignedThisPass)
                     {
-                        var fallback = eligible.OrderByDescending(b => b.BowlingRating).FirstOrDefault();
-                        if (fallback != null)
+                        if (string.Equals(overflowStrategy, "top_bowler", StringComparison.OrdinalIgnoreCase))
                         {
-                            result[fallback.Id] = result.TryGetValue(fallback.Id, out var fallbackExisting)
-                                ? fallbackExisting + remaining
-                                : remaining;
+                            var fallback = eligible.OrderByDescending(b => b.BowlingRating).FirstOrDefault();
+                            if (fallback != null)
+                            {
+                                result[fallback.Id] = result.TryGetValue(fallback.Id, out var fallbackExisting)
+                                    ? fallbackExisting + remaining
+                                    : remaining;
+                                remaining = 0;
+                            }
+                        }
+                        else
+                        {
+                            var fallbackIndex = 0;
+                            while (remaining > 0 && eligible.Count > 0)
+                            {
+                                var fallback = eligible[fallbackIndex % eligible.Count];
+                                result[fallback.Id] = result.TryGetValue(fallback.Id, out var fallbackExisting)
+                                    ? fallbackExisting + 1
+                                    : 1;
+                                remaining -= 1;
+                                fallbackIndex++;
+                            }
                         }
                         break;
                     }
