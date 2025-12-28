@@ -11,6 +11,7 @@ namespace CricketSim.Model.Rules
         public TeamStrengthRules team_strength;
         public InningsRules innings;
         public TaglineRules taglines;
+        public OtherLeagueSimulationRules other_league_simulation;
         public PlayerStatsRules player_stats;
         public PerformanceConstraints performance_constraints;
 
@@ -102,6 +103,12 @@ namespace CricketSim.Model.Rules
         public class TaglineSelectionRules
         {
             public bool use_balls_remaining_when_chasing;
+        }
+
+        public class OtherLeagueSimulationRules
+        {
+            public int[] win_by_runs_range;
+            public int[] win_by_wickets_range;
         }
 
         public class PlayerStatsRules

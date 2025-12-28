@@ -12,7 +12,9 @@ namespace Game.Generation
     public class WorldGenerationService
     {
         private const bool ExtraLogs = true;
+        private const string MascotResourcePath = "Textures/MascotIcons";
         private IRandomizer _rng;
+        private List<string> _mascotIds;
 
         public WorldGenerationService()
         {
@@ -144,10 +146,72 @@ namespace Game.Generation
                 Name = name,
                 Description = description,
                 CountryId = selection.CountryId,
+                MascotId = ResolveMascotId(selection.MascotId, isPlayerSlot),
+                HomePitch = ResolveHomePitch(),
                 Fans = ResolveFans(teamRules, tier),
                 Players = new List<Player>(),
                 PlayingXIPlayerIds = new List<string>()
             };
+        }
+
+        private string ResolveMascotId(string playerMascotId, bool isPlayerSlot)
+        {
+            if (isPlayerSlot)
+            {
+                return playerMascotId;
+            }
+
+            var mascots = LoadMascotIds();
+            if (mascots.Count == 0)
+            {
+                Log("No mascot icons found; leaving mascot id empty.");
+                return null;
+            }
+
+            var candidates = mascots;
+            if (!string.IsNullOrWhiteSpace(playerMascotId))
+            {
+                candidates = mascots
+                    .Where(id => !string.Equals(id, playerMascotId, StringComparison.Ordinal))
+                    .ToList();
+            }
+
+            if (candidates.Count == 0)
+            {
+                Log("No alternative mascot icons found; leaving mascot id empty.");
+                return null;
+            }
+
+            return _rng.PickOne(candidates);
+        }
+
+        private List<string> LoadMascotIds()
+        {
+            if (_mascotIds != null)
+            {
+                return _mascotIds;
+            }
+
+            var sprites = UnityEngine.Resources.LoadAll<UnityEngine.Sprite>(MascotResourcePath);
+            _mascotIds = sprites
+                .Where(sprite => sprite != null && !string.IsNullOrWhiteSpace(sprite.name))
+                .Select(sprite => sprite.name)
+                .Distinct()
+                .ToList();
+
+            Log($"Loaded mascot icons from {MascotResourcePath}, count={_mascotIds.Count}");
+            return _mascotIds;
+        }
+
+        private PitchType ResolveHomePitch()
+        {
+            var values = (PitchType[])Enum.GetValues(typeof(PitchType));
+            if (values.Length == 0)
+            {
+                return default;
+            }
+
+            return values[_rng.Next(0, values.Length)];
         }
 
 

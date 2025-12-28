@@ -86,6 +86,7 @@ namespace Game.Generation
                 LeagueId = leagueId,
                 TeamAId = teamAId,
                 TeamBId = teamBId,
+                HomeTeamId = teamAId,
                 RoundIndex = roundIndex,
                 Format = MatchFormat.T20,
                 Status = MatchStatus.Scheduled,

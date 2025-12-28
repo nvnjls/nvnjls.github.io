@@ -21,12 +21,13 @@ namespace Game
             EventBinder.BindEvent<CountrySelectedEvent>().To<CountrySelectedCommand>();
             EventBinder.BindEvent<TeamSelectedEvent>().To<TeamSelectedCommand>().To<GenerateWorldCommand>();
             EventBinder.BindEvent<GenerateScheduleEvent>().To<GenerateScheduleCommand>();
-            EventBinder.BindEvent<ContinueLeagueSimulationEvent>().ToAsync<ContinueLeagueSimulationCommand>();
+            EventBinder.BindEvent<SimulateLeagueBetweenEvent>().ToAsync<ContinueLeagueSimulationCommand>();
             EventBinder.BindEvent<StartMatchSimulationEvent>().ToAsync<StartMatchSimulationCommand>();
             EventBinder.BindEvent<MatchSimulationProgressEvent>();
             EventBinder.BindEvent<LeagueSimulationProgressEvent>();
             EventBinder.BindEvent<AdvanceGameEvent>().To<AdvanceGameCommand>();
             EventBinder.BindEvent<StartGameEvent>().To<StartGameCommand>();
+            EventBinder.BindEvent<SimulateOtherLeaguesEvent>().To<SimulateOtherLeaguesCommand>();
 
         }
 

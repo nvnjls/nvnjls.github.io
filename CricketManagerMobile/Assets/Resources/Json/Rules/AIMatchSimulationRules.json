@@ -103,6 +103,16 @@
             "use_balls_remaining_when_chasing": true
         }
     },
+    "other_league_simulation": {
+        "win_by_runs_range": [
+            1,
+            30
+        ],
+        "win_by_wickets_range": [
+            1,
+            10
+        ]
+    },
     "player_stats": {
         "global_rules": {
             "matches_increment_for_all_xi": true,

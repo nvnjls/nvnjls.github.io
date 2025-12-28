@@ -10,7 +10,7 @@ namespace Game.Generation
     /// <summary>
     /// Runs league simulation until a constraint stops it or matches are complete.
     /// </summary>
-    public partial class ContinueLeagueSimulationCommand : ICommandAsync<string>
+    public partial class ContinueLeagueSimulationCommand : ICommandAsync<SimulateBetweenRequest>
     {
         [Inject] private SeasonState _seasonState;
         [Inject] private WorldState _worldState;
@@ -19,10 +19,11 @@ namespace Game.Generation
         [Inject] private StartMatchSimulationEvent _startMatchSimulationEvent;
         [Inject] private LeagueSimulationProgressEvent _leagueSimulationProgressEvent;
         [Inject] private SimulationState _simulationState;
+        private SimulationRange _range;
 
-        public async Task ExecuteAsync(string leagueId)
+        public async Task ExecuteAsync(SimulateBetweenRequest request)
         {
-            if (_seasonState == null || _seasonProgressionService == null || _startMatchSimulationEvent == null)
+            if (_seasonState == null || _seasonProgressionService == null || _startMatchSimulationEvent == null || _worldState == null || _userData == null)
             {
                 UnityEngine.Debug.LogError("[ContinueLeagueSimulationCommand] Missing dependencies.");
                 return;
@@ -40,7 +41,29 @@ namespace Game.Generation
                 return;
             }
 
-            Debug.Log($"[ContinueLeagueSimulationCommand] Starting simulation leagueId={leagueId ?? "<all>"} schedules={_seasonState.LeagueSchedules.Count}");
+            var leagueId = request?.LeagueId;
+            if (string.IsNullOrWhiteSpace(leagueId))
+            {
+                Debug.LogWarning("[ContinueLeagueSimulationCommand] LeagueId missing for simulate-between request.");
+                return;
+            }
+
+            var userTeamId = _userData?.SelectedTeamId;
+            if (string.IsNullOrWhiteSpace(userTeamId))
+            {
+                Debug.LogWarning("[ContinueLeagueSimulationCommand] User team id missing.");
+                return;
+            }
+
+            var userLeague = _worldState?.Leagues?.FirstOrDefault(l => l.Id == leagueId);
+            if (userLeague?.TeamIds == null || !userLeague.TeamIds.Contains(userTeamId))
+            {
+                Debug.LogWarning("[ContinueLeagueSimulationCommand] LeagueId does not match user league.");
+                return;
+            }
+
+            _range = SimulationRange.FromRequest(request);
+            Debug.Log($"[ContinueLeagueSimulationCommand] Starting simulation leagueId={leagueId} schedules={_seasonState.LeagueSchedules.Count}");
             if (_simulationState != null)
             {
                 _simulationState.LeagueSimulationInProgress = true;
@@ -55,7 +78,7 @@ namespace Game.Generation
                         continue;
                     }
 
-                    var total = CountPendingMatches(schedule);
+                    var total = CountPendingMatches(schedule, _range);
                     BeginLeagueProgress(schedule?.LeagueId, total);
 
                     var league = _worldState?.Leagues?.FirstOrDefault(l => l.Id == schedule.LeagueId);
@@ -74,6 +97,8 @@ namespace Game.Generation
                 {
                     _simulationState.LeagueSimulationInProgress = false;
                 }
+
+                _range = null;
             }
         }
 

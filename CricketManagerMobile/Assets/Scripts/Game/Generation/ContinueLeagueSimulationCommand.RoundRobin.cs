@@ -26,6 +26,18 @@ namespace Game.Generation
                         return false;
                     }
 
+                    ApplyHomeInfo(match);
+                    var gate = GateMatch(match);
+                    if (gate == RangeGate.Stop)
+                    {
+                        return false;
+                    }
+
+                    if (gate == RangeGate.Skip)
+                    {
+                        continue;
+                    }
+
                     if (match == null || match.Status == MatchStatus.Completed)
                     {
                         continue;

@@ -1,4 +1,5 @@
 using System;
+using System.Linq;
 using System.Runtime.InteropServices;
 using CORE.DI;
 using CricketSim.Model;
@@ -15,7 +16,11 @@ namespace UI.Menu
     {
         [SerializeField] GameObject PopupContainer;
         [SerializeField] TeamView TeamView;
+        [SerializeField] private NextMatchView _nextMatchView;
         [Inject] private StartGameEvent _startGameEvent;
+        [Inject] private WorldState _worldState;
+        [Inject] private SeasonState _seasonState;
+        [Inject] private UserDataModel _userData;
 
         [Inject] private SetupGameEvent _setupGameEvent;
 
@@ -62,8 +67,110 @@ namespace UI.Menu
         private void InitializeGameUI(Team team)
         {
             TeamView.Initialize(team);
+            InitializeNextMatchView(team);
         }
 
+        private void InitializeNextMatchView(Team userTeam)
+        {
+            if (_nextMatchView == null)
+            {
+                return;
+            }
+
+            if (userTeam == null)
+            {
+                _nextMatchView.gameObject.SetActive(false);
+                return;
+            }
+
+            var nextMatch = GetNextUserMatch(userTeam);
+            if (nextMatch == null)
+            {
+                _nextMatchView.gameObject.SetActive(false);
+                return;
+            }
+
+            var teamA = _worldState?.GetTeamById(nextMatch.TeamAId);
+            var teamB = _worldState?.GetTeamById(nextMatch.TeamBId);
+            if (teamA == null || teamB == null)
+            {
+                _nextMatchView.gameObject.SetActive(false);
+                return;
+            }
+
+            var userMascotId = _userData?.SelectedMascotId;
+            var teamAMascotId = !string.IsNullOrWhiteSpace(teamA.MascotId)
+                ? teamA.MascotId
+                : teamA.Id == userTeam.Id ? userMascotId : null;
+            var teamBMascotId = !string.IsNullOrWhiteSpace(teamB.MascotId)
+                ? teamB.MascotId
+                : teamB.Id == userTeam.Id ? userMascotId : null;
+            _nextMatchView.gameObject.SetActive(true);
+            _nextMatchView.Initialize(nextMatch, teamA, teamB, teamAMascotId, teamBMascotId);
+        }
+
+        private MatchDetails GetNextUserMatch(Team userTeam)
+        {
+            if (userTeam == null || _seasonState?.LeagueSchedules == null || _worldState?.Leagues == null)
+            {
+                return null;
+            }
+
+            var league = _worldState.Leagues.FirstOrDefault(l => l.TeamIds != null && l.TeamIds.Contains(userTeam.Id));
+            if (league == null)
+            {
+                return null;
+            }
+
+            var schedule = _seasonState.LeagueSchedules.FirstOrDefault(s => s.LeagueId == league.Id);
+            if (schedule == null)
+            {
+                return null;
+            }
+
+            foreach (var match in GetOrderedMatches(schedule))
+            {
+                if (match == null || match.Status == MatchStatus.Completed)
+                {
+                    continue;
+                }
+
+                if (match.TeamAId == userTeam.Id || match.TeamBId == userTeam.Id)
+                {
+                    return match;
+                }
+            }
+
+            return null;
+        }
+
+        private System.Collections.Generic.IEnumerable<MatchDetails> GetOrderedMatches(LeagueSchedule schedule)
+        {
+            if (schedule?.Rounds != null)
+            {
+                foreach (var round in schedule.Rounds.OrderBy(r => r.RoundNumber))
+                {
+                    if (round?.Matches == null)
+                    {
+                        continue;
+                    }
+
+                    foreach (var match in round.Matches)
+                    {
+                        yield return match;
+                    }
+                }
+            }
+
+            if (schedule?.Qualifiers == null)
+            {
+                yield break;
+            }
+
+            yield return schedule.Qualifiers.Qualifier1;
+            yield return schedule.Qualifiers.Eliminator;
+            yield return schedule.Qualifiers.Qualifier2;
+            yield return schedule.Qualifiers.Final;
+        }
     }
 }
-

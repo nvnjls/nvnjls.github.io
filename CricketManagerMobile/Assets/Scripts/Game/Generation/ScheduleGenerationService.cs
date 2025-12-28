@@ -18,21 +18,22 @@ namespace Game.Generation
                 return schedules;
             }
 
+            var teamLookup = BuildTeamLookup(state.Teams);
             foreach (var league in state.Leagues)
             {
-                schedules.Add(BuildLeagueSchedule(league, season));
+                schedules.Add(BuildLeagueSchedule(league, season, teamLookup));
             }
 
             return schedules;
         }
 
-        private LeagueSchedule BuildLeagueSchedule(League league, int season)
+        private LeagueSchedule BuildLeagueSchedule(League league, int season, Dictionary<string, Team> teamLookup)
         {
             var teamIds = league?.TeamIds?.Where(id => !string.IsNullOrWhiteSpace(id)).ToList()
                 ?? new List<string>();
             var hasRoundRobin = teamIds.Count != 4;
             var rounds = hasRoundRobin
-                ? BuildRoundRobinRounds(teamIds, league?.Id, season)
+                ? BuildRoundRobinRounds(teamIds, league?.Id, season, teamLookup)
                 : new List<ScheduleRound>();
 
             return new LeagueSchedule
@@ -47,7 +48,7 @@ namespace Game.Generation
             };
         }
 
-        private List<ScheduleRound> BuildRoundRobinRounds(List<string> teamIds, string leagueId, int season)
+        private List<ScheduleRound> BuildRoundRobinRounds(List<string> teamIds, string leagueId, int season, Dictionary<string, Team> teamLookup)
         {
             var rounds = new List<ScheduleRound>();
             if (teamIds == null || teamIds.Count < 2)
@@ -85,7 +86,8 @@ namespace Game.Generation
                         away = temp;
                     }
 
-                    matches.Add(CreateMatchDetails(leagueId, season, roundIndex + 1, matchIndex + 1, home, away));
+                    var homePitch = ResolveHomePitch(teamLookup, home);
+                    matches.Add(CreateMatchDetails(leagueId, season, roundIndex + 1, matchIndex + 1, home, away, homePitch));
                 }
 
                 rounds.Add(new ScheduleRound
@@ -112,7 +114,7 @@ namespace Game.Generation
             teams.Insert(1, last);
         }
 
-        private MatchDetails CreateMatchDetails(string leagueId, int season, int roundIndex, int matchIndex, string teamAId, string teamBId)
+        private MatchDetails CreateMatchDetails(string leagueId, int season, int roundIndex, int matchIndex, string teamAId, string teamBId, PitchType homePitch)
         {
             var matchId = $"{leagueId}-s{season}-r{roundIndex}-m{matchIndex}";
             return new MatchDetails
@@ -122,12 +124,40 @@ namespace Game.Generation
                 LeagueId = leagueId,
                 TeamAId = teamAId,
                 TeamBId = teamBId,
+                HomeTeamId = teamAId,
+                HomePitch = homePitch,
                 RoundIndex = roundIndex,
                 Format = MatchFormat.T20,
                 Status = MatchStatus.Scheduled,
                 SimulationSeed = HashCode.Combine(matchId),
                 Result = ResultType.None
             };
+        }
+
+        private Dictionary<string, Team> BuildTeamLookup(List<Team> teams)
+        {
+            if (teams == null || teams.Count == 0)
+            {
+                return new Dictionary<string, Team>();
+            }
+
+            return teams
+                .Where(t => t != null && !string.IsNullOrWhiteSpace(t.Id))
+                .GroupBy(t => t.Id)
+                .Select(g => g.First())
+                .ToDictionary(t => t.Id, t => t);
+        }
+
+        private PitchType ResolveHomePitch(Dictionary<string, Team> teamLookup, string homeTeamId)
+        {
+            if (teamLookup != null &&
+                !string.IsNullOrWhiteSpace(homeTeamId) &&
+                teamLookup.TryGetValue(homeTeamId, out var team))
+            {
+                return team.HomePitch;
+            }
+
+            return default;
         }
     }
 }

@@ -42,6 +42,18 @@ namespace Game.Generation
 
         private async System.Threading.Tasks.Task<bool> SimulateQualifierMatchAsync(MatchDetails match)
         {
+            ApplyHomeInfo(match);
+            var gate = GateMatch(match);
+            if (gate == RangeGate.Stop)
+            {
+                return false;
+            }
+
+            if (gate == RangeGate.Skip)
+            {
+                return true;
+            }
+
             if (match == null || match.Status == MatchStatus.Completed)
             {
                 return true;

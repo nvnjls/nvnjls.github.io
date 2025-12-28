@@ -16,6 +16,8 @@ namespace CricketSim.Model
 
         public string TeamAId;
         public string TeamBId;
+        public string HomeTeamId;
+        public PitchType HomePitch;
 
         public int RoundIndex;
         public MatchFormat Format;

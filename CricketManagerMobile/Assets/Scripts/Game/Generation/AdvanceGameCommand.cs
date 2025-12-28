@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using System.Linq;
 using CORE.DI;
 using CORE.FileIO;
@@ -14,13 +15,14 @@ namespace Game.Generation
     {
         [Inject] private WorldState _worldState;
         [Inject] private SeasonState _seasonState;
+        [Inject] private UserDataModel _userData;
         [Inject] private SeasonProgressionService _seasonProgressionService;
         [Inject] private GenerateScheduleEvent _generateScheduleEvent;
-        [Inject] private ContinueLeagueSimulationEvent _continueLeagueSimulationEvent;
+        [Inject] private SimulateLeagueBetweenEvent _simulateLeagueBetweenEvent;
 
         public void Execute()
         {
-            if (_worldState == null || _seasonState == null || _seasonProgressionService == null || _generateScheduleEvent == null || _continueLeagueSimulationEvent == null)
+            if (_worldState == null || _seasonState == null || _seasonProgressionService == null || _generateScheduleEvent == null || _simulateLeagueBetweenEvent == null || _userData == null)
             {
                 Debug.LogError("[AdvanceGameCommand] Missing dependencies.");
                 return;
@@ -36,13 +38,12 @@ namespace Game.Generation
             if (!HasSchedulesForSeason(currentSeason))
             {
                 _generateScheduleEvent.Dispatch(_worldState);
-                _continueLeagueSimulationEvent.Dispatch(null);
                 return;
             }
 
             if (!IsSeasonComplete(_seasonState.LeagueSchedules))
             {
-                _continueLeagueSimulationEvent.Dispatch(null);
+                DispatchUserLeagueSimulationBetween();
                 return;
             }
 
@@ -50,7 +51,6 @@ namespace Game.Generation
             AdvanceWorldSeason();
             _seasonState.SeasonNumber = _worldState.World.GetCurrentSeason();
             _generateScheduleEvent.Dispatch(_worldState);
-            _continueLeagueSimulationEvent.Dispatch(null);
         }
 
         private bool HasSchedulesForSeason(int season)
@@ -80,6 +80,100 @@ namespace Game.Generation
 
             _worldState.World.CurrentDate = currentDate.AddYears(1);
             LocalDataIO.Save(_worldState, "Json/System", "WorldState");
+        }
+
+        private void DispatchUserLeagueSimulationBetween()
+        {
+            var userTeamId = _userData.SelectedTeamId;
+            if (string.IsNullOrWhiteSpace(userTeamId))
+            {
+                Debug.LogWarning("[AdvanceGameCommand] User team id missing.");
+                return;
+            }
+
+            var league = _worldState.Leagues?.FirstOrDefault(l => l.TeamIds != null && l.TeamIds.Contains(userTeamId));
+            if (league == null)
+            {
+                Debug.LogWarning("[AdvanceGameCommand] User league not found.");
+                return;
+            }
+
+            var schedule = _seasonState.LeagueSchedules?.FirstOrDefault(s => s.LeagueId == league.Id);
+            if (schedule == null)
+            {
+                Debug.LogWarning("[AdvanceGameCommand] User league schedule not found.");
+                return;
+            }
+
+            string lastCompletedMatchId = null;
+            string nextUserMatchId = null;
+            foreach (var match in GetOrderedMatches(schedule))
+            {
+                if (match == null)
+                {
+                    continue;
+                }
+
+                if (match.Status == MatchStatus.Completed)
+                {
+                    lastCompletedMatchId = match.MatchId;
+                    continue;
+                }
+
+                if (IsUserMatch(match, userTeamId))
+                {
+                    nextUserMatchId = match.MatchId;
+                    break;
+                }
+            }
+
+            if (nextUserMatchId == null && lastCompletedMatchId == null)
+            {
+                return;
+            }
+
+            _simulateLeagueBetweenEvent.Dispatch(new SimulateBetweenRequest
+            {
+                LeagueId = league.Id,
+                FromMatchId = lastCompletedMatchId,
+                ToMatchId = nextUserMatchId
+            });
+        }
+
+        private IEnumerable<MatchDetails> GetOrderedMatches(LeagueSchedule schedule)
+        {
+            if (schedule?.Rounds != null)
+            {
+                foreach (var round in schedule.Rounds.OrderBy(r => r.RoundNumber))
+                {
+                    if (round?.Matches == null)
+                    {
+                        continue;
+                    }
+
+                    foreach (var match in round.Matches)
+                    {
+                        yield return match;
+                    }
+                }
+            }
+
+            if (schedule?.Qualifiers == null)
+            {
+                yield break;
+            }
+
+            yield return schedule.Qualifiers.Qualifier1;
+            yield return schedule.Qualifiers.Eliminator;
+            yield return schedule.Qualifiers.Qualifier2;
+            yield return schedule.Qualifiers.Final;
+        }
+
+        private bool IsUserMatch(MatchDetails match, string userTeamId)
+        {
+            return match != null &&
+                   !string.IsNullOrWhiteSpace(userTeamId) &&
+                   (match.TeamAId == userTeamId || match.TeamBId == userTeamId);
         }
     }
 }
