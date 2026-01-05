@@ -110,7 +110,7 @@ namespace Game.Generation
                 return false;
             }
 
-            if (!await SimulateRoundRobinAsync(schedule))
+            if (!await SimulateRoundRobinAsync(league, schedule))
             {
                 return false;
             }

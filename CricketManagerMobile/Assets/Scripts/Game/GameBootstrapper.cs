@@ -17,12 +17,15 @@ namespace Game
             InjectionBinder.BindSingleton(new ScheduleGenerationService());
             InjectionBinder.BindSingleton(new SeasonProgressionService());
             InjectionBinder.BindSingleton(new SimulationState());
+            InjectionBinder.BindSingleton(new LiveMatchControls());
             EventBinder.BindEvent<SetupGameEvent>().To<SetupGameCommand>();
             EventBinder.BindEvent<CountrySelectedEvent>().To<CountrySelectedCommand>();
             EventBinder.BindEvent<TeamSelectedEvent>().To<TeamSelectedCommand>().To<GenerateWorldCommand>();
             EventBinder.BindEvent<GenerateScheduleEvent>().To<GenerateScheduleCommand>();
             EventBinder.BindEvent<SimulateLeagueBetweenEvent>().ToAsync<ContinueLeagueSimulationCommand>();
             EventBinder.BindEvent<StartMatchSimulationEvent>().ToAsync<StartMatchSimulationCommand>();
+            EventBinder.BindEvent<StartUserMatchEvent>();
+            EventBinder.BindEvent<StartUserMatchSimulationEvent>().ToAsync<StartUserMatchSimulationCommand>();
             EventBinder.BindEvent<MatchSimulationProgressEvent>();
             EventBinder.BindEvent<LeagueSimulationProgressEvent>();
             EventBinder.BindEvent<AdvanceGameEvent>().To<AdvanceGameCommand>();

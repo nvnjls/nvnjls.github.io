@@ -15,6 +15,11 @@ namespace UI.Menu
         [SerializeField] private Button _advanceButton;
 
         [Inject] private AdvanceGameEvent _advanceGameEvent;
+        [Inject] private StartUserMatchEvent _startUserMatchEvent;
+
+        private MatchDetails _match;
+        private Team _teamA;
+        private Team _teamB;
 
         private void OnEnable()
         {
@@ -26,6 +31,9 @@ namespace UI.Menu
             if (match == null || teamA == null || teamB == null)
             {
                 ClearView();
+                _match = null;
+                _teamA = null;
+                _teamB = null;
                 return;
             }
 
@@ -40,6 +48,9 @@ namespace UI.Menu
                 teamBMascotId = swapMascot;
             }
 
+            _match = match;
+            _teamA = teamA;
+            _teamB = teamB;
             _teamAView?.Initialize(teamA, teamAMascotId);
             _teamBView?.Initialize(teamB, teamBMascotId);
         }
@@ -53,6 +64,11 @@ namespace UI.Menu
             }
 
             _advanceGameEvent.Dispatch();
+
+            if (_startUserMatchEvent != null && _match != null)
+            {
+                _startUserMatchEvent.Dispatch(_match);
+            }
         }
 
         private void BindAdvanceButton()
@@ -76,6 +92,9 @@ namespace UI.Menu
         {
             _teamAView?.Initialize(null, null);
             _teamBView?.Initialize(null, null);
+            _match = null;
+            _teamA = null;
+            _teamB = null;
         }
     }
 }

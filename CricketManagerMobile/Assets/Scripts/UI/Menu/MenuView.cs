@@ -6,6 +6,7 @@ using CricketSim.Model;
 using CustomEvents;
 using Test.Story;
 using UI.Onboarding;
+using UI.Simulation;
 using UI.Story;
 using UI.TeamManagement;
 using UnityEngine;
@@ -17,12 +18,16 @@ namespace UI.Menu
         [SerializeField] GameObject PopupContainer;
         [SerializeField] TeamView TeamView;
         [SerializeField] private NextMatchView _nextMatchView;
+        [SerializeField] private string _userMatchViewResourcePath = "UI/UserMatchView";
         [Inject] private StartGameEvent _startGameEvent;
+        [Inject] private StartUserMatchEvent _startUserMatchEvent;
         [Inject] private WorldState _worldState;
         [Inject] private SeasonState _seasonState;
         [Inject] private UserDataModel _userData;
 
         [Inject] private SetupGameEvent _setupGameEvent;
+
+        private UserMatchView _activeUserMatchView;
 
         private void OnEnable()
         {
@@ -34,6 +39,7 @@ namespace UI.Menu
         {
             BindEvent(_startGameEvent, OnStartGame);
             BindEvent(_setupGameEvent, InitializeGameUI);
+            BindEvent(_startUserMatchEvent, OnStartUserMatch);
 
         }
 
@@ -68,6 +74,59 @@ namespace UI.Menu
         {
             TeamView.Initialize(team);
             InitializeNextMatchView(team);
+        }
+
+        private void OnStartUserMatch(MatchDetails match)
+        {
+            if (match == null)
+            {
+                Debug.LogWarning("[MenuView] StartUserMatchEvent received without match.");
+                return;
+            }
+
+            if (PopupContainer == null)
+            {
+                Debug.LogError("[MenuView] PopupContainer reference is missing.");
+                return;
+            }
+
+            if (_worldState == null || _userData == null)
+            {
+                Debug.LogWarning("[MenuView] WorldState or UserData not available for user match.");
+                return;
+            }
+
+            var userTeam = _worldState.GetTeamById(_userData.SelectedTeamId);
+            var teamA = _worldState.GetTeamById(match.TeamAId);
+            var teamB = _worldState.GetTeamById(match.TeamBId);
+            if (userTeam == null || teamA == null || teamB == null)
+            {
+                Debug.LogWarning("[MenuView] Missing team data for user match view.");
+                return;
+            }
+
+            if (string.IsNullOrWhiteSpace(_userMatchViewResourcePath))
+            {
+                Debug.LogError("[MenuView] User match view resource path is missing.");
+                return;
+            }
+
+            var prefab = Resources.Load<GameObject>(_userMatchViewResourcePath);
+            if (prefab == null)
+            {
+                Debug.LogError($"[MenuView] UserMatchView prefab not found at Resources/{_userMatchViewResourcePath}.");
+                return;
+            }
+
+            if (_activeUserMatchView != null)
+            {
+                Destroy(_activeUserMatchView.gameObject);
+                _activeUserMatchView = null;
+            }
+
+            _activeUserMatchView = CoreCreator.Instantiate<UserMatchView>(prefab, PopupContainer.transform);
+            _activeUserMatchView.gameObject.SetActive(true);
+            _activeUserMatchView.Initialize(match, teamA, teamB, userTeam, PopupContainer);
         }
 
         private void InitializeNextMatchView(Team userTeam)

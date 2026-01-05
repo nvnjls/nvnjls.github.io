@@ -208,6 +208,14 @@ namespace Game.Generation
             }
         }
 
+        private bool IsUserMatch(MatchDetails match)
+        {
+            var userTeamId = _userData?.SelectedTeamId;
+            return match != null &&
+                   !string.IsNullOrWhiteSpace(userTeamId) &&
+                   (match.TeamAId == userTeamId || match.TeamBId == userTeamId);
+        }
+
         private bool ShouldStopBeforeMatch(SimulationRange range, MatchDetails match)
         {
             return range != null &&

@@ -88,6 +88,7 @@ namespace Game.Generation
                     var team = CreateTeam(idGen, teamRules, selection, tier, cityList, suffixList, playerTeamSlotPending);
                     team.Players = rosterGenerator.GenerateRosterForTeam(team, tier, countryProfile, countryPlayerNames, idGen, out var playingXI);
                     team.PlayingXIPlayerIds = playingXI;
+                    team.BowlingOrderPlayerIds = GenerateBowlingOrder(playingXI);
                     league.TeamIds.Add(team.Id);
                     teams.Add(team);
                     playerTeamSlotPending = false;
@@ -150,8 +151,79 @@ namespace Game.Generation
                 HomePitch = ResolveHomePitch(),
                 Fans = ResolveFans(teamRules, tier),
                 Players = new List<Player>(),
-                PlayingXIPlayerIds = new List<string>()
+                PlayingXIPlayerIds = new List<string>(),
+                BowlingOrderPlayerIds = new List<string>()
             };
+        }
+
+        private List<string> GenerateBowlingOrder(List<string> playingXI)
+        {
+            const int oversPerInnings = 20;
+            const int maxOversPerBowler = 4;
+            var candidates = playingXI?.Where(id => !string.IsNullOrWhiteSpace(id)).ToList() ?? new List<string>();
+            if (candidates.Count == 0)
+            {
+                return new List<string>();
+            }
+
+            for (int attempt = 0; attempt < 50; attempt++)
+            {
+                var order = new List<string>(oversPerInnings);
+                var counts = new Dictionary<string, int>();
+                string previous = null;
+                bool failed = false;
+
+                for (int over = 0; over < oversPerInnings; over++)
+                {
+                    var eligible = candidates
+                        .Where(id => id != previous && (!counts.TryGetValue(id, out var count) || count < maxOversPerBowler))
+                        .ToList();
+
+                    if (eligible.Count == 0)
+                    {
+                        failed = true;
+                        break;
+                    }
+
+                    var pick = eligible[_rng.Next(0, eligible.Count)];
+                    order.Add(pick);
+                    counts[pick] = counts.TryGetValue(pick, out var current) ? current + 1 : 1;
+                    previous = pick;
+                }
+
+                if (!failed && order.Count == oversPerInnings)
+                {
+                    return order;
+                }
+            }
+
+            var shuffled = new List<string>(candidates);
+            _rng.Shuffle(shuffled);
+            var fallbackOrder = new List<string>(oversPerInnings);
+            var fallbackCounts = new Dictionary<string, int>();
+            string last = null;
+            var index = 0;
+            while (fallbackOrder.Count < oversPerInnings && shuffled.Count > 0)
+            {
+                var bowler = shuffled[index % shuffled.Count];
+                if (bowler == last ||
+                    (fallbackCounts.TryGetValue(bowler, out var count) && count >= maxOversPerBowler))
+                {
+                    index++;
+                    if (index > shuffled.Count * maxOversPerBowler)
+                    {
+                        break;
+                    }
+                    continue;
+                }
+
+                fallbackOrder.Add(bowler);
+                fallbackCounts[bowler] = fallbackCounts.TryGetValue(bowler, out var existing) ? existing + 1 : 1;
+                last = bowler;
+                index++;
+            }
+
+            return fallbackOrder;
         }
 
         private string ResolveMascotId(string playerMascotId, bool isPlayerSlot)

@@ -5,7 +5,7 @@ namespace Game.Generation
 {
     public partial class ContinueLeagueSimulationCommand
     {
-        private async System.Threading.Tasks.Task<bool> SimulateRoundRobinAsync(LeagueSchedule schedule)
+        private async System.Threading.Tasks.Task<bool> SimulateRoundRobinAsync(League league, LeagueSchedule schedule)
         {
             if (schedule?.Rounds == null)
             {
@@ -38,6 +38,11 @@ namespace Game.Generation
                         continue;
                     }
 
+                    if (match != null && match.Status != MatchStatus.Completed && IsUserMatch(match))
+                    {
+                        return false;
+                    }
+
                     if (match == null || match.Status == MatchStatus.Completed)
                     {
                         continue;
@@ -45,6 +50,10 @@ namespace Game.Generation
 
                     await _startMatchSimulationEvent.DispatchAsync(match);
                     IncrementLeagueProgress();
+                    if (league != null && _seasonProgressionService != null && !schedule.QualifiersGenerated)
+                    {
+                        _seasonProgressionService.TryGenerateQualifiers(league, schedule);
+                    }
                     SaveSeasonState();
                 }
             }

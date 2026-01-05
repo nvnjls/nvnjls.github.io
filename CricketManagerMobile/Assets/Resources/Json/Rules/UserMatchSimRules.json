@@ -1,0 +1,664 @@
+{
+  "version": "1.0",
+  "description": "User match simulation rules",
+  "bowling": {
+    "bad_curve": {
+      "base_value": 0.25,
+      "slope": -0.002,
+      "min": 0.1,
+      "max": 0.45
+    },
+    "perfect_curve": {
+      "base_value": 0.1,
+      "slope": 0.002,
+      "min": 0.02,
+      "max": 0.25
+    },
+    "wide_percent_of_bad": 10.0
+  },
+  "contact": {
+    "base_danger_by_agg": [
+      0.1,
+      0.15,
+      0.2,
+      0.28,
+      0.35
+    ],
+    "shield_slope": -0.0015,
+    "rating_band_bonus": [
+      {
+        "min": 0,
+        "max": 39,
+        "bonus": 0.05
+      },
+      {
+        "min": 40,
+        "max": 59,
+        "bonus": 0.02
+      },
+      {
+        "min": 60,
+        "max": 79,
+        "bonus": -0.02
+      },
+      {
+        "min": 80,
+        "max": 100,
+        "bonus": -0.04
+      }
+    ],
+    "perfect_ball_risk_bonus": 0.05,
+    "bad_ball_risk_bonus": -0.05,
+    "risk_floor_by_agg": [
+      0.05,
+      0.08,
+      0.1,
+      0.12,
+      0.15
+    ],
+    "risk_cap": 0.6,
+    "edge_share_of_errors": 0.55,
+    "contact_weights": [
+      {
+        "ball_type": "Bad",
+        "phase": "Powerplay",
+        "bat_agg": 1,
+        "weights": {
+          "defensive": 30,
+          "ground": 40,
+          "loft": 23,
+          "perfect_timing": 7
+        }
+      },
+      {
+        "ball_type": "Bad",
+        "phase": "Powerplay",
+        "bat_agg": 2,
+        "weights": {
+          "defensive": 20,
+          "ground": 40,
+          "loft": 28,
+          "perfect_timing": 12
+        }
+      },
+      {
+        "ball_type": "Bad",
+        "phase": "Powerplay",
+        "bat_agg": 3,
+        "weights": {
+          "defensive": 10,
+          "ground": 35,
+          "loft": 38,
+          "perfect_timing": 17
+        }
+      },
+      {
+        "ball_type": "Bad",
+        "phase": "Powerplay",
+        "bat_agg": 4,
+        "weights": {
+          "defensive": 0,
+          "ground": 30,
+          "loft": 43,
+          "perfect_timing": 27
+        }
+      },
+      {
+        "ball_type": "Bad",
+        "phase": "Powerplay",
+        "bat_agg": 5,
+        "weights": {
+          "defensive": 0,
+          "ground": 19,
+          "loft": 46,
+          "perfect_timing": 35
+        }
+      },
+      {
+        "ball_type": "Bad",
+        "phase": "Mid",
+        "bat_agg": 1,
+        "weights": {
+          "defensive": 35,
+          "ground": 40,
+          "loft": 20,
+          "perfect_timing": 5
+        }
+      },
+      {
+        "ball_type": "Bad",
+        "phase": "Mid",
+        "bat_agg": 2,
+        "weights": {
+          "defensive": 25,
+          "ground": 40,
+          "loft": 25,
+          "perfect_timing": 10
+        }
+      },
+      {
+        "ball_type": "Bad",
+        "phase": "Mid",
+        "bat_agg": 3,
+        "weights": {
+          "defensive": 15,
+          "ground": 35,
+          "loft": 35,
+          "perfect_timing": 15
+        }
+      },
+      {
+        "ball_type": "Bad",
+        "phase": "Mid",
+        "bat_agg": 4,
+        "weights": {
+          "defensive": 5,
+          "ground": 30,
+          "loft": 40,
+          "perfect_timing": 25
+        }
+      },
+      {
+        "ball_type": "Bad",
+        "phase": "Mid",
+        "bat_agg": 5,
+        "weights": {
+          "defensive": 0,
+          "ground": 20,
+          "loft": 45,
+          "perfect_timing": 35
+        }
+      },
+      {
+        "ball_type": "Bad",
+        "phase": "Death",
+        "bat_agg": 1,
+        "weights": {
+          "defensive": 25,
+          "ground": 35,
+          "loft": 30,
+          "perfect_timing": 10
+        }
+      },
+      {
+        "ball_type": "Bad",
+        "phase": "Death",
+        "bat_agg": 2,
+        "weights": {
+          "defensive": 15,
+          "ground": 35,
+          "loft": 35,
+          "perfect_timing": 15
+        }
+      },
+      {
+        "ball_type": "Bad",
+        "phase": "Death",
+        "bat_agg": 3,
+        "weights": {
+          "defensive": 5,
+          "ground": 30,
+          "loft": 45,
+          "perfect_timing": 20
+        }
+      },
+      {
+        "ball_type": "Bad",
+        "phase": "Death",
+        "bat_agg": 4,
+        "weights": {
+          "defensive": 0,
+          "ground": 24,
+          "loft": 47,
+          "perfect_timing": 29
+        }
+      },
+      {
+        "ball_type": "Bad",
+        "phase": "Death",
+        "bat_agg": 5,
+        "weights": {
+          "defensive": 0,
+          "ground": 14,
+          "loft": 50,
+          "perfect_timing": 36
+        }
+      },
+      {
+        "ball_type": "Good",
+        "phase": "Powerplay",
+        "bat_agg": 1,
+        "weights": {
+          "defensive": 35,
+          "ground": 40,
+          "loft": 18,
+          "perfect_timing": 7
+        }
+      },
+      {
+        "ball_type": "Good",
+        "phase": "Powerplay",
+        "bat_agg": 2,
+        "weights": {
+          "defensive": 25,
+          "ground": 40,
+          "loft": 23,
+          "perfect_timing": 12
+        }
+      },
+      {
+        "ball_type": "Good",
+        "phase": "Powerplay",
+        "bat_agg": 3,
+        "weights": {
+          "defensive": 15,
+          "ground": 35,
+          "loft": 33,
+          "perfect_timing": 17
+        }
+      },
+      {
+        "ball_type": "Good",
+        "phase": "Powerplay",
+        "bat_agg": 4,
+        "weights": {
+          "defensive": 5,
+          "ground": 30,
+          "loft": 38,
+          "perfect_timing": 27
+        }
+      },
+      {
+        "ball_type": "Good",
+        "phase": "Powerplay",
+        "bat_agg": 5,
+        "weights": {
+          "defensive": 0,
+          "ground": 20,
+          "loft": 43,
+          "perfect_timing": 37
+        }
+      },
+      {
+        "ball_type": "Good",
+        "phase": "Mid",
+        "bat_agg": 1,
+        "weights": {
+          "defensive": 40,
+          "ground": 40,
+          "loft": 15,
+          "perfect_timing": 5
+        }
+      },
+      {
+        "ball_type": "Good",
+        "phase": "Mid",
+        "bat_agg": 2,
+        "weights": {
+          "defensive": 30,
+          "ground": 40,
+          "loft": 20,
+          "perfect_timing": 10
+        }
+      },
+      {
+        "ball_type": "Good",
+        "phase": "Mid",
+        "bat_agg": 3,
+        "weights": {
+          "defensive": 20,
+          "ground": 35,
+          "loft": 30,
+          "perfect_timing": 15
+        }
+      },
+      {
+        "ball_type": "Good",
+        "phase": "Mid",
+        "bat_agg": 4,
+        "weights": {
+          "defensive": 10,
+          "ground": 30,
+          "loft": 35,
+          "perfect_timing": 25
+        }
+      },
+      {
+        "ball_type": "Good",
+        "phase": "Mid",
+        "bat_agg": 5,
+        "weights": {
+          "defensive": 5,
+          "ground": 20,
+          "loft": 40,
+          "perfect_timing": 35
+        }
+      },
+      {
+        "ball_type": "Good",
+        "phase": "Death",
+        "bat_agg": 1,
+        "weights": {
+          "defensive": 30,
+          "ground": 35,
+          "loft": 25,
+          "perfect_timing": 10
+        }
+      },
+      {
+        "ball_type": "Good",
+        "phase": "Death",
+        "bat_agg": 2,
+        "weights": {
+          "defensive": 20,
+          "ground": 35,
+          "loft": 30,
+          "perfect_timing": 15
+        }
+      },
+      {
+        "ball_type": "Good",
+        "phase": "Death",
+        "bat_agg": 3,
+        "weights": {
+          "defensive": 10,
+          "ground": 30,
+          "loft": 40,
+          "perfect_timing": 20
+        }
+      },
+      {
+        "ball_type": "Good",
+        "phase": "Death",
+        "bat_agg": 4,
+        "weights": {
+          "defensive": 0,
+          "ground": 25,
+          "loft": 45,
+          "perfect_timing": 30
+        }
+      },
+      {
+        "ball_type": "Good",
+        "phase": "Death",
+        "bat_agg": 5,
+        "weights": {
+          "defensive": 0,
+          "ground": 14,
+          "loft": 48,
+          "perfect_timing": 38
+        }
+      },
+      {
+        "ball_type": "Perfect",
+        "phase": "Powerplay",
+        "bat_agg": 1,
+        "weights": {
+          "defensive": 25,
+          "ground": 35,
+          "loft": 23,
+          "perfect_timing": 17
+        }
+      },
+      {
+        "ball_type": "Perfect",
+        "phase": "Powerplay",
+        "bat_agg": 2,
+        "weights": {
+          "defensive": 15,
+          "ground": 35,
+          "loft": 28,
+          "perfect_timing": 22
+        }
+      },
+      {
+        "ball_type": "Perfect",
+        "phase": "Powerplay",
+        "bat_agg": 3,
+        "weights": {
+          "defensive": 5,
+          "ground": 30,
+          "loft": 38,
+          "perfect_timing": 27
+        }
+      },
+      {
+        "ball_type": "Perfect",
+        "phase": "Powerplay",
+        "bat_agg": 4,
+        "weights": {
+          "defensive": 0,
+          "ground": 24,
+          "loft": 41,
+          "perfect_timing": 35
+        }
+      },
+      {
+        "ball_type": "Perfect",
+        "phase": "Powerplay",
+        "bat_agg": 5,
+        "weights": {
+          "defensive": 0,
+          "ground": 14,
+          "loft": 43,
+          "perfect_timing": 43
+        }
+      },
+      {
+        "ball_type": "Perfect",
+        "phase": "Mid",
+        "bat_agg": 1,
+        "weights": {
+          "defensive": 30,
+          "ground": 35,
+          "loft": 20,
+          "perfect_timing": 15
+        }
+      },
+      {
+        "ball_type": "Perfect",
+        "phase": "Mid",
+        "bat_agg": 2,
+        "weights": {
+          "defensive": 20,
+          "ground": 35,
+          "loft": 25,
+          "perfect_timing": 20
+        }
+      },
+      {
+        "ball_type": "Perfect",
+        "phase": "Mid",
+        "bat_agg": 3,
+        "weights": {
+          "defensive": 10,
+          "ground": 30,
+          "loft": 35,
+          "perfect_timing": 25
+        }
+      },
+      {
+        "ball_type": "Perfect",
+        "phase": "Mid",
+        "bat_agg": 4,
+        "weights": {
+          "defensive": 0,
+          "ground": 25,
+          "loft": 40,
+          "perfect_timing": 35
+        }
+      },
+      {
+        "ball_type": "Perfect",
+        "phase": "Mid",
+        "bat_agg": 5,
+        "weights": {
+          "defensive": 0,
+          "ground": 14,
+          "loft": 43,
+          "perfect_timing": 43
+        }
+      },
+      {
+        "ball_type": "Perfect",
+        "phase": "Death",
+        "bat_agg": 1,
+        "weights": {
+          "defensive": 20,
+          "ground": 30,
+          "loft": 30,
+          "perfect_timing": 20
+        }
+      },
+      {
+        "ball_type": "Perfect",
+        "phase": "Death",
+        "bat_agg": 2,
+        "weights": {
+          "defensive": 10,
+          "ground": 30,
+          "loft": 35,
+          "perfect_timing": 25
+        }
+      },
+      {
+        "ball_type": "Perfect",
+        "phase": "Death",
+        "bat_agg": 3,
+        "weights": {
+          "defensive": 0,
+          "ground": 25,
+          "loft": 45,
+          "perfect_timing": 30
+        }
+      },
+      {
+        "ball_type": "Perfect",
+        "phase": "Death",
+        "bat_agg": 4,
+        "weights": {
+          "defensive": 0,
+          "ground": 18,
+          "loft": 46,
+          "perfect_timing": 36
+        }
+      },
+      {
+        "ball_type": "Perfect",
+        "phase": "Death",
+        "bat_agg": 5,
+        "weights": {
+          "defensive": 0,
+          "ground": 9,
+          "loft": 48,
+          "perfect_timing": 43
+        }
+      }
+    ]
+  },
+  "resolution": {
+    "slip_presence_curve": {
+      "base_value": 0.15,
+      "step": 0.05,
+      "min": 0.05,
+      "max": 0.4
+    },
+    "boundary_presence_curve": {
+      "base_value": 0.3,
+      "step": 0.1,
+      "min": 0.1,
+      "max": 0.6
+    },
+    "catch_success_curve": {
+      "base_value": 0.35,
+      "slope": 0.003,
+      "min": 0.15,
+      "max": 0.7
+    },
+    "edge_carry_chance_bat_agg_low": 0.3,
+    "edge_carry_chance_bat_agg_high": 0.55,
+    "chopped_on": {
+      "base_by_ball_type": {
+        "bad": 0.02,
+        "good": 0.03,
+        "perfect": 0.05
+      },
+      "add_by_bat_agg": [
+        0.0,
+        0.01,
+        0.02,
+        0.03,
+        0.04
+      ],
+      "soft_hands_multiplier": 0.6,
+      "cap": 0.15
+    },
+    "miss_bowled_chance_perfect": 0.25,
+    "miss_bowled_chance_other": 0.12,
+    "edge_runs": {
+      "r0": 50,
+      "r1": 25,
+      "r2": 15,
+      "r3": 5,
+      "r4": 5,
+      "r6": 0
+    },
+    "defensive_runs": {
+      "r0": 70,
+      "r1": 25,
+      "r2": 5,
+      "r3": 0,
+      "r4": 0,
+      "r6": 0
+    },
+    "ground_packed_runs": {
+      "r0": 30,
+      "r1": 40,
+      "r2": 20,
+      "r3": 5,
+      "r4": 5,
+      "r6": 0
+    },
+    "ground_loose_runs": {
+      "r0": 15,
+      "r1": 35,
+      "r2": 25,
+      "r3": 10,
+      "r4": 15,
+      "r6": 0
+    },
+    "loft_with_boundary_runs": {
+      "r0": 10,
+      "r1": 5,
+      "r2": 10,
+      "r3": 5,
+      "r4": 40,
+      "r6": 30
+    },
+    "loft_no_boundary_runs": {
+      "r0": 5,
+      "r1": 5,
+      "r2": 15,
+      "r3": 10,
+      "r4": 35,
+      "r6": 30
+    },
+    "perfect_timing_with_boundary_runs": {
+      "r0": 5,
+      "r1": 5,
+      "r2": 10,
+      "r3": 5,
+      "r4": 30,
+      "r6": 45
+    },
+    "perfect_timing_no_boundary_runs": {
+      "r0": 5,
+      "r1": 5,
+      "r2": 15,
+      "r3": 10,
+      "r4": 35,
+      "r6": 30
+    },
+    "perfect_timing_pick_out_chance": 0.08
+  }
+}

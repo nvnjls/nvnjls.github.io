@@ -109,4 +109,32 @@ namespace CricketSim.Model
         Legendary
     }
 
+    public enum InningsPhase
+    {
+        Powerplay,
+        Mid,
+        Death
+    }
+
+    public enum BallType
+    {
+        Bad,
+        Good,
+        Perfect
+    }
+
+    public enum ShotType
+    {
+        Defensive,
+        Ground,
+        Loft,
+        PerfectTiming
+    }
+
+    public enum ContactErrorType
+    {
+        Edge,
+        Miss
+    }
+
 }

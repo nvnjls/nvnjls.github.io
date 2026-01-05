@@ -22,11 +22,7 @@ namespace CricketSim.Model
 
         // Bowling stats
         public int BowlingInnings;
-        public int BowlingStrikeRate;
-
         public int ballsBowled;
-        public int BowlingEconomy;
-        public int BowlingAverage;
         public int Overs;
         public int Wickets;
         public int MaidenOvers;

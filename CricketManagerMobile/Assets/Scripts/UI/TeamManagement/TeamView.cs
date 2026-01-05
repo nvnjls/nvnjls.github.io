@@ -46,6 +46,8 @@ namespace UI.TeamManagement
                 return;
             }
 
+            EnsureListContentsInitialized();
+
             var reserveParent = ResolveReserveParent();
             if (reserveParent == null)
             {
@@ -100,6 +102,25 @@ namespace UI.TeamManagement
 
             RefreshLists();
             RefreshBattingPositionIndicators();
+        }
+
+        private void EnsureListContentsInitialized()
+        {
+            if (_reservesList?.ContentLayout != null)
+            {
+                _reservesList.Refresh();
+            }
+
+            foreach (var slot in _slotLists)
+            {
+                var list = slot != null ? slot.List : null;
+                if (list?.ContentLayout == null)
+                {
+                    continue;
+                }
+
+                list.Refresh();
+            }
         }
 
 

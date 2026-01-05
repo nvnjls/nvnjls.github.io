@@ -54,6 +54,11 @@ namespace Game.Generation
                 return true;
             }
 
+            if (match != null && match.Status != MatchStatus.Completed && IsUserMatch(match))
+            {
+                return false;
+            }
+
             if (match == null || match.Status == MatchStatus.Completed)
             {
                 return true;
