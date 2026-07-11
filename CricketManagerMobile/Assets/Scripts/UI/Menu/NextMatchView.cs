@@ -65,6 +65,11 @@ namespace UI.Menu
 
             _advanceGameEvent.Dispatch();
 
+            if (_match != null && _match.Status == MatchStatus.Completed)
+            {
+                return;
+            }
+
             if (_startUserMatchEvent != null && _match != null)
             {
                 _startUserMatchEvent.Dispatch(_match);

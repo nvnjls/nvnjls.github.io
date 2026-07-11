@@ -20,6 +20,7 @@ namespace Game.Generation
 
         [Inject] private WorldState _worldState;
         [Inject] private LiveMatchControls _liveMatchControls;
+        [Inject] private UserMatchCompletedEvent _userMatchCompletedEvent;
 
         public async Task ExecuteAsync(StartUserMatchSimulationPayload payload)
         {
@@ -153,6 +154,11 @@ namespace Game.Generation
             matchState.IsInProgress = false;
             SaveMatchState(matchState);
             SaveFullMatchDetails(match, matchState);
+
+            if (_userMatchCompletedEvent != null)
+            {
+                _userMatchCompletedEvent.Dispatch(match);
+            }
         }
 
         private async Task<InningsDetails> SimulateInningsAsync(

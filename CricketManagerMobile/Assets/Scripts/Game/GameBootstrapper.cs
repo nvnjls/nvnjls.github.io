@@ -26,6 +26,7 @@ namespace Game
             EventBinder.BindEvent<StartMatchSimulationEvent>().ToAsync<StartMatchSimulationCommand>();
             EventBinder.BindEvent<StartUserMatchEvent>();
             EventBinder.BindEvent<StartUserMatchSimulationEvent>().ToAsync<StartUserMatchSimulationCommand>();
+            EventBinder.BindEvent<UserMatchCompletedEvent>();
             EventBinder.BindEvent<MatchSimulationProgressEvent>();
             EventBinder.BindEvent<LeagueSimulationProgressEvent>();
             EventBinder.BindEvent<AdvanceGameEvent>().To<AdvanceGameCommand>();

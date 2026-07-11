@@ -21,6 +21,7 @@ namespace UI.Menu
         [SerializeField] private string _userMatchViewResourcePath = "UI/UserMatchView";
         [Inject] private StartGameEvent _startGameEvent;
         [Inject] private StartUserMatchEvent _startUserMatchEvent;
+        [Inject] private UserMatchCompletedEvent _userMatchCompletedEvent;
         [Inject] private WorldState _worldState;
         [Inject] private SeasonState _seasonState;
         [Inject] private UserDataModel _userData;
@@ -40,6 +41,7 @@ namespace UI.Menu
             BindEvent(_startGameEvent, OnStartGame);
             BindEvent(_setupGameEvent, InitializeGameUI);
             BindEvent(_startUserMatchEvent, OnStartUserMatch);
+            BindEvent(_userMatchCompletedEvent, OnUserMatchCompleted);
 
         }
 
@@ -166,6 +168,18 @@ namespace UI.Menu
                 : teamB.Id == userTeam.Id ? userMascotId : null;
             _nextMatchView.gameObject.SetActive(true);
             _nextMatchView.Initialize(nextMatch, teamA, teamB, teamAMascotId, teamBMascotId);
+        }
+
+        private void OnUserMatchCompleted(MatchDetails match)
+        {
+            if (_worldState == null || _userData == null)
+            {
+                Debug.LogWarning("[MenuView] WorldState or UserData not available to refresh next match view.");
+                return;
+            }
+
+            var userTeam = _worldState.GetTeamById(_userData.SelectedTeamId);
+            InitializeNextMatchView(userTeam);
         }
 
         private MatchDetails GetNextUserMatch(Team userTeam)
