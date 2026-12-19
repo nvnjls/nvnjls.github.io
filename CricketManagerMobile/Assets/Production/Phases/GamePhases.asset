@@ -1,0 +1,360 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: da0269880b4147be9e5fb9668cbb82fa, type: 3}
+  m_Name: GamePhases
+  m_EditorClassIdentifier: 
+  Direction: Complete a strong offline single-player T20 management loop before monetization,
+    multiplayer, ODI, Test cricket, or live-service features.
+  Phases:
+  - Name: Phase 0 - Production Scope
+    Priority: 0
+    Goal: Define a controlled MVP, version 1.0, and post-launch scope so new work
+      supports the same product direction.
+    Features:
+    - Name: Approve MVP feature list
+      AcceptanceCriteria: MVP scope is documented and agreed upon.
+      Completed: 0
+    - Name: Approve version 1.0 feature list
+      AcceptanceCriteria: Version 1.0 scope is documented separately from MVP.
+      Completed: 0
+    - Name: Move live-service features to post-launch
+      AcceptanceCriteria: Multiplayer, guilds, battle pass, ads, and IAP are explicitly
+        deferred.
+      Completed: 0
+    - Name: Define save-data versioning
+      AcceptanceCriteria: Saved models include a version and have a migration strategy.
+      Completed: 0
+  - Name: Phase 1 - Match Experience
+    Priority: 0
+    Goal: Turn the existing simulation engine into a complete, understandable player-facing
+      match.
+    Features:
+    - Name: Live score and wickets
+      AcceptanceCriteria: Current score, wickets, overs, and target update throughout
+        both innings.
+      Completed: 0
+    - Name: Batter and bowler display
+      AcceptanceCriteria: Striker, non-striker, bowler, and their live figures are
+        visible.
+      Completed: 0
+    - Name: Recent deliveries and commentary
+      AcceptanceCriteria: Each delivery produces visible outcome and commentary feedback.
+      Completed: 0
+    - Name: Live scorecards
+      AcceptanceCriteria: Batting and bowling scorecards are accessible during the
+        match.
+      Completed: 0
+    - Name: Innings transition
+      AcceptanceCriteria: First-innings completion clearly presents the chase target.
+      Completed: 0
+    - Name: Post-match results screen
+      AcceptanceCriteria: Winner, innings, top performers, scorecards, rewards, and
+        continue action are shown.
+      Completed: 0
+    - Name: Match-to-menu transition
+      AcceptanceCriteria: Completing a match saves once and returns to an updated
+        next-match menu.
+      Completed: 0
+    - Name: Meaningful match controls
+      AcceptanceCriteria: Batting aggression, field aggression, next bowler, and
+        simulation speed affect play.
+      Completed: 0
+  - Name: Phase 2 - Season Stability
+    Priority: 0
+    Goal: Make a complete league season deterministic, recoverable, and safe across
+      app restarts.
+    Features:
+    - Name: Validate round-robin progression
+      AcceptanceCriteria: Every scheduled fixture completes exactly once in the correct
+        order.
+      Completed: 0
+    - Name: Validate standings and tie-breakers
+      AcceptanceCriteria: Points and tie-breakers produce correct repeatable rankings.
+      Completed: 0
+    - Name: Validate qualifiers and final
+      AcceptanceCriteria: All user qualification and elimination paths advance correctly.
+      Completed: 0
+    - Name: Validate promotion and relegation
+      AcceptanceCriteria: Team movement preserves valid league sizes and schedules.
+      Completed: 0
+    - Name: Season summary and awards
+      AcceptanceCriteria: End-of-season results and important player awards are presented.
+      Completed: 0
+    - Name: Save and interruption recovery
+      AcceptanceCriteria: Restarting during menu, match, or season advancement cannot
+        duplicate or lose progress.
+      Completed: 0
+    - Name: Automated season tests
+      AcceptanceCriteria: World, schedules, standings, qualifiers, promotion, and
+        save round trips have Edit Mode tests.
+      Completed: 0
+    - Name: Replace test story dependencies
+      AcceptanceCriteria: Production flow no longer instantiates classes or prefabs
+        named TestStory.
+      Completed: 0
+  - Name: Phase 3 - Conditions and Strategy
+    Priority: 1
+    Goal: Make pitch, weather, opposition, and selection information produce meaningful
+      tactical decisions.
+    Features:
+    - Name: Persist match weather
+      AcceptanceCriteria: Weather belongs to match data and remains consistent after
+        reload.
+      Completed: 0
+    - Name: Pitch simulation modifiers
+      AcceptanceCriteria: Flat, green, dry, and dead pitches affect appropriate player
+        skills and outcomes.
+      Completed: 0
+    - Name: Weather simulation modifiers
+      AcceptanceCriteria: Sunny, overcast, humid, windy, and wet conditions influence
+        the simulation.
+      Completed: 0
+    - Name: Pre-match recommendations
+      AcceptanceCriteria: The UI explains relevant conditions, player types, and
+        tactical effects.
+      Completed: 0
+    - Name: Opposition analysis
+      AcceptanceCriteria: Opponent strengths and weaknesses are visible before selection.
+      Completed: 0
+    - Name: Condition balance tests
+      AcceptanceCriteria: Automated simulations demonstrate measurable but balanced
+        condition effects.
+      Completed: 0
+  - Name: Phase 4 - Player Lifecycle
+    Priority: 1
+    Goal: Make players change across seasons through aging, performance, development,
+      decline, injury, and retirement.
+    Features:
+    - Name: Annual player aging
+      AcceptanceCriteria: Every active player ages exactly once when a season ends.
+      Completed: 0
+    - Name: Development toward potential
+      AcceptanceCriteria: Young players improve based on age, potential, opportunity,
+        and training.
+      Completed: 0
+    - Name: Prime and age decline
+      AcceptanceCriteria: Older players stabilize and decline using configurable
+        age curves.
+      Completed: 0
+    - Name: Retirement processing
+      AcceptanceCriteria: Retirement rules run at season end and remove players safely.
+      Completed: 0
+    - Name: AI roster vacancy filling
+      AcceptanceCriteria: AI teams replace retired or removed players and retain
+        valid squads.
+      Completed: 0
+    - Name: Functional stamina
+      AcceptanceCriteria: Matches reduce stamina and rest restores it; stamina affects
+        performance and risk.
+      Completed: 0
+    - Name: Functional form
+      AcceptanceCriteria: Recent performance updates form and form influences match
+        calculations.
+      Completed: 0
+    - Name: Functional morale and injuries
+      AcceptanceCriteria: Decisions affect morale, workload can cause injuries, and
+        both affect availability or performance.
+      Completed: 0
+    - Name: Long-term simulation tests
+      AcceptanceCriteria: Twenty simulated seasons retain valid rosters, ages, schedules,
+        and ratings.
+      Completed: 0
+  - Name: Phase 5 - Training and Recruitment
+    Priority: 1
+    Goal: Give the player meaningful squad-building decisions between matches.
+    Features:
+    - Name: Training-point resource
+      AcceptanceCriteria: Training points are earned, saved, displayed, and spent
+        consistently.
+      Completed: 0
+    - Name: Individual player training
+      AcceptanceCriteria: Batting, bowling, or fielding training improves a selected
+        player within potential caps.
+      Completed: 0
+    - Name: Training balance rules
+      AcceptanceCriteria: Age, potential, cost, and diminishing returns prevent unlimited
+        development.
+      Completed: 0
+    - Name: Youth Academy recruitment
+      AcceptanceCriteria: The player can inspect and sign generated youth prospects
+        into available roster slots.
+      Completed: 0
+    - Name: Transfer Market
+      AcceptanceCriteria: The player can inspect, buy, sell, and release players
+        under roster and finance constraints.
+      Completed: 0
+    - Name: Recruitment AI
+      AcceptanceCriteria: AI teams participate in recruitment without invalidating
+        league rosters.
+      Completed: 0
+  - Name: Phase 6 - Club Economy
+    Priority: 1
+    Goal: Establish a transparent economy that connects matches, recruitment, training,
+      facilities, and long-term progression.
+    Features:
+    - Name: Bank and fans
+      AcceptanceCriteria: Bank balance and fans have visible sources, sinks, persistence,
+        and UI.
+      Completed: 0
+    - Name: Match and season rewards
+      AcceptanceCriteria: Results award balanced bank, fan, and training-point rewards.
+      Completed: 0
+    - Name: Salaries and operating costs
+      AcceptanceCriteria: Recurring expenses are understandable and cannot silently
+        corrupt progression.
+      Completed: 0
+    - Name: Training Facility
+      AcceptanceCriteria: Upgrade levels generate capped training points over time.
+      Completed: 0
+    - Name: Youth Academy facility
+      AcceptanceCriteria: Upgrades improve prospect quality, quantity, or refresh
+        timing.
+      Completed: 0
+    - Name: Stadium and Fan Club
+      AcceptanceCriteria: Upgrades affect capped income and fan growth with clear
+        collection feedback.
+      Completed: 0
+    - Name: Sponsors Office
+      AcceptanceCriteria: Sponsorship objectives and payouts function without requiring
+        premium currency.
+      Completed: 0
+    - Name: Offline resource generation
+      AcceptanceCriteria: Trusted elapsed time generates capped facility resources
+        and resists clock abuse.
+      Completed: 0
+    - Name: Economy balance tests
+      AcceptanceCriteria: Multiple simulated seasons avoid unavoidable bankruptcy
+        or runaway inflation.
+      Completed: 0
+  - Name: Phase 7 - People and Story
+    Priority: 2
+    Goal: Add reusable decisions that connect squad personalities to morale, selection,
+      contracts, and development.
+    Features:
+    - Name: Player event framework
+      AcceptanceCriteria: Triggered events support context, choices, expiry, immediate
+        effects, and delayed effects.
+      Completed: 0
+    - Name: Playing-time request
+      AcceptanceCriteria: Selection history can trigger a request with meaningful
+        consequences.
+      Completed: 0
+    - Name: Rest request
+      AcceptanceCriteria: Workload can trigger rest decisions affecting stamina,
+        morale, and availability.
+      Completed: 0
+    - Name: Training request
+      AcceptanceCriteria: Players can request development with resource and morale
+        trade-offs.
+      Completed: 0
+    - Name: Contract-extension request
+      AcceptanceCriteria: Contract state can trigger a budget and retention decision.
+      Completed: 0
+    - Name: Retirement decision event
+      AcceptanceCriteria: Eligible veterans can announce retirement and optionally
+        receive a defined extension choice.
+      Completed: 0
+    - Name: Production story integration
+      AcceptanceCriteria: Story events use the production event framework and persist
+        their outcomes.
+      Completed: 0
+  - Name: Phase 8 - UX and Mobile Readiness
+    Priority: 2
+    Goal: Make the complete management loop understandable, responsive, accessible,
+      and reliable on target devices.
+    Features:
+    - Name: Management dashboard navigation
+      AcceptanceCriteria: Next match, squad, training, recruitment, facilities, league,
+        finances, inbox, and settings are reachable.
+      Completed: 0
+    - Name: First-season tutorial
+      AcceptanceCriteria: A new player can complete the core loop without external
+        instructions.
+      Completed: 0
+    - Name: Loading, empty, and error states
+      AcceptanceCriteria: Long operations and unavailable content always provide
+        clear feedback and recovery.
+      Completed: 0
+    - Name: Settings and accessibility
+      AcceptanceCriteria: Music, SFX, haptics, text sizing, and relevant accessibility
+        options persist.
+      Completed: 0
+    - Name: Audio and haptic feedback
+      AcceptanceCriteria: Matches and UI have balanced audio and optional tactile
+        feedback.
+      Completed: 0
+    - Name: Mobile layout validation
+      AcceptanceCriteria: Supported aspect ratios, safe areas, and touch targets
+        pass device checks.
+      Completed: 0
+    - Name: Mobile lifecycle handling
+      AcceptanceCriteria: Pause, resume, backgrounding, termination, memory pressure,
+        and saving are safe.
+      Completed: 0
+    - Name: Performance and battery budget
+      AcceptanceCriteria: Target devices meet agreed frame-time, memory, load-time,
+        and thermal limits.
+      Completed: 0
+  - Name: Phase 9 - Balance and Release
+    Priority: 2
+    Goal: Prove the MVP loop is balanced, measurable, recoverable, and ready for
+      external players.
+    Features:
+    - Name: Core-loop analytics
+      AcceptanceCriteria: Onboarding, matches, seasons, training, recruitment, and
+        economy events are measurable.
+      Completed: 0
+    - Name: Save corruption recovery
+      AcceptanceCriteria: Corrupt or incompatible saves produce a safe recovery or
+        migration path.
+      Completed: 0
+    - Name: Economy and progression balancing
+      AcceptanceCriteria: Playtests confirm useful short-term choices and sustainable
+        multi-season progression.
+      Completed: 0
+    - Name: Full QA scenario pass
+      AcceptanceCriteria: New, returning, interrupted, promoted, relegated, eliminated,
+        and long-running saves pass.
+      Completed: 0
+    - Name: External alpha readiness
+      AcceptanceCriteria: A new player can create, prepare, play, understand, improve,
+        finish a season, and safely return.
+      Completed: 0
+    - Name: Release build pipeline
+      AcceptanceCriteria: Repeatable signed builds, versioning, symbols, and release
+        notes are documented and tested.
+      Completed: 0
+  - Name: Post-Launch - Expansion
+    Priority: 4
+    Goal: Expand only after retention and balance validate the offline single-player
+      T20 game.
+    Features:
+    - Name: ODI format
+      AcceptanceCriteria: ODI has format-specific schedules, tactics, balancing,
+        UI, and tests.
+      Completed: 0
+    - Name: Test format
+      AcceptanceCriteria: Tests support multi-day state, declarations, draws, conditions,
+        tactics, UI, and tests.
+      Completed: 0
+    - Name: Champions League
+      AcceptanceCriteria: Qualification, scheduling, rewards, and cross-league balancing
+        are fully specified.
+      Completed: 0
+    - Name: Live operations and monetization
+      AcceptanceCriteria: Ads, IAP, passes, and events are added only after ethical
+        economy and compliance review.
+      Completed: 0
+    - Name: Online competition
+      AcceptanceCriteria: Multiplayer, leaderboards, and guilds have backend, fairness,
+        moderation, and operations plans.
+      Completed: 0
